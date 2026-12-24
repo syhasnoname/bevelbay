@@ -6,19 +6,21 @@
       title: 'Components', nav: 'Examples', code: 'Sample code',
       copy: 'Copy code', copied: 'Copied', manual: 'Code selected. Copy it manually.',
       tabs: {
-        window: 'Window', buttons: 'Buttons', input: 'Input', forms: 'Forms', icons: 'Icons'
+        window: 'Window', buttons: 'Buttons', input: 'Input', forms: 'Forms', list: 'List', icons: 'Icons'
       },
       hints: {
         window: 'Add this button in mount(container, desk) to open or restore the album.',
         buttons: 'Press a button to see the inset border. Tab skips disabled buttons.',
         input: 'Enter an email address and click Save. This demo sends no data.',
         forms: 'Load forms.css after theme.css. Try these native controls.',
+        list: 'Load collections.css and list.js after theme.css. Select a row with the arrow keys.',
         icons: 'Choose a pixel icon to see the code that draws it.'
       },
       open: 'Open Summer Album', ok: 'OK', confirmed: 'Confirmed', apply: 'Apply',
       email: 'Email', save: 'Save', saved: 'Saved', settings: 'Slideshow settings',
       auto: 'Auto-play', delay: 'Delay', short: '3 sec', long: '5 sec',
       forward: 'Forward', reverse: 'Reverse', link: 'Open album settings (new window)',
+      bookmarks: 'Open Bookmark Manager (new window)', font: 'Pixel Fonts',
       icons: {
         about: 'About', album: 'Album', code: 'Code', notes: 'Notes',
         folder: 'Folder', help: 'Help', speaker: 'Speaker', start: 'Start'
@@ -28,19 +30,21 @@
       title: '组件示例', nav: '示例类型', code: '示例代码',
       copy: '复制代码', copied: '已复制', manual: '代码已选中，请手动复制',
       tabs: {
-        window: '窗口', buttons: '按钮', input: '输入框', forms: '表单', icons: '图标'
+        window: '窗口', buttons: '按钮', input: '输入框', forms: '表单', list: '列表', icons: '图标'
       },
       hints: {
         window: '在应用的 mount(container, desk) 中，添加按钮来打开或恢复已有的相册窗口。',
         buttons: '按下按钮查看凹边效果。用 Tab 键切换焦点，禁用项会被跳过。',
         input: '试着输入邮箱并点保存。示例仅在本页验证，不会发送数据。',
         forms: '在 theme.css 后加载 forms.css，给原生控件添加类名。下方设置仅供试用。',
+        list: '在 theme.css 后加载 collections.css 和 list.js。用上下键选中不同的同名项。',
         icons: '选择一个像素图标，查看它的调用方式。'
       },
       open: '打开夏日相册', ok: '确定', confirmed: '已确认', apply: '应用',
       email: '邮箱', save: '保存', saved: '已保存', settings: '放映设置',
       auto: '自动放映', delay: '间隔', short: '3 秒', long: '5 秒',
       forward: '顺序播放', reverse: '倒序播放', link: '打开完整的相册设置示例（新窗口）',
+      bookmarks: '打开书签管理器（新窗口）', font: '像素字体',
       icons: {
         about: '关于', album: '相册', code: '代码', notes: '随笔',
         folder: '文件夹', help: '帮助', speaker: '扬声器', start: '开始'
@@ -48,6 +52,10 @@
     }
   };
   const labels = desk => messages[desk.locale] || messages.en;
+
+  const listItems = t => ['latin', 'han'].map(id => ({
+    id, label: t.font, description: 'type.example/' + id
+  }));
 
   // Use the same markup for the live controls and the copyable example.
   const snippets = {
@@ -81,6 +89,14 @@ container.append(button);`,
       name="order" value="reverse">${t.reverse}</label>
   </fieldset>
 </form>`,
+    list: t => `<section class="rui98">
+  <div id="fonts" aria-label="${t.font}"></div>
+</section>
+<script>
+const list = BevelBay.createList(document.querySelector('#fonts'), {
+  items: ${JSON.stringify(listItems(t), null, 2)}
+});
+</script>`,
     icons: (t, icon) => `BevelBay.icon('${icon}', 32)`
   };
 
@@ -110,6 +126,8 @@ container.append(button);`,
     let email = '';
     let saved = false;
     let icon = 'about';
+    let list;
+    let selectedId;
     const options = { auto: true, delay: '3', order: 'forward' };
 
     function render() {
@@ -125,6 +143,8 @@ container.append(button);`,
       code.value = snippets[active](t, icon);
       code.scrollTop = 0;
       result.textContent = '';
+      list?.destroy();
+      list = null;
       sample.replaceChildren();
       if (active === 'window') {
         const open = document.createElement('button');
@@ -133,6 +153,19 @@ container.append(button);`,
         open.append(ui.icon('album', 20), t.open);
         open.onclick = () => desk.open('album');
         sample.append(open);
+      } else if (active === 'list') {
+        const rows = document.createElement('div');
+        rows.setAttribute('aria-label', t.font);
+        const link = document.createElement('a');
+        link.textContent = t.bookmarks;
+        link.href = '../skills/bevelbay/assets/examples/bookmarks.html?lang=' + encodeURIComponent(desk.locale);
+        link.target = '_blank';
+        link.rel = 'noopener';
+        sample.append(rows, link);
+        list = ui.createList(rows, {
+          items: listItems(t), selectedId,
+          onChange(item) { selectedId = item.id; }
+        });
       } else if (active === 'icons') {
         for (const [name, label] of Object.entries(t.icons)) {
           const pick = document.createElement('button');
@@ -220,6 +253,7 @@ container.append(button);`,
     container.append(root);
     return {
       onLocaleChange: render,
+      destroy() { list?.destroy(); },
       focus() { nav.querySelector('[aria-pressed=true]').focus({preventScroll:true}); }
     };
   }

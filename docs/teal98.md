@@ -10,12 +10,27 @@ Paths below start in the [Skill’s assets directory](../skills/bevelbay/assets/
 
 | Goal | Files to use |
 | --- | --- |
-| Basic buttons, inputs or panels | `themes/teal98/theme.css` |
+| Buttons, text inputs, hints, error messages or panels | `themes/teal98/theme.css` |
+| Tool title, action row or status bar | Base theme and `themes/teal98/tools.css`. No JavaScript required |
+| Single-selection list | Base theme, `themes/teal98/collections.css` and `components/list.js` |
+| Confirmation dialog | Base theme, `themes/teal98/collections.css` and `components/confirm.js` |
 | Radios, checkboxes, selects, progress bars and fieldsets | Add `themes/teal98/forms.css` after the base theme |
 | Pixel icons only | `themes/teal98/icons.js`, e.g. `BevelBay.icon('album', 32)` |
 | Desktop in one language | Base theme, `components/desktop.css`, icon script and `components/desktop.js` |
 | Bilingual homepage | Copy the starter and dependencies in the [desktop guide](../skills/bevelbay/references/desktop.md), including `locales/language.js` |
 | Additional app | [Register it once](../skills/bevelbay/references/extend.md) on the existing desktop |
+
+## Style an existing control
+
+Load `theme.css` once. Put `rui98` on the nearest suitable ancestor and add `rui-btn` or `rui-field` to just the button or input you want to style. Keep its existing classes, validation and event handlers. See the [single-button example](../skills/bevelbay/references/controls.md).
+
+In the [control states demo](../skills/bevelbay/assets/examples/states.html), choose **Favorite**, clear the photo title and choose **Save**. Favorite stays selected (`aria-pressed="true"`). The app marks the editable field with `aria-invalid="true"` and links it to both the hint (`rui-hint`) and the error (`rui-error`). Enter a new title to clear the error.
+
+## Style a standalone tool
+
+Inside `.rui98`, add `rui-tool-title` to an `h1` or to the `header` containing the heading and a language button. Use `rui-action-row` for search or ordinary buttons and `rui-statusbar` for the footer. Apply `rui-status-cell` only to text in a `span` or `output`. Place buttons alongside the cells. Keep existing controls, Tab order and event handlers.
+
+The [bookmark manager](../skills/bevelbay/assets/examples/bookmarks.html) combines the layout with a list and a confirmation dialog. It loads `theme.css`, `tools.css`, `collections.css` and its own CSS in order, with both list and confirmation scripts. If you already use a list or dialog, add `tools.css` only when you need the layout. See the [markup and examples](../skills/bevelbay/references/collections.md).
 
 ## Minimal desktop
 
@@ -50,9 +65,9 @@ Save this HTML inside your copy of `assets/` and open it in a browser. Drag the 
 </html>
 ```
 
-Initializing the same root again returns the existing instance. Reopening a closed or minimized window preserves its content. Call `desk.destroy()` when the host unmounts. Reloading the page resets state.
+Calling `BevelBay.createDesktop` again on the same root returns the existing desktop. The homepage starter calls `BevelBay.createHome`, which also registers its apps. Call it once and keep the returned `desk` for later use. Reopening a closed or minimized window preserves its content. Call `desk.destroy()` when the host unmounts. Reloading the page resets state.
 
-At desktop widths of 560 px or less, only the active window is visible. Switch windows from the taskbar. Shift plus an arrow key moves a window and still selects text in inputs. In the album, swipe or use the arrow keys to change photos. Esc closes a menu or pauses the slideshow.
+At desktop widths of 560 px or less, only the active window is visible. Switch windows from the taskbar. Shift plus an arrow key moves a window and still selects text in inputs. In the album, swipe to change photos or press the Left or Right Arrow key when the menu is closed. Esc closes a menu or pauses the slideshow.
 
 ## Switch languages
 

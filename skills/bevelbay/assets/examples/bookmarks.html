@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookmarks · Teal98</title>
+  <link rel="stylesheet" href="../themes/teal98/theme.css">
+  <link rel="stylesheet" href="../themes/teal98/tools.css">
+  <link rel="stylesheet" href="../themes/teal98/collections.css">
+  <link rel="stylesheet" href="bookmarks.css">
+  <script defer src="../themes/teal98/icons.js"></script>
+  <script defer src="../locales/language.js"></script>
+  <script defer src="../components/list.js"></script>
+  <script defer src="../components/confirm.js"></script>
+  <script defer src="bookmarks.js"></script>
+</head>
+<body class="rui98">
+  <main class="rui-panel bookmarks">
+    <header class="rui-tool-title">
+      <h1 id="app-title"><span data-copy="title"></span></h1>
+      <button id="language" class="rui-btn" type="button"></button>
+    </header>
+    <div class="rui-action-row" role="search">
+      <label for="query" data-copy="find"></label>
+      <input class="rui-field" type="search" id="query" autocomplete="off">
+      <button class="rui-btn" id="clear" data-copy="clear"></button>
+    </div>
+    <div class="panes">
+      <section>
+        <h2 id="list-label" data-copy="library"></h2>
+        <div id="list" aria-labelledby="list-label"></div>
+      </section>
+      <section class="details" aria-labelledby="details-label">
+        <h2 id="details-label" data-copy="details"></h2>
+        <div id="info" aria-live="polite" aria-atomic="true">
+          <h3 id="title"></h3>
+          <dl>
+            <dt data-copy="url"></dt>
+            <dd class="rui-well" id="url"></dd>
+            <dt data-copy="notes"></dt>
+            <dd id="note"></dd>
+          </dl>
+        </div>
+        <div id="actions">
+          <button class="rui-btn" id="remove" aria-haspopup="dialog">
+            <svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">
+              <path fill="#800000" d="M2 3h3l3 3 3-3h3v3l-3 3 3 3v2h-4l-2-2-2 2H2v-2l3-3-3-3z"/>
+              <path fill="#f22" d="M2 2h3l3 3 3-3h3v1L9 8l4 4h-3L8 10l-2 2H3l4-4-5-5z"/>
+            </svg>
+            <span data-copy="remove"></span>
+          </button>
+        </div>
+      </section>
+    </div>
+    <footer class="rui-statusbar">
+      <output id="count" class="rui-status-cell"></output>
+      <span data-copy="keys" class="rui-status-cell keys"></span>
+      <button class="rui-btn" id="reset" data-copy="reset"></button>
+    </footer>
+  </main>
+  <dialog class="rui-confirm" aria-labelledby="confirm-title" aria-describedby="question target">
+    <h2 class="rui-confirm-title" id="confirm-title" data-copy="confirm"></h2>
+    <div class="rui-confirm-body">
+      <div><span id="question"></span><strong id="target"></strong></div>
+    </div>
+    <form method="dialog" class="rui-confirm-actions">
+      <button class="rui-btn" value="confirm" data-copy="remove"></button>
+      <button class="rui-btn" value="cancel" data-copy="cancel" autofocus></button>
+    </form>
+  </dialog>
+</body>
+</html>

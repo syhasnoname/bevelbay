@@ -20,10 +20,12 @@ BevelBay 是一套复古网页设计系统。它的第一款主题 **Teal98** �
 
 在「夏日相册」里点「下一张」，一辆红色电车正沿着海岸驶过。点任务栏上的 **EN**，相册左下角的 `晚霞.bmp` 变成了 `Sunset.bmp`，电车还在原地。
 
-切回中文，点桌面上的灯塔「组件示例」，选「按钮」。按住「确定」，看看边框怎么凹下去。「复制代码」会复制这段 HTML，配上 [theme.css](skills/bevelbay/assets/themes/teal98/theme.css) 就能在自己的网页里用。
+切回中文，点桌面上的灯塔「组件示例」，选「按钮」。按住「确定」，看看边框怎么凹下去。点「复制代码」获取 HTML。如果浏览器不允许访问剪贴板，手动复制选中的代码即可。配上 [theme.css](skills/bevelbay/assets/themes/teal98/theme.css) 就能在自己的网页里用。
 
 - 在[个人主页的 HTML 文件](skills/bevelbay/assets/examples/index.html)里找到 `BevelBay.createHome`，修改 `name`、`bio` 和 `message`，就能换上你的名字、简介和留言。
 - 打开[相册设置](skills/bevelbay/assets/examples/preferences.html)，选「倒序播放」，再点「开始预览」。设置只保存在当前页，刷新后恢复默认值。
+- 在[照片说明编辑页](skills/bevelbay/assets/examples/states.html)里，只有编辑区用了 Teal98，页面其余部分保留原来的样式。想在自己的网页上试试，可以从[局部换肤指南](skills/bevelbay/references/controls.zh-CN.md)开始。
+- 在[独立书签管理器](skills/bevelbay/assets/examples/bookmarks.html)里搜「字体」，会找到两条同名书签。选中一条，按 **Delete**，确认前可以核对网址。[独立工具与操作确认](skills/bevelbay/references/collections.zh-CN.md)介绍了怎样把这组控件用到自己的应用里。
 
 示例会优先使用浏览器偏好的语言，默认用英文。在网址末尾加上 `?lang=zh-CN` 或 `?lang=en`，就能指定用简体中文或英文打开。
 
@@ -65,6 +67,6 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 
 ## 版本与许可
 
-当前候选版为 **0.1.0-rc.3**。如果你用过早期的 Retro UI 预览版，升级前可以先看看[迁移说明](docs/teal98.zh-CN.md#从早期预览迁移)。
+当前为 [0.2.0-rc.1 候选版](docs/releases/0.2.0-rc.1.md)。请打开源码包里的示例体验这个版本。[上一版公开预览](https://github.com/syhasnoname/bevelbay/releases/tag/v0.1.0-rc.3)尚未包含书签管理器和照片说明编辑页。如果你用过早期的 Retro UI 预览版，升级前可以先看看[迁移说明](docs/teal98.zh-CN.md#从早期预览迁移)。
 
 代码、文档和项目原创素材采用 [MIT 许可](LICENSE)。Copyright (c) 2026 BevelBay contributors.

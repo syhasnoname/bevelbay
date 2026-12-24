@@ -4,6 +4,45 @@
 
 ## English
 
+### 0.2.0-rc.1 · Release candidate
+
+- Build a standalone tool with a single-selection list, a confirmation dialog and a status bar. Try the bookmark manager to see how selection follows a record through a search.
+- Apply Teal98 to one part of an existing page. The photo caption editor shows how a selected button, a required field and an error message work together.
+- The Skill covers re-rendered controls, CSS Modules and follow-up edits. See the [release notes](docs/releases/0.2.0-rc.1.md) for setup and upgrade steps.
+
+### 0.2.0-alpha.6 · Local preview
+
+- The controls guide now covers CSS Modules. Keep the project's local button class and apply Teal98's global classes only where needed.
+- Check the production preview as well as the development page. Opening a panel can load styles that change how a button looks when selected or hovered.
+
+### 0.2.0-alpha.5 · Local preview
+
+- The controls guide covers styling a button when other parts of the page already use Teal98. Check which rules win on hover and while the button is pressed, then limit any overrides to the requested control.
+- If styling an inline button shifts the row, the guide shows how to keep the original alignment, font and vertical padding on that button.
+- The offline tests run the examples from both language editions and check the styles and positions of neighboring buttons.
+
+### 0.2.0-alpha.4 · Local preview
+
+- The Skill now covers controls that an app redraws. Its example shows how to style one favorite button even when two photos share a name or a row gets reused.
+- The controls guide explains how to check keyboard focus, button size and nearby content after filtering or sorting a list.
+
+### 0.2.0-alpha.3 · Local preview
+
+- Buttons keep their size when pressed. Disabled controls have darker text, and disabled toggles still show their selection. Fields can show a validation error and keyboard focus at the same time.
+- Style existing hints and errors with `rui-hint` and `rui-error`. The app still decides when to report a problem.
+- Try the bilingual photo caption editor. The Skill now covers changes as small as restyling one button or editing a single line of copy.
+
+### 0.2.0-alpha.2 · Local preview
+
+- Load `tools.css` after the base theme to add a title, a row of controls or a status bar. Use any of the three on its own and keep your existing HTML controls and event handlers.
+- The bookmark manager uses these styles for its search field, language switch and status messages. The Skill shows how to add a single part to an existing page.
+- If you press Esc and immediately tab to the next control, the confirmation dialog now leaves focus there.
+
+### 0.2.0-alpha.1 · Local preview
+
+- Add single-selection lists with stable IDs, keyboard navigation and optional descriptions. The standalone bookmark manager uses two entries with the same name to demonstrate how selection survives filtering and language changes.
+- Add a native confirmation dialog helper that returns focus on close. The Skill covers lists and record actions without loading the desktop.
+
 ### 0.1.0-rc.3 · First public prerelease
 
 - English and Simplified Chinese are available in the Teal98 showcase, homepage and album settings. The demos follow browser preferences, accept `?lang=en` or `?lang=zh-CN` and let visitors change languages without reloading.
@@ -21,6 +60,45 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.2.0-rc.1 · 候选版
+
+- 用单选列表、确认框和状态栏搭建独立工具。可以在书签管理器中搜索同名书签，观察筛选前后的选中项。
+- 给现有页面的局部区域换肤。照片说明编辑页演示了收藏按钮、必填输入框和错误提示如何配合。
+- Skill 补充了控件重新渲染、CSS Modules 和连续修改的用法。安装和升级步骤见[候选版说明](docs/releases/0.2.0-rc.1.md)。
+
+### 0.2.0-alpha.6 · 本地预览
+
+- 控件指南补充了 CSS Modules 的用法。保留项目原有的局部按钮类，按需添加 Teal98 的全局类。
+- 在开发页面和打包预览中分别打开按需加载的面板，检查新加载的样式是否改变了按钮的选中和悬停效果。
+
+### 0.2.0-alpha.5 · 本地预览
+
+- 当页面已有多处 Teal98 控件时，控件指南说明了怎样检查悬停和按下时实际生效的样式，把调整限制在指定按钮上。
+- 如果换肤后行内按钮偏移，可按指南只为这颗按钮保留原来的对齐方式、字体和上下内边距。
+- 离线测试直接运行中英文指南中的示例，检查相邻按钮是否保留了原有样式和位置。
+
+### 0.2.0-alpha.4 · 本地预览
+
+- Skill 补充了动态页面的局部换肤示例。即使照片重名、同一行被用来显示另一张照片，也能按指定照片的编号给收藏按钮换肤。
+- 控件指南补充了筛选和排序后的检查方法，涵盖键盘焦点、按钮尺寸和相邻内容的位置。
+
+### 0.2.0-alpha.3 · 本地预览
+
+- 按下按钮时尺寸保持稳定。禁用控件的文字颜色加深，开关即使暂时不可用，也能看出原来的选择。输入框报错时仍会显示键盘焦点。
+- 用 `rui-hint` 和 `rui-error` 给现有提示和错误信息换肤。何时显示错误仍由应用决定。
+- 新增双语照片说明编辑示例。Skill 补充了只给一个按钮换肤、只改一句文案等局部修改的操作说明。
+
+### 0.2.0-alpha.2 · 本地预览
+
+- 引入基础主题和 `tools.css` 后，就能给独立工具加上标题、操作区或状态栏。三处可以单独用，保留已有的原生控件和事件处理。
+- 书签管理器已接入这些样式。Skill 补充了如何只改现有页面的一处布局。
+- 按 Esc 取消确认后立刻按 Tab，焦点会留在刚切换到的控件上。
+
+### 0.2.0-alpha.1 · 本地预览
+
+- 新增支持稳定 ID、键盘导航和说明文字的单选列表。独立书签管理器用两条同名记录演示筛选和切换语言时如何保留选择。
+- 新增基于原生弹窗的操作确认，关闭后归还焦点。Skill 增加独立工具指南，无需引入桌面即可组合列表和确认操作。
 
 ### 0.1.0-rc.3 · 首个公开预发布版
 

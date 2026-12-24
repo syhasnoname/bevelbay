@@ -76,6 +76,22 @@ async function check(browser, base, locale, size) {
     assert.equal(settings.url(), url);
     assert.equal(await settings.locator('html').getAttribute('lang'), next);
     assert.equal(await settings.locator('#preferences-title').innerText(), next === 'en' ? 'Album Settings' : '相册设置');
+    await settings.close();
+    await guide.locator('[data-tab=list]').click();
+    const list = guide.getByRole('listbox');
+    await list.press('ArrowDown');
+    assert.equal(await list.getByRole('option', {selected:true}).getAttribute('data-id'), 'han');
+    assert.match(await guide.locator('textarea').inputValue(), /BevelBay\.createList/);
+    const [bookmarks] = await Promise.all([context.waitForEvent('page'), link.click()]);
+    await bookmarks.waitForLoadState();
+    assert.equal(bookmarks.url(), base + 'skills/bevelbay/assets/examples/bookmarks.html?lang=' + next);
+    assert.equal(await bookmarks.locator('html').getAttribute('lang'), next);
+    assert.equal(await bookmarks.getByRole('option').count(), 5);
+    await bookmarks.getByRole('listbox').press('Delete');
+    await bookmarks.getByRole('dialog').waitFor();
+    await bookmarks.keyboard.press('Escape');
+    await bookmarks.getByRole('dialog').waitFor({state:'hidden'});
+    assert.equal(await bookmarks.getByRole('option').count(), 5);
     assert.deepEqual(errors, []);
     console.log('PASS site', engine, new URL(base).pathname, locale, size.viewport.width);
   } finally {

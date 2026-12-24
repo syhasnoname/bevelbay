@@ -40,6 +40,6 @@ One registration creates both a shortcut and a Start menu entry. Use a short `la
 
 ## State and lifecycle
 
-Use `desk.open(id)`, `minimize(id)`, `restore(id)` and `close(id)` for window actions. The desktop manages focus, stacking and the taskbar. The app owns its content state. Closing a window retains its mounted content. A mount function can return `focus()`, `onVisibility(visible, reason)`, `onLocaleChange(locale)` and `destroy()` for focus, timers, text updates and cleanup.
+Use `desk.open(id)`, `desk.minimize(id)`, `desk.restore(id)` and `desk.close(id)` for window actions. The desktop manages focus, stacking and the taskbar. The app owns its content state. Closing a window retains its mounted content. A mount function can return `focus()`, `onVisibility(visible, reason)`, `onLocaleChange(locale)` and `destroy()` for focus, timers, text updates and cleanup.
 
 Check long titles, reopening from another entry and restoring from the taskbar. In a bilingual app, switch languages while reading the second article and confirm the selection survives.

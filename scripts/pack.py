@@ -42,6 +42,10 @@ def skill_files():
     if files["LICENSE"] != (project / "LICENSE").read_bytes():
         raise ValueError("Skill and project licenses differ")
     for name in ["themes/teal98/theme.css", "themes/teal98/forms.css", "themes/teal98/icons.js",
+                 "themes/teal98/tools.css", "themes/teal98/collections.css",
+                 "components/list.js", "components/confirm.js",
+                 "examples/bookmarks.html", "examples/bookmarks.css", "examples/bookmarks.js",
+                 "examples/states.html", "examples/states.css", "examples/states.js",
                  "components/desktop.css", "components/desktop.js", "locales/language.js", "examples/index.html",
                  "examples/home.css", "examples/home.js", "examples/album.css", "examples/album.js", "examples/scenes.js",
                  "examples/preferences.html", "examples/preferences.css", "examples/preferences.js"]:

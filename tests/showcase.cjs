@@ -158,6 +158,16 @@ async function run(browser, width, height, touch = false) {
     return pane.scrollWidth <= pane.clientWidth + 1 && pane.scrollHeight <= pane.clientHeight + 1 &&
       [...root.querySelectorAll('label')].every(label => label.scrollWidth <= label.clientWidth + 1);
   }), 'Form controls, code and copy action must fit together');
+  await tab('列表');
+  const list = guide.getByRole('listbox');
+  await press(list.getByRole('option').last());
+  assert.equal(await list.getByRole('option', {selected:true}).getAttribute('data-id'), 'han');
+  assert(await guide.locator('.rui-guide-pane').evaluate(pane =>
+    pane.scrollWidth <= pane.clientWidth + 1 && pane.scrollHeight <= pane.clientHeight + 1));
+  assert.match(await guide.locator('textarea').inputValue(), /BevelBay\.createList/);
+  await tab('窗口');
+  await tab('列表');
+  assert.equal(await list.getByRole('option', {selected:true}).getAttribute('data-id'), 'han');
   await checkLayout(page);
   await tab('图标');
   assert(await guide.locator('.rui-guide').evaluate(root => {

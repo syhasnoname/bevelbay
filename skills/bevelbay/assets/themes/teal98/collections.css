@@ -1,0 +1,127 @@
+/* Teal98 · Load after theme.css. Selection follows aria-selected, focus follows the browser. */
+.rui98 .rui-list {
+  box-sizing: border-box;
+  min-width: 0;
+  max-height: 18rem;
+  margin: 0;
+  padding: 2px;
+  overflow: auto;
+  scroll-padding: 2px;
+  border: 0;
+  background: var(--rui-white);
+  box-shadow: var(--rui-inset);
+  color: var(--rui-text);
+  font: 400 13px/18px var(--rui-font);
+  overflow-wrap: anywhere;
+}
+
+.rui98 .rui-list > .rui-option:where(:not([hidden])) {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5px 8px;
+  cursor: default;
+  touch-action: manipulation;
+  user-select: none;
+}
+.rui98 .rui-option > :is(.rui-option-label, .rui-option-description) {
+  display: block;
+  white-space: normal;
+}
+.rui98 .rui-option > .rui-option-description {
+  color: #555;
+  font-size: 12px;
+  line-height: 16px;
+}
+.rui98 .rui-list > .rui-list-empty {
+  margin: 0;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.rui98 .rui-list > .rui-option[aria-selected="true"] { background: var(--rui-face); }
+.rui98 .rui-list > .rui-option[aria-selected="true"] .rui-option-description { color: inherit; }
+.rui98 .rui-list:focus-within > .rui-option[aria-selected="true"] {
+  color: var(--rui-white);
+  background: var(--rui-selection);
+}
+.rui98 .rui-list:focus-visible {
+  outline: 1px solid var(--rui-selection);
+  outline-offset: -2px;
+}
+.rui98 .rui-list:focus-visible > .rui-option[aria-selected="true"],
+.rui98 .rui-list > .rui-option:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: -2px;
+}
+
+/* Leave display to the native dialog, including when it has .rui-panel. */
+.rui98 dialog.rui-confirm {
+  box-sizing: border-box;
+  width: 360px;
+  max-width: calc(100% - 24px);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 4px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  border: 0;
+  border-radius: 0;
+  background: var(--rui-face);
+  box-shadow: var(--rui-raised);
+  color: var(--rui-text);
+  font: 400 13px/18px var(--rui-font);
+}
+.rui98 dialog.rui-confirm::backdrop { background: rgb(0 0 0 / 20%); }
+.rui98 .rui-confirm .rui-confirm-title {
+  margin: 0;
+  padding: 6px 8px;
+  background: var(--rui-title-bg);
+  color: var(--rui-white);
+  font: 700 14px/20px var(--rui-font);
+}
+.rui98 .rui-confirm .rui-confirm-body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 16px;
+}
+.rui98 .rui-confirm-body > svg { flex: none; }
+.rui98 .rui-confirm .rui-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 10px 12px;
+}
+.rui98 .rui-confirm-actions .rui-btn {
+  min-width: 80px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+@media (pointer: coarse), (max-width: 480px) {
+  .rui98 .rui-list > .rui-option {
+    min-height: 44px;
+    padding-block: 7px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .rui98 .rui-option > .rui-option-description { font-size: 13px; }
+}
+
+@media (forced-colors: active) {
+  .rui98 .rui-list, .rui98 dialog.rui-confirm { border: 1px solid CanvasText; }
+  .rui98 .rui-list:not(:focus-within) > .rui-option[aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .rui98 .rui-list:focus-within > .rui-option[aria-selected="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .rui98 .rui-confirm .rui-confirm-title { border-bottom: 1px solid CanvasText; }
+}

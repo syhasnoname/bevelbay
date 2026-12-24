@@ -10,12 +10,27 @@ Teal98 是 BevelBay 的首款主题，内置英文和简体中文。页面使用
 
 | 需求 | 所需资源 |
 | --- | --- |
-| 基础按钮、输入框或面板 | `themes/teal98/theme.css` |
+| 按钮、文本输入框、提示、错误文字或面板 | `themes/teal98/theme.css` |
+| 工具标题、操作行或状态栏 | 基础主题和 `themes/teal98/tools.css`，无需脚本 |
+| 单选列表 | 基础主题、`themes/teal98/collections.css` 和 `components/list.js` |
+| 确认弹窗 | 基础主题、`themes/teal98/collections.css` 和 `components/confirm.js` |
 | 单选、复选、下拉、进度和分组 | 在基础主题后加载 `themes/teal98/forms.css` |
 | 单独使用像素图标 | `themes/teal98/icons.js`，例如 `BevelBay.icon('album', 32)` |
 | 固定语言的桌面 | 基础主题、`components/desktop.css`、图标脚本和 `components/desktop.js` |
 | 双语主页 | 按[桌面接入指南](../skills/bevelbay/references/desktop.zh-CN.md)复制示例与依赖，包括 `locales/language.js` |
 | 追加应用 | 在[已有实例上注册](../skills/bevelbay/references/extend.zh-CN.md)一次 |
+
+## 给已有控件换肤
+
+`theme.css` 只需加载一次。给最近的合适祖先元素加 `rui98`，只给要换肤的按钮或输入框加 `rui-btn` 或 `rui-field`。保留原有类名、校验和事件绑定。参见[单按钮示例](../skills/bevelbay/references/controls.zh-CN.md)。
+
+在[控件状态示例](../skills/bevelbay/assets/examples/states.html)中点**收藏**，清空照片标题，再点**保存**。收藏按钮仍保持选中（`aria-pressed="true"`）。应用为可编辑的输入框设置 `aria-invalid="true"`，同时关联提示（`rui-hint`）和错误文字（`rui-error`）。输入新标题后，错误提示消失。
+
+## 调整独立工具的布局
+
+在 `.rui98` 容器内，给 `h1` 加上 `rui-tool-title`。标题旁有语言按钮时，把这个类加到包住两者的 `header` 上。搜索区或普通按钮行用 `rui-action-row`，底部状态栏用 `rui-statusbar`。只给显示文字的 `span` 或 `output` 加 `rui-status-cell`，按钮与文字格并列。保留原有控件、Tab 顺序和事件绑定。
+
+[书签管理器](../skills/bevelbay/assets/examples/bookmarks.html)同时使用布局、列表和确认框。它依次加载 `theme.css`、`tools.css`、`collections.css` 和应用样式，并引入列表和确认脚本。已有列表或弹窗的应用只在需要调整布局时添加 `tools.css`。详见[用法和示例](../skills/bevelbay/references/collections.zh-CN.md)。
 
 ## 最小桌面
 
@@ -50,9 +65,9 @@ Teal98 是 BevelBay 的首款主题，内置英文和简体中文。页面使用
 </html>
 ```
 
-同一根节点重复初始化会返回原实例。最小化或关闭后重开会保留内容。卸载时调用 `desk.destroy()` 释放资源。刷新页面后状态重置。
+在同一根节点上再次调用 `BevelBay.createDesktop` 会返回已有的桌面实例。主页示例用的 `BevelBay.createHome` 还会注册应用，只需调用一次，后续复用返回的 `desk`。最小化或关闭后重开会保留内容。卸载时调用 `desk.destroy()` 释放资源。刷新页面后状态重置。
 
-桌面宽度不超过 560 像素时只显示活动窗口，可用任务栏切换。按 Shift 加方向键移动窗口，输入框仍保留文字选择操作。相册支持左右方向键、横滑和定时放映，Esc 可收起菜单或暂停。
+桌面宽度不超过 560 像素时只显示活动窗口，可用任务栏切换。按 Shift 加方向键移动窗口，输入框仍保留文字选择操作。相册支持横滑和定时放映，菜单关闭时也可以用左右方向键翻页。按 Esc 可收起菜单或暂停。
 
 ## 切换语言
 

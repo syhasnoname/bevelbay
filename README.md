@@ -20,10 +20,12 @@ Clone the repo or unzip the source archive, then open [showcase/index.html](show
 
 In **Summer Album**, click **Next** to see the red tram at sunset. Switch to Chinese with **中** on the taskbar. The filename changes from `Sunset.bmp` to `晚霞.bmp`, but the tram stays put.
 
-Switch back with **EN** and click the **Components** lighthouse. Choose **Buttons** and hold down **OK** to see the border sink in. Click **Copy code** to get the HTML, then include [theme.css](skills/bevelbay/assets/themes/teal98/theme.css) on your page.
+Switch back with **EN** and click the **Components** lighthouse. Choose **Buttons** and hold down **OK** to see the border sink in. Click **Copy code** to get the HTML. If your browser blocks clipboard access, copy the highlighted code by hand. Include [theme.css](skills/bevelbay/assets/themes/teal98/theme.css) on your page.
 
 - To make the [personal homepage](skills/bevelbay/assets/examples/index.html) your own, find `BevelBay.createHome` in the HTML and edit `name`, `bio`, and `message`.
 - In [album settings](skills/bevelbay/assets/examples/preferences.html), choose **Reverse**, then **Start preview**. Saved settings last until you reload the page.
+- Open the [photo caption editor](skills/bevelbay/assets/examples/states.html) to see Teal98 on just one form. The rest of the page keeps its own styles. See [Styling existing controls](skills/bevelbay/references/controls.md) to try it on your site.
+- In the [standalone bookmark manager](skills/bevelbay/assets/examples/bookmarks.html), search for `fonts`. Both results have the same name. Pick one and press **Delete** to check the address before you confirm. [Lists and actions](skills/bevelbay/references/collections.md) explains how to use the same controls in your own app.
 
 The demos follow your browser’s language preferences and fall back to English. To override this, add `?lang=en` or `?lang=zh-CN` to the URL.
 
@@ -65,6 +67,6 @@ For checkboxes, radio buttons, select menus, progress bars, and fieldsets, load 
 
 ## Version and license
 
-Release candidate **0.1.0-rc.3**. If you used the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
+This is the [0.2.0-rc.1 release candidate](docs/releases/0.2.0-rc.1.md). For this exact version, use the examples in the source archive. The [previous public preview](https://github.com/syhasnoname/bevelbay/releases/tag/v0.1.0-rc.3) predates the bookmark manager and photo caption editor. If you used the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
 
 The [MIT license](LICENSE) covers the code, documentation, and original artwork. Copyright (c) 2026 BevelBay contributors.

@@ -40,6 +40,6 @@ desk.register({
 
 ## 状态与生命周期
 
-通过 `desk.open(id)`、`minimize(id)`、`restore(id)` 和 `close(id)` 操作窗口。桌面管理焦点、层级和任务栏。应用管理自身的内容状态。关闭窗口后保留已挂载的内容。`mount` 可返回 `focus()`、`onVisibility(visible, reason)`、`onLocaleChange(locale)` 和 `destroy()`，分别用于焦点、计时器、文字更新和资源释放。
+通过 `desk.open(id)`、`desk.minimize(id)`、`desk.restore(id)` 和 `desk.close(id)` 操作窗口。桌面管理焦点、层级和任务栏。应用管理自身的内容状态。关闭窗口后保留已挂载的内容。`mount` 可返回 `focus()`、`onVisibility(visible, reason)`、`onLocaleChange(locale)` 和 `destroy()`，分别用于焦点、计时器、文字更新和资源释放。
 
 检查长标题、从另一个入口重复打开和任务栏恢复。双语应用还要在阅读第二篇文章时切换语言，确认所选文章保持不变。
