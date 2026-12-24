@@ -1,0 +1,74 @@
+.rui98 .rui-about {
+  box-sizing: border-box;
+  margin: auto;
+  width: min(100%, 420px);
+  padding: 17px 16px 12px;
+  color: #101010;
+  font: 14px/1.6 var(--rui-font);
+  overflow-wrap: anywhere;
+}
+.rui98 .rui-intro {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.rui98 .rui-about h2 {
+  color: #000080;
+  font: bold 18px/1.35 var(--rui-font);
+  margin: 0 0 7px;
+}
+.rui98 .rui-about p { margin: 0; user-select: text; }
+.rui98 .rui-intro p { text-wrap: balance; white-space: pre-line; }
+.rui98 .rui-about .rui-portrait { flex: none; padding: 4px; background: #fff; }
+.rui98 .rui-portrait canvas {
+  image-rendering: pixelated;
+  display: block;
+  width: 82px;
+  height: 82px;
+}
+.rui98 .rui-about fieldset {
+  margin: 10px 0 14px;
+  border: 2px groove #fff;
+  padding: 4px 12px 10px;
+  min-inline-size: 0;
+}
+.rui98 .rui-about legend { padding: 0 5px; }
+.rui98 .rui-about-actions { display: flex; justify-content: end; gap: 8px; }
+.rui98 .rui-about-actions button { min-width: 86px; min-height: 31px; }
+.rui98 .rui-about:lang(en) {
+  font-size: 13px;
+  line-height: 19px;
+}
+.rui98 .rui-about:lang(en) .rui-intro p { text-wrap: pretty; }
+.rui98 .rui-about:lang(en) .rui-about-actions button { min-width: 96px; }
+/* Keep all three shortcuts above the active window in the narrow layout. */
+@container rui-desktop (width <= 560px) {
+  .rui98 .rui-icons {
+    flex-flow: row wrap;
+    justify-content: space-evenly;
+    align-content: start;
+    padding: 5px 4px;
+  }
+  .rui98 .rui-taskbar .rui-tasks .rui-task {
+    min-width: 56px;
+    justify-content: center;
+    padding-inline: 3px;
+  }
+  .rui98 .rui-tasks .rui-task svg { display: none; }
+  .rui98 .rui-taskbar:lang(en) .rui-tasks .rui-task {
+    flex: 1 1 auto;
+    max-width: 165px;
+  }
+  .rui98 .rui-about:lang(en) .rui-intro { gap: 10px; }
+  .rui98 .rui-about:lang(en) h2 { font-size: 17px; margin-bottom: 4px; }
+  .rui98 .rui-about:lang(en) fieldset { margin-block: 8px 10px; padding: 3px 8px 7px; }
+}
+@container rui-desktop (width < 350px) {
+  .rui98 .rui-tasks:lang(en) .rui-task { font-size: 12px; }
+}
+@media (pointer:coarse), (max-width: 480px) {
+  .rui98 .rui-about-actions button { min-height: 44px; }
+  .rui98 .rui-about { padding: 12px; }
+  .rui98 .rui-about:lang(en) { padding-block: 10px; }
+  .rui98 .rui-portrait canvas { width: 72px; height: 72px; }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#008080">
+  <link rel="icon" type="image/svg+xml" href="./skills/bevelbay/assets/brand/bevelbay.svg">
+  <title>BevelBay · Teal98 Summer Desktop</title>
+  <link rel="stylesheet" href="./skills/bevelbay/assets/themes/teal98/theme.css">
+  <link rel="stylesheet" href="./skills/bevelbay/assets/themes/teal98/forms.css">
+  <link rel="stylesheet" href="./skills/bevelbay/assets/components/desktop.css">
+  <link rel="stylesheet" href="./skills/bevelbay/assets/examples/album.css">
+  <link rel="stylesheet" href="./skills/bevelbay/assets/examples/home.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body style="margin:0">
+  <main id="desktop" class="rui98" aria-label="BevelBay Teal98 desktop" style="height:100vh;height:100dvh"></main>
+  <script src="./skills/bevelbay/assets/locales/language.js"></script>
+  <script src="./skills/bevelbay/assets/themes/teal98/icons.js"></script>
+  <script src="./skills/bevelbay/assets/components/desktop.js"></script>
+  <script src="./skills/bevelbay/assets/examples/scenes.js"></script>
+  <script src="./skills/bevelbay/assets/examples/album.js"></script>
+  <script src="./skills/bevelbay/assets/examples/home.js"></script>
+  <script src="guide.js"></script>
+  <script>
+    const root = document.querySelector('#desktop');
+    const locale = BevelBay.pageLocale();
+    function updatePage(language) {
+      document.documentElement.lang = language;
+      document.title = language === 'en' ? 'BevelBay · Teal98 Summer Desktop' : 'BevelBay · Teal98 夏日桌面';
+      root.setAttribute('aria-label', language === 'en' ? 'Personal desktop' : '个人桌面');
+    }
+    updatePage(locale);
+    const desk = BevelBay.createHome(root, {
+      name: { en: 'Xiaoman', 'zh-CN': '小满' },
+      bio: {
+        en: 'I live by the sea, take slow trains and draw pixel art.',
+        'zh-CN': '住在海边，喜欢坐慢车。\n偶尔也画点像素画。'
+      },
+      message: {
+        en: 'I drew the same coast three times. Look for a sailboat at noon, a tram at sunset and a lighthouse after dark.',
+        'zh-CN': '我把同一片海画了三次。中午看帆船，傍晚等电车，天黑后去找远处的灯塔。'
+      }
+    }, [BevelBay.guide], { locale, languageButton: true, onLocaleChange: updatePage });
+  </script>
+</body>
+</html>

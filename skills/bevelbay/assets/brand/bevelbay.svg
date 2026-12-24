@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <title>BevelBay</title>
+  <path fill="#0a2137" d="M0 0h32v32H0z"/>
+  <path fill="#fff" d="M0 0h32v1H1v31H0z"/>
+  <path fill="#466073" d="M1 1h30v30H1z"/>
+  <path fill="#b3eee5" d="M1 1h30v1H2v29H1z"/>
+  <path fill="#008080" d="M2 2h28v28H2z"/>
+
+  <path fill="#0a5066" d="M2 22h28v8H2z"/>
+  <path fill="#33caba" d="M2 22h28v2H2zM4 25h6v2H4zM24 27h6v2h-6z"/>
+  <path fill="#abffea" d="M2 22h5v1H2zM24 22h4v1h-4zM2 28h4v1H2zM26 25h4v1h-4z"/>
+
+  <path fill="#fff4b2" d="M2 7h2v1h2v1h2v1h16V9h2V8h2V7h2v8h-2v-1h-2v-1h-2v-1H8v1H6v1H4v1H2z"/>
+  <path fill="#0a2137" d="M15 3h2v1h2v1h2v1h2v3h-1v4h2v2h-3v4h1v4h1v4h2v1h2v2H5v-2h2v-1h2v-4h1v-4h1v-4H8v-2h2V9H9V6h2V5h2V4h2z"/>
+  <path fill="#ff5038" d="M14 5h4v1h2v1h1v1H11V7h1V6h2z"/>
+  <path fill="#ffba35" d="M12 9h8v4h-8z"/>
+  <path fill="#fffcd4" d="M13 9h6v4h-6z"/>
+  <path fill="#fff" d="M14 9h4v3h-4z"/>
+
+  <path fill="#ff5038" d="M12 15h8v4h1v4h1v4H10v-4h1v-4h1z"/>
+  <path fill="#aa2934" d="M18 15h2v4h1v4h1v4h-3v-8h-1z"/>
+  <path fill="#fff9db" d="M11 19h10v4H11z"/>
+  <path fill="#a3caca" d="M19 19h2v4h-2z"/>
+  <path fill="#0a2137" d="M14 24h4v4h-4z"/>
+</svg>

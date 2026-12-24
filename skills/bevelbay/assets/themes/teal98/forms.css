@@ -1,0 +1,174 @@
+/* BevelBay · Teal98 原生表单扩展。先加载 theme.css，按需给原生元素加类。 */
+.rui98 fieldset.rui-group {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 8px 12px 12px;
+  border: 2px groove var(--rui-white);
+  background: var(--rui-face);
+  color: var(--rui-text);
+  font: 400 13px/18px var(--rui-font);
+}
+.rui98 fieldset.rui-group > legend {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding-inline: 5px;
+  overflow-wrap: anywhere;
+  color: inherit;
+  font: inherit;
+}
+
+.rui98 :is(input.rui-check[type="checkbox"], input.rui-radio[type="radio"]) {
+  box-sizing: border-box;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin: 0 4px 0 0;
+  vertical-align: middle;
+  touch-action: manipulation;
+}
+
+/* 列表框和多选框保留浏览器原样。 */
+.rui98 select.rui-select:not([multiple], [size]:not([size="0"], [size="1"])) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 28px;
+  font: 400 13px/18px var(--rui-font);
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  touch-action: manipulation;
+}
+.rui98 progress.rui-progress {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 20px;
+  vertical-align: middle;
+}
+
+/* 强制颜色下保留系统的选择标记、下拉箭头、进度和焦点绘制。 */
+@media not all and (forced-colors: active) {
+  .rui98 :is(input.rui-check:where([type="checkbox"]), input.rui-radio:where([type="radio"]),
+    select.rui-select:where(:not([multiple], [size]:not([size="0"], [size="1"]))), progress.rui-progress) {
+    -webkit-appearance: none;
+    appearance: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: var(--rui-white);
+    box-shadow: var(--rui-inset);
+    color: var(--rui-text);
+    opacity: 1;
+  }
+  .rui98 :is(input.rui-check[type="checkbox"], input.rui-radio[type="radio"]) {
+    position: relative;
+    background-clip: padding-box;
+  }
+  .rui98 input.rui-radio[type="radio"] { border-radius: 50%; }
+  .rui98 :is(input.rui-check[type="checkbox"], input.rui-radio[type="radio"]):enabled:active {
+    background-color: var(--rui-face);
+  }
+  .rui98 input.rui-check[type="checkbox"]:is(:checked, :indeterminate)::before,
+  .rui98 input.rui-radio[type="radio"]:checked::before {
+    content: "";
+    position: absolute;
+    inset: 20%;
+    background: currentColor;
+  }
+  .rui98 input.rui-check[type="checkbox"]:checked:not(:indeterminate)::before {
+    clip-path: polygon(0 33%, 33% 66%, 100% 0, 100% 33%, 33% 100%, 0 66%);
+  }
+  .rui98 input.rui-check[type="checkbox"]:indeterminate::before {
+    inset-block: 40%;
+  }
+  .rui98 input.rui-radio[type="radio"]:checked::before {
+    inset: 30%;
+    border-radius: 50%;
+  }
+  .rui98 :is(input.rui-check[type="checkbox"], input.rui-radio[type="radio"]):focus-visible {
+    outline: 1px dotted var(--rui-text);
+    outline-offset: 2px;
+  }
+
+  /* 四条横线画箭头，两层渐变画按钮，原生 select 接管展开、选项和键盘。 */
+  .rui98 select.rui-select:not([multiple], [size]:not([size="0"], [size="1"])) {
+    --rui-drop-width: 20px;
+    --rui-drop-center: calc(3px + var(--rui-drop-width) / 2);
+    --rui-drop-ink: linear-gradient(currentColor, currentColor);
+    --rui-drop-edge: var(--rui-white) 1px, var(--rui-light) 1px 2px,
+      transparent 2px calc(100% - 2px), var(--rui-shadow) 0 calc(100% - 1px), var(--rui-dark) 0;
+    padding: 5px calc(var(--rui-drop-width) + 8px) 5px 7px;
+    background:
+      var(--rui-drop-ink) right calc(var(--rui-drop-center) - 4px) top calc(50% - 2px) / 8px 1px,
+      var(--rui-drop-ink) right calc(var(--rui-drop-center) - 3px) top calc(50% - 1px) / 6px 1px,
+      var(--rui-drop-ink) right calc(var(--rui-drop-center) - 2px) top 50% / 4px 1px,
+      var(--rui-drop-ink) right calc(var(--rui-drop-center) - 1px) top calc(50% + 1px) / 2px 1px,
+      linear-gradient(to bottom, var(--rui-drop-edge)) right 3px center / var(--rui-drop-width) calc(100% - 6px),
+      linear-gradient(to right, var(--rui-drop-edge)) right 3px center / var(--rui-drop-width) calc(100% - 6px),
+      linear-gradient(var(--rui-face), var(--rui-face)) right 3px center / var(--rui-drop-width) calc(100% - 6px)
+      var(--rui-white);
+    background-repeat: no-repeat;
+  }
+  .rui98 select.rui-select:not([multiple], [size]:not([size="0"], [size="1"])):focus-visible {
+    outline: 1px solid var(--rui-selection);
+    outline-offset: -3px;
+  }
+  .rui98 select.rui-select:not([multiple], [size]:not([size="0"], [size="1"])):enabled:is(:active, :open) {
+    --rui-drop-edge: var(--rui-shadow) 1px, var(--rui-dark) 1px 2px,
+      transparent 2px calc(100% - 2px), var(--rui-light) 0 calc(100% - 1px), var(--rui-white) 0;
+  }
+  .rui98 :is(input.rui-check[type="checkbox"], input.rui-radio[type="radio"],
+    select.rui-select:not([multiple], [size]:not([size="0"], [size="1"]))):disabled {
+    background-color: var(--rui-face);
+    color: var(--rui-shadow);
+    -webkit-text-fill-color: currentColor;
+  }
+  .rui98 fieldset.rui-group:disabled > legend {
+    color: #606060;
+    text-shadow: 1px 1px var(--rui-white);
+  }
+
+  /* 进度完全取自 value / max。未设 value 的斜纹表示总量未知。 */
+  .rui98 progress.rui-progress {
+    --rui-bar-color: var(--rui-selection);
+    --rui-bar-fill: repeating-linear-gradient(to right, var(--rui-bar-color) 0 10px, transparent 10px 12px);
+    padding: 3px;
+    background: var(--rui-face);
+  }
+  .rui98 progress.rui-progress[aria-disabled="true"],
+  .rui98 fieldset.rui-group:disabled progress.rui-progress { --rui-bar-color: var(--rui-shadow); }
+  .rui98 progress.rui-progress:indeterminate {
+    --rui-bar-fill: none;
+    background-image: repeating-linear-gradient(135deg, var(--rui-bar-color) 0 6px, transparent 6px 12px);
+    background-origin: content-box;
+    background-repeat: no-repeat;
+  }
+  .rui98 progress.rui-progress::-webkit-progress-bar { background: transparent; }
+  .rui98 progress.rui-progress::-webkit-progress-value { background: var(--rui-bar-fill); }
+  .rui98 progress.rui-progress::-moz-progress-bar { background: var(--rui-bar-fill); }
+}
+
+@media (pointer: coarse) {
+  .rui98 :is(input.rui-check[type="checkbox"], input.rui-radio[type="radio"]) {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+  }
+  .rui98 select.rui-select:not([multiple], [size]:not([size="0"], [size="1"])) {
+    --rui-drop-width: 34px;
+    min-height: 44px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+  @media not all and (forced-colors: active) {
+    /* 透明边框也可点击，20px 的标记居中，避免相邻控件热区重叠。 */
+    .rui98 :is(input.rui-check[type="checkbox"], input.rui-radio[type="radio"]) {
+      border: 12px solid transparent;
+    }
+    .rui98 :is(input.rui-check[type="checkbox"], input.rui-radio[type="radio"]):focus-visible {
+      outline-offset: -9px;
+    }
+  }
+}
