@@ -1,0 +1,112 @@
+/* The archive has its own typography and controls outside the editor. */
+body {
+  margin: 0;
+  background: #f8f5ed;
+  color: #172e40;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+.archive {
+  container: archive / inline-size;
+  width: min(928px, 100% - 32px);
+  margin: clamp(16px, 10vh, 96px) auto 32px;
+  overflow-wrap: anywhere;
+}
+.archive header, .archive h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.archive header {
+  border-bottom: 2px solid;
+  padding-bottom: 16px;
+}
+.archive h1, .archive figcaption {
+  font: bold 30px/1.2 Georgia, "Songti SC", serif;
+  margin: 0;
+}
+.archive h1 { flex: 1; }
+.archive h1 svg { flex: none; }
+.archive header button {
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 14px;
+  background: transparent;
+  color: inherit;
+  font: 600 14px/1.25 system-ui, sans-serif;
+  border: 1px solid #9b9f98;
+  border-radius: 24px;
+  cursor: pointer;
+}
+.archive header button:is(:hover, [aria-expanded="true"]) {
+  color: #fff;
+  background: #172e40;
+}
+.archive header button:focus-visible { outline: 2px solid #172e40; outline-offset: 3px; }
+.archive #guide { margin: 16px 0 0; max-width: 68ch; }
+.record {
+  display: grid;
+  grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr);
+  gap: 5%;
+  align-items: start;
+  margin-top: 36px;
+}
+.archive figure { margin: 0; }
+.archive .print { display: block; width: 100%; }
+.archive figcaption { margin-top: 16px; font-size: 24px; }
+.archive #star { color: #b5411e; }
+.archive figcaption small {
+  display: block;
+  margin-top: 8px;
+  color: #4f5d64;
+  font: 13px/1.4 ui-monospace, monospace;
+  letter-spacing: .08em;
+}
+
+/* Teal98 supplies all control states. Only spacing and layout belong to this form. */
+#editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  padding: 20px;
+  gap: 5px;
+}
+#editor h2 {
+  margin: 0 0 2px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rui-shadow);
+  box-shadow: 0 1px var(--rui-white);
+  font-size: 16px;
+  line-height: 1.3;
+}
+#editor label { margin-top: 9px; }
+#editor .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 6px;
+}
+#editor .rui-btn { min-width: 68px; }
+#favorite { margin-inline-end: auto; }
+
+@container archive (width <= 680px) {
+  .record {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    max-width: 440px;
+    margin: 22px auto 0;
+  }
+  .archive header { padding-bottom: 10px; }
+  .archive h1 { font-size: 23px; }
+  .archive figcaption { margin-top: 10px; font-size: 20px; }
+  .archive figcaption small { margin-top: 4px; }
+}
+@container archive (width <= 420px) {
+  .archive header, .archive h1 { gap: 6px; }
+  .archive h1 { font-size: 18px; }
+  .archive h1 svg { width: 26px; }
+  .archive header button { padding-inline: 9px; }
+  #editor { padding: 14px; }
+}
+@media (max-width: 712px) {
+  .archive { margin-top: 16px; }
+}

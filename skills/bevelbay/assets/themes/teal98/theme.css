@@ -7,11 +7,13 @@
   --rui-desk: #008080;
   --rui-face: #c0c0c0;
   --rui-text: #000;
+  --rui-disabled-text: #4b4b4b;
   --rui-white: #fff;
   --rui-light: #dfdfdf;
   --rui-shadow: #808080;
   --rui-dark: #101010;
   --rui-selection: #000080;
+  --rui-error: #800000;
   --rui-title-bg: linear-gradient(90deg, #00007b 5%, #1084d0);
   --rui-title-inactive-bg: linear-gradient(90deg, #606060 5%, #767676 80%, #a0a0a0);
   --rui-title-height: 33px;
@@ -56,26 +58,29 @@
   justify-content: center;
   vertical-align: middle;
   gap: 5px;
+  max-width: 100%;
   padding: 5px 7px;
   text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   cursor: default;
   touch-action: manipulation;
   user-select: none;
 }
-.rui98 .rui-btn:not(:disabled):is(:active, [aria-pressed="true"]) {
+/* Keep host padding stable. A disabled toggle still shows its saved state. */
+.rui98 .rui-btn:not(:disabled):active,
+.rui98 .rui-btn[aria-pressed="true"] {
   box-shadow: var(--rui-inset);
 }
+.rui98 .rui-btn[aria-pressed="true"] { background-color: var(--rui-light); }
 .rui98 .rui-btn > svg { flex: none; }
-.rui98 .rui-btn:not(:disabled):active:where(:not([aria-pressed])) {
-  /* 瞬时按下只移动内容。保持选中的切换按钮沿用各自的排版。 */
-  padding: 6px 6px 4px 8px;
-}
 .rui98 .rui-btn:focus-visible {
   outline: 1px dotted var(--rui-text);
   outline-offset: -5px;
 }
 .rui98 .rui-btn:disabled {
-  color: var(--rui-shadow);
+  color: var(--rui-disabled-text);
   text-shadow: 1px 1px var(--rui-white);
   opacity: 1;
 }
@@ -93,7 +98,20 @@
 }
 .rui98 .rui-field::selection { color: var(--rui-white); background: var(--rui-selection); }
 .rui98 .rui-field:disabled, .rui98 .rui-field[readonly] { background: var(--rui-face); }
-.rui98 .rui-field:disabled { color: #606060; opacity: 1; }
+.rui98 .rui-field:disabled { color: var(--rui-disabled-text); -webkit-text-fill-color: currentColor; opacity: 1; }
+
+/* The app decides when to report an error. The focus outline stays independent. */
+.rui98 :is(input, textarea).rui-field:enabled:read-write[aria-invalid="true"] {
+  box-shadow: var(--rui-inset), inset 5px 0 var(--rui-error);
+}
+.rui98 :is(.rui-hint, .rui-error) {
+  min-width: 0;
+  color: #404040;
+  font: 400 13px/18px var(--rui-font);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.rui98 .rui-error { color: var(--rui-error); font-weight: 700; }
 
 @media (pointer: coarse), (max-width: 480px) {
   .rui98 { --rui-title-height: 51px; }
@@ -104,6 +122,11 @@
 @media (forced-colors: active) {
   .rui98 :is(.rui-btn, .rui-field, .rui-panel, .rui-well),
   .rui98:is(.rui-panel, .rui-well) { border: 1px solid; }
-  .rui98 .rui-btn:disabled { color: GrayText; text-shadow: none; }
-  .rui98 .rui-btn:not(:disabled):is(:active, [aria-pressed="true"]) { border-color: Highlight; }
+  .rui98 :is(.rui-btn, .rui-field):disabled { color: GrayText; text-shadow: none; }
+  .rui98 .rui-field:enabled[readonly] { border-style: dotted; }
+  .rui98 .rui-btn:not(:disabled):active { border-color: Highlight; border-style: dotted; }
+  .rui98 .rui-btn[aria-pressed="true"],
+  .rui98 :is(input, textarea).rui-field:enabled:read-write[aria-invalid="true"] {
+    border-style: dashed;
+  }
 }

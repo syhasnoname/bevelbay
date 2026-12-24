@@ -64,6 +64,7 @@
 }
 .rui-guide .rui-sample .rui-group label { gap: 1px; flex-wrap: nowrap; }
 .rui-guide .rui-sample a { font: 13px/20px var(--rui-font); color: #000080; }
+.rui-guide .rui-sample .rui-list { width: 100%; }
 .rui98 .rui-guide textarea {
   display: block;
   resize: none;

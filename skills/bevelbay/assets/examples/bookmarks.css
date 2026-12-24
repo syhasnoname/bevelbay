@@ -1,0 +1,79 @@
+/* Page layout and bookmark-specific sizing. */
+body.rui98 {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  background: var(--rui-desk);
+}
+.rui98 .bookmarks {
+  container: bookmarks / inline-size;
+  width: min(700px, 100% - 24px);
+  margin: 12px auto;
+  padding: 4px;
+  font-size: 14px;
+}
+.rui98 .bookmarks:has(+ dialog.rui-confirm[open]) > .rui-tool-title {
+  background: var(--rui-title-inactive-bg);
+}
+.rui98 .bookmarks #language { min-width: 38px; padding-block: 3px; }
+.rui98 .bookmarks #query { flex: 1 1 8rem; }
+.rui98 .bookmarks #clear, .rui98 .bookmarks #remove { min-width: 80px; }
+.rui98 .bookmarks .panes {
+  display: grid;
+  grid-template-columns: 43% minmax(0, 1fr);
+  gap: 14px;
+  margin: 12px 9px;
+}
+.rui98 .bookmarks h2 { margin: 0 0 6px; font-size: inherit; }
+.rui98 .bookmarks .rui-list { height: 244px; }
+.rui98 .bookmarks .rui-option-label { font-weight: bold; }
+.rui98 .bookmarks .details { display: flex; flex-direction: column; min-width: 0; }
+.rui98 .bookmarks #info, .rui98 .bookmarks #actions {
+  border: 1px solid var(--rui-shadow);
+  box-shadow: 1px 1px var(--rui-white), inset 1px 1px var(--rui-white);
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.rui98 .bookmarks #info { border-bottom: none; flex: 1; }
+.rui98 .bookmarks h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.rui98 .bookmarks h3 > svg { flex: none; }
+.rui98 .bookmarks dl { margin: 12px 0 0; }
+.rui98 .bookmarks dt { margin-top: 10px; }
+.rui98 .bookmarks dd { margin: 3px 0 0; font-size: 14px; line-height: 1.5; }
+.rui98 .bookmarks #url { padding: 6px 8px; color: var(--rui-selection); user-select: all; }
+.rui98 .bookmarks #actions { text-align: right; border-top: none; padding-top: 8px; }
+.rui98 .bookmarks .details:has(#info[hidden]) { visibility: hidden; }
+.rui98 .bookmarks #count { flex: 1 1 8rem; }
+.rui98 .bookmarks .keys { white-space: pre-wrap; }
+.rui98 .bookmarks #reset { padding-inline: 12px; }
+.rui98 .bookmarks + .rui-confirm #target { display: block; margin-top: 6px; }
+
+@media (pointer: coarse), (max-width: 560px) {
+  .rui98 .bookmarks .keys { display: none; }
+  .rui98 .bookmarks #language { min-width: 44px; }
+  .rui98 .bookmarks .rui-btn { min-height: 44px; }
+  .rui98 .bookmarks .rui-field { min-height: 44px; font-size: 16px; }
+}
+@media (max-width: 560px) {
+  .rui98 .bookmarks { width: calc(100% - 12px); margin: 6px auto; }
+}
+@container bookmarks (width <= 540px) {
+  .rui98 .bookmarks .keys { display: none; }
+  .rui98 .bookmarks .panes { grid-template-columns: minmax(0, 1fr); margin: 9px 4px; gap: 10px; }
+  .rui98 .bookmarks .rui-list { height: clamp(132px, 26svh, 210px); }
+  .rui98 .bookmarks .details:has(#info[hidden]) { display: none; }
+  .rui98 .bookmarks #info { padding: 9px; }
+  .rui98 .bookmarks #actions { padding: 7px 9px; }
+  .rui98 .bookmarks h2 { margin-bottom: 4px; }
+  .rui98 .bookmarks dl, .rui98 .bookmarks dt { margin-top: 6px; }
+}
