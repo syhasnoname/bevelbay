@@ -1,0 +1,103 @@
+/* 宿主页只安排内容位置，帮助按钮保留浏览器外观。 */
+.preferences-demo {
+  max-width: 420px;
+  margin: clamp(16px, 8vh, 76px) auto;
+  padding-inline: 6px;
+  font: 15px/1.6 system-ui, sans-serif;
+}
+.preferences-demo > header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.preferences-demo h1 { margin: 0 auto 0 0; font-size: 22px; }
+.preferences-demo > header button { min-width: 40px; min-height: 30px; }
+.preferences-demo > p { margin: 4px 0 16px; color: #424650; font-size: 14px; }
+
+#album-preferences {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 4px 13px 13px;
+}
+#preferences-title {
+  margin: 0 -9px;
+  padding: 6px 8px;
+  font: 400 14px/20px var(--rui-font);
+  color: white;
+  background: var(--rui-title-bg);
+}
+#album-preferences .rui-group { margin: 0; min-inline-size: 0; }
+#album-preferences .preferences-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+#album-preferences label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  white-space: nowrap;
+}
+#album-preferences .preferences-row label:first-child { flex: 0 0 42%; }
+#album-preferences .rui-select { width: 96px; }
+#album-preferences .preferences-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+#album-preferences .preferences-photos button {
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 5px;
+  gap: 3px;
+}
+#album-preferences .preferences-photos span { max-width: 100%; margin-block: auto; }
+#album-preferences .preferences-photos button[aria-pressed="true"] {
+  background: var(--rui-selection);
+  color: white;
+  outline-color: white;
+}
+#album-preferences .preferences-photos svg {
+  width: 100%;
+  display: block;
+  shape-rendering: crispEdges;
+}
+#album-preferences .preferences-progress,
+#album-preferences footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#album-preferences .preferences-progress { margin-top: 10px; }
+#album-preferences .rui-progress { flex: 1; min-width: 60px; }
+#album-preferences .preferences-progress span { white-space: nowrap; }
+#album-preferences .preferences-progress button,
+#album-preferences footer button {
+  min-width: 76px;
+  min-height: 31px;
+}
+#album-preferences output { flex: 1; color: var(--rui-selection); }
+
+@media (pointer: coarse), (max-width: 480px) {
+  .preferences-demo { margin-block: 12px; }
+  .preferences-demo > header button { min-width: 44px; min-height: 44px; }
+  #album-preferences .preferences-progress button,
+  #album-preferences footer button,
+  #album-preferences label { min-height: 44px; }
+  #album-preferences .rui-select { width: 90px; }
+  #album-preferences .preferences-row { column-gap: 8px; }
+  #album-preferences .preferences-row label:first-child { flex-basis: 37%; }
+}
+@media (max-width: 360px) {
+  .preferences-demo:lang(en) h1 { font-size: 18px; }
+  #album-preferences:lang(en) .preferences-photos span { font-size: 12px; }
+}
+@media (max-width: 340px) {
+  #album-preferences:lang(en) .rui-group { padding-inline: 6px; }
+  #album-preferences:lang(en) label { gap: 4px; }
+}

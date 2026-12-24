@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>订阅偏好</title>
+<style>
+  body { max-width: 28rem; margin: 8vh auto; padding: 0 12px; font: 16px/1.6 sans-serif; }
+  form { display: grid; gap: 14px; margin: 1em 0; }
+  label { display: block; margin: 5px 0; }
+  button { justify-self: start; padding: 8px 12px; border: 1px solid #000; border-radius: 5px; }
+  progress { max-width: 100%; }
+</style>
+<h1>订阅偏好</h1>
+<form id="delivery">
+  <fieldset>
+    <legend>来信方式</legend>
+    <label><input type="checkbox" name="digest" checked> 接收摘要</label>
+    <label><input type="radio" name="mode" value="brief" checked> 精简版</label>
+    <label><input type="radio" name="mode" value="full"> 完整版</label>
+    <label>频率
+      <select name="frequency" required>
+        <option value="weekly">每周</option>
+        <option value="daily">每天</option>
+      </select>
+    </label>
+  </fieldset>
+  <label>本周已收 <progress max="7" value="2">2/7</progress></label>
+  <button type="submit">保存</button>
+  <output aria-live="polite"></output>
+</form>
+<button type="button" id="help">如何退订</button>
+<p id="tips" hidden>取消接收摘要并保存即可。</p>
+<script>
+  const form = document.querySelector('#delivery');
+  let count = 0;
+  form.onchange = () => {
+    form.elements.frequency.disabled = !form.elements.digest.checked;
+  };
+  form.onsubmit = event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    form.querySelector('output').value = [++count, data.get('mode'), data.get('frequency') || 'off'].join('/');
+  };
+  document.querySelector('#help').onclick = () => {
+    const tips = document.querySelector('#tips');
+    tips.hidden = !tips.hidden;
+  };
+</script>
+</html>

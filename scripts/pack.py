@@ -1,0 +1,136 @@
+"""Build reproducible BevelBay archives without installing any packages."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+project = Path(__file__).resolve().parents[1]
+source = project / "skills" / "bevelbay"
+version = json.loads((project / "package.json").read_text(encoding="utf8"))["version"]
+stem = f"bevelbay-{version}"
+candidate = project / "dist" / f"{stem}.zip"
+source_archive = project / "dist" / f"{stem}-source.zip"
+site_archive = project / "dist" / f"{stem}-site.zip"
+release_dir = project / "dist" / "release" / f"v{version}"
+
+
+def collect(base, patterns):
+    files = {}
+    for pattern in patterns:
+        paths = sorted(base.glob(pattern))
+        if not paths:
+            raise FileNotFoundError(pattern)
+        for file in paths:
+            if file.is_symlink() or base not in file.resolve().parents:
+                raise ValueError(f"Unexpected link: {file}")
+            if not file.is_file() or file.name.startswith(".") and file.name != ".gitignore":
+                continue
+            data = file.read_bytes()
+            if file.suffix != ".png" and any(s in data for s in (b"/home/", b"/tmp/", b"file:///", b"C:\\Users\\")):
+                # This script itself lists the blocked prefixes.
+                if file.resolve() != Path(__file__).resolve():
+                    raise ValueError(f"Machine-specific path: {file}")
+            files[file.relative_to(base).as_posix()] = data
+    return files
+
+
+def skill_files():
+    files = collect(source, ["LICENSE", "SKILL.md", "agents/openai.yaml", "references/*.md",
+                            "assets/brand/bevelbay.svg", "assets/**/*.css", "assets/**/*.js",
+                            "assets/examples/*.html"])
+    if files["LICENSE"] != (project / "LICENSE").read_bytes():
+        raise ValueError("Skill and project licenses differ")
+    for name in ["themes/teal98/theme.css", "themes/teal98/forms.css", "themes/teal98/icons.js",
+                 "components/desktop.css", "components/desktop.js", "locales/language.js", "examples/index.html",
+                 "examples/home.css", "examples/home.js", "examples/album.css", "examples/album.js", "examples/scenes.js",
+                 "examples/preferences.html", "examples/preferences.css", "examples/preferences.js"]:
+        if "assets/" + name not in files:
+            raise FileNotFoundError(name)
+    return files
+
+
+def public_files(skill):
+    # Keep old captures and private coordination files out of the public source archive.
+    workflow = ".github/workflows/test.yml"
+    if not (project / workflow).is_file():
+        workflow = ".github/test.yml.example"
+    files = collect(project, [
+        ".gitignore", "LICENSE", "README.md", "README.zh-CN.md", "CONTRIBUTING.md", "CONTRIBUTING.zh-CN.md", "CHANGELOG.md",
+        "package.json", "package-lock.json", ".github/ISSUE_TEMPLATE/*.md",
+        ".github/PULL_REQUEST_TEMPLATE.md", workflow,
+        "docs/teal98.md", "docs/teal98.zh-CN.md", "docs/previews/*.png", "docs/releases/*.md",
+        "showcase/*.html", "showcase/*.js",
+        "showcase/*.css", "tests/*.cjs", "scripts/pack.py", "scripts/check_candidate.py",
+        "evals/check-delivery.cjs", "evals/fixtures/delivery/index.html",
+        "evals/selection/delivery.html.txt",
+    ])
+    files.update({"skills/bevelbay/" + name: data for name, data in skill.items()})
+    return files
+
+
+def site_files(public):
+    # The showcase moves up one directory so a static host can serve index.html directly.
+    assets = "skills/bevelbay/assets/"
+    files = {name: data for name, data in public.items() if name.startswith(assets) or name == "LICENSE"}
+    for name in ("index.html", "guide.css", "guide.js"):
+        files[name] = public["showcase/" + name].replace(b"../" + assets.encode(), b"./" + assets.encode())
+    return files
+
+
+def release_files():
+    files = {path.name: path.read_bytes() for path in (candidate, source_archive)}
+    checksums = "".join(f"{sha256(data).hexdigest()}  {name}\n" for name, data in files.items())
+    files["SHA256SUMS"] = checksums.encode("ascii")
+    return files
+
+
+def check_archive(target, contents):
+    with ZipFile(target) as archive:
+        if sorted(archive.namelist()) != sorted(contents):
+            raise ValueError(f"File list differs from source in {target.name}")
+        for name, data in contents.items():
+            if archive.read(name) != data:
+                raise ValueError(f"Rebuild {target.name} after editing {name}")
+    print(f"Verified {len(contents)} files in {target.name} ({target.stat().st_size} bytes)")
+
+
+def in_folder(folder, files):
+    return {f"{folder}/{name}": data for name, data in files.items()}
+
+
+def write(target, contents):
+    target.parent.mkdir(exist_ok=True)
+    with ZipFile(target, "w") as archive:
+        for name, data in sorted(contents.items()):
+            entry = ZipInfo(name)
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, data, compress_type=ZIP_DEFLATED, compresslevel=9)
+    check_archive(target, contents)
+
+
+def stage_release():
+    release_dir.mkdir(parents=True, exist_ok=True)
+    files = release_files()
+    for path in release_dir.iterdir():
+        if path.name not in files or path.is_symlink() or not path.is_file():
+            raise ValueError(f"Unexpected release attachment: {path}")
+    for name, data in files.items():
+        (release_dir / name).write_bytes(data)
+    print(f"Staged {len(files)} release attachments in {release_dir.relative_to(project)}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--candidate", action="store_true", help="Build the versioned Skill archive")
+    parser.add_argument("--source", action="store_true", help="Also build source and site ZIPs and stage release attachments")
+    args = parser.parse_args()
+    skill = skill_files()
+    target = candidate if args.candidate or args.source else project / "dist/bevelbay-preview.zip"
+    write(target, in_folder("bevelbay", skill))
+    if args.source:
+        public = public_files(skill)
+        write(source_archive, in_folder(stem, public))
+        write(site_archive, site_files(public))
+        stage_release()

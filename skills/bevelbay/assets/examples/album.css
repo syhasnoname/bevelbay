@@ -1,0 +1,190 @@
+.rui98 .rui-album {
+  position: relative;
+  isolation: isolate;
+  container: rui-album / size;
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  color: #000;
+  background: var(--rui-face);
+  font: 13px/18px var(--rui-font);
+  user-select: none;
+}
+
+.rui-album [hidden] { display: none !important; }
+.rui-album canvas { display: block; image-rendering: pixelated; }
+.rui-album button {
+  box-sizing: border-box;
+  cursor: default;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+.rui-album-bar button,
+.rui-album-popup button {
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+}
+.rui-album button:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: -5px;
+}
+
+.rui-album-bar {
+  flex: 0 0 29px;
+  display: flex;
+  align-items: center;
+  padding-inline: 2px;
+  gap: 2px;
+}
+.rui-album-bar button { width: 58px; height: 27px; }
+.rui-album-bar button:hover {
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #808080;
+}
+.rui-album-bar button:is([aria-expanded="true"], :active) {
+  box-shadow: inset 1px 1px #808080, inset -1px -1px #fff;
+  padding: 2px 0 0 2px;
+}
+
+.rui-album-popup {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  min-width: 156px;
+  max-width: calc(100% - 6px);
+  max-height: calc(100% - 30px);
+  overflow: auto;
+  padding: 4px;
+  background: var(--rui-face);
+  box-shadow: var(--rui-raised), 2px 2px 0 #0006;
+}
+.rui-album-popup button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 29px;
+  padding: 4px 14px 4px 26px;
+}
+.rui-album-popup button:is(:focus, :hover) { color: #fff; background: #000080; }
+.rui-album-popup button:is([aria-current="true"], [aria-pressed="true"])::before {
+  content: "✓";
+  position: absolute;
+  left: 8px;
+  font-weight: bold;
+}
+.rui-album-popup canvas { width: 56px; box-shadow: 0 0 0 1px #000; }
+.rui-album-popup kbd { margin-left: auto; }
+.rui-album-popup p { margin: 7px; line-height: 1.5; }
+
+.rui-album-picture {
+  flex: 1;
+  min-height: 0;
+  margin: 0 3px;
+  padding: 2px;
+  box-shadow: var(--rui-inset);
+  background: #101010;
+  touch-action: pan-y pinch-zoom;
+}
+/* Keep the gesture target mounted when a swipe replaces the current canvas. */
+.rui-album-picture canvas { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.rui-album-tools {
+  display: flex;
+  flex: 0 0 42px;
+  gap: 5px;
+  margin: 7px 4px;
+}
+.rui-album-tools .rui-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 82px;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  font: inherit;
+}
+.rui-album-tools .rui-btn:first-child { width: 79px; margin-right: auto; }
+.rui-album-tools .rui-btn[data-play] { width: 69px; }
+/* Shift only the contents. Changing padding would redistribute narrow flex items. */
+.rui98 .rui-album-tools .rui-btn:active { padding: 0; }
+.rui98 .rui-album-tools .rui-btn:active > * { translate: 1px 1px; }
+.rui98 .rui-album-tools:lang(en) .rui-btn:first-child { width: 86px; }
+.rui98 .rui-album-tools:lang(en) .rui-btn[data-play] { width: 78px; }
+.rui-album-tools i {
+  display: block;
+  width: 9px;
+  height: 12px;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  background: currentColor;
+}
+.rui-album-tools [data-step="-1"] i { transform: scaleX(-1); }
+.rui-album-tools [data-play] i { color: #006633; }
+.rui-album-tools .is-playing i {
+  clip-path: none;
+  background: linear-gradient(to right, currentColor 33%, transparent 33% 67%, currentColor 67%);
+}
+
+.rui-album-status {
+  display: grid;
+  flex: 0 0 23px;
+  grid-template-columns: minmax(0, 2.05fr) minmax(88px, 1fr) minmax(52px, .6fr) 14px;
+  gap: 3px;
+  margin-inline: 2px;
+}
+.rui-album-status span {
+  display: flex;
+  align-items: center;
+  padding-inline: 8px;
+  box-shadow: inset 1px 1px #888, inset -1px -1px #fff;
+  white-space: nowrap;
+}
+.rui-album-status b {
+  font-weight: inherit;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.rui-album-status::after {
+  content: "";
+  align-self: end;
+  height: 14px;
+  background: repeating-linear-gradient(135deg, #808080 0 2px, white 2px 3px, transparent 3px 5px);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+@media (pointer: coarse) {
+  .rui-album-bar, .rui-album-tools { flex-basis: 46px; }
+  .rui-album-bar button { width: 78px; height: 44px; }
+  .rui-album-popup { max-height: calc(100% - 46px); }
+  .rui-album-popup button { min-height: 44px; }
+}
+@container rui-album (width <= 440px) {
+  .rui-album-bar, .rui-album-tools { flex-basis: 46px; }
+  .rui-album-bar button { width: 78px; height: 44px; }
+  .rui-album-popup { max-height: calc(100% - 46px); }
+  .rui-album-popup button { min-height: 44px; }
+  .rui-album-tools { gap: 4px; }
+  .rui-album-tools .rui-btn { gap: 4px; }
+  .rui-album-tools .rui-btn:first-child { width: 66px; }
+  .rui98 .rui-album-tools:lang(en) .rui-btn:first-child { width: 80px; }
+  .rui98 .rui-album-tools:lang(en) .rui-btn[data-step] { width: 72px; }
+}
+@container rui-album (width < 319px) {
+  .rui-album-tools svg { display: none; }
+  .rui-album-tools .rui-btn:first-child { width: 48px; }
+  .rui98 .rui-album-tools:lang(en) .rui-btn:first-child { width: 60px; }
+  .rui-album-status span { padding-inline: 4px; }
+}
+@container rui-album (height < 240px) {
+  .rui-album-tools { margin-block: 3px; }
+  .rui-album-status { display: none; }
+}

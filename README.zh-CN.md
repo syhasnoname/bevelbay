@@ -1,0 +1,70 @@
+<p align="center">
+  <img src="skills/bevelbay/assets/brand/bevelbay.svg" width="88" height="88" alt="BevelBay 像素灯塔">
+</p>
+
+# BevelBay
+
+[English](README.md) · **简体中文**
+
+BevelBay 是一套复古网页设计系统。它的第一款主题 **Teal98** 能把个人主页变成 Windows 98 风格的桌面。「关于我」和「夏日相册」各有一扇窗口，可以随手拖到一边，也可以最小化到任务栏。
+
+组件用原生 HTML、CSS 和 JavaScript 写成。给现有网页添几个立体按钮，单用 CSS 就够了。也可以把 [BevelBay Skill](skills/bevelbay/SKILL.md) 交给编程助手，让它帮你搭个完整的主页。
+
+[在线演示](https://syhasnoname.github.io/bevelbay/?lang=zh-CN) · [下载](https://github.com/syhasnoname/bevelbay/releases) · [Teal98 使用指南](docs/teal98.zh-CN.md) · [版本记录](CHANGELOG.md) · [参与开发](CONTRIBUTING.zh-CN.md) · [MIT](LICENSE)
+
+![Teal98 桌面，关于我和夏日相册同时打开](docs/previews/desktop.png)
+
+## 先玩玩夏日相册
+
+解压源码，用浏览器打开 [showcase/index.html](showcase/index.html)。不用装依赖或启动服务器，断网也能玩。如果打开的是英文桌面，点任务栏上的 **中** 就能切到中文。
+
+在「夏日相册」里点「下一张」，一辆红色电车正沿着海岸驶过。点任务栏上的 **EN**，相册左下角的 `晚霞.bmp` 变成了 `Sunset.bmp`，电车还在原地。
+
+切回中文，点桌面上的灯塔「组件示例」，选「按钮」。按住「确定」，看看边框怎么凹下去。「复制代码」会复制这段 HTML，配上 [theme.css](skills/bevelbay/assets/themes/teal98/theme.css) 就能在自己的网页里用。
+
+- 在[个人主页的 HTML 文件](skills/bevelbay/assets/examples/index.html)里找到 `BevelBay.createHome`，修改 `name`、`bio` 和 `message`，就能换上你的名字、简介和留言。
+- 打开[相册设置](skills/bevelbay/assets/examples/preferences.html)，选「倒序播放」，再点「开始预览」。设置只保存在当前页，刷新后恢复默认值。
+
+示例会优先使用浏览器偏好的语言，默认用英文。在网址末尾加上 `?lang=zh-CN` 或 `?lang=en`，就能指定用简体中文或英文打开。
+
+## 让编程助手搭个主页
+
+BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的用法说明和示例。
+
+使用 [Codex](https://developers.openai.com/codex/skills/) 时，把源码里的 `skills/bevelbay/` 整个文件夹复制到项目的 `.agents/skills/` 下。如果下载的是 Skill 压缩包，直接解压到这里就行。已有同名文件夹时，先检查有没有自己改过的文件，以免覆盖。
+
+装好后，项目里应该能找到 `.agents/skills/bevelbay/SKILL.md`。如果助手能读取本地文件，也可以让它直接读源码里的 [skills/bevelbay/SKILL.md](skills/bevelbay/SKILL.md)。
+
+> 用 $bevelbay 的 Teal98 主题给我做个简体中文个人主页。「关于我」和「夏日相册」各开一扇窗口，手机上能左右滑动翻照片。
+
+自己改几句简介，再接着说。
+
+> 再加个「随笔」窗口，放两篇短文。沿用原来的桌面和任务栏，别动我刚改好的简介。
+
+做英文站也可以一直用中文沟通。
+
+> 用 $bevelbay 给我做个英文主页，放上 About Me 和 Summer Album。继续用中文回复我。
+
+## 给现有按钮换个样式
+
+把 [theme.css](skills/bevelbay/assets/themes/teal98/theme.css) 放在 HTML 文件旁边，保留[许可文件](LICENSE)。用 `.rui98` 包住要换样式的部分，页面里的其他按钮就不会跟着变。
+
+```html
+<link rel="stylesheet" href="./theme.css">
+<div class="rui98">
+  <button class="rui-btn" type="button">打开相册</button>
+</div>
+```
+
+复选框、单选框、下拉框、进度条和分组框还需要在 `theme.css` 后加载 [forms.css](skills/bevelbay/assets/themes/teal98/forms.css)。照着[控件指南](skills/bevelbay/references/controls.zh-CN.md)给原有的 HTML 加上对应的类名，表单的校验和提交逻辑都可以保留。
+
+<p>
+  <img src="docs/previews/mobile.png" width="288" alt="手机上的夏日相册">
+  <img src="docs/previews/preferences.png" width="288" alt="只为相册设置面板换肤的页面">
+</p>
+
+## 版本与许可
+
+当前候选版为 **0.1.0-rc.3**。如果你用过早期的 Retro UI 预览版，升级前可以先看看[迁移说明](docs/teal98.zh-CN.md#从早期预览迁移)。
+
+代码、文档和项目原创素材采用 [MIT 许可](LICENSE)。Copyright (c) 2026 BevelBay contributors.

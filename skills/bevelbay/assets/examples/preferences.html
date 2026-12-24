@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>相册设置 · BevelBay Teal98</title>
+  <link rel="stylesheet" href="../themes/teal98/theme.css">
+  <link rel="stylesheet" href="../themes/teal98/forms.css">
+  <link rel="stylesheet" href="preferences.css">
+  <script defer src="../locales/language.js"></script>
+  <script defer src="preferences.js"></script>
+</head>
+<body>
+  <main class="preferences-demo">
+    <header>
+      <h1 data-copy="album">夏日相册</h1>
+      <button type="button" class="rui-language">English</button>
+      <button type="button" id="preferences-help" data-copy="help" aria-expanded="false" aria-controls="preferences-tips">帮助</button>
+    </header>
+    <p data-copy="intro">设置仅在本页演示，刷新后恢复默认值。</p>
+    <p id="preferences-tips" data-copy="tips" hidden>选一张图作为预览起点。取消自动放映后，可手动切换到下一张。点「还原」可撤销上次保存后的修改。</p>
+
+    <form class="rui98 rui-panel" id="album-preferences" aria-labelledby="preferences-title" autocomplete="off">
+      <h2 id="preferences-title" data-copy="title">相册设置</h2>
+
+      <fieldset class="rui-group">
+        <legend data-copy="playback">放映方式</legend>
+        <div class="preferences-row">
+          <label><input class="rui-check" type="checkbox" name="automatic" checked><span data-copy="automatic">自动放映</span></label>
+          <label><span data-copy="interval">间隔</span>
+            <select class="rui-select" name="seconds">
+              <option value="2">2 秒</option>
+              <option value="3" selected>3 秒</option>
+              <option value="5">5 秒</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="rui-group">
+        <legend data-copy="order">播放顺序</legend>
+        <div class="preferences-row">
+          <label><input class="rui-radio" type="radio" name="order" value="forward" checked><span data-copy="forward">顺序播放</span></label>
+          <label><input class="rui-radio" type="radio" name="order" value="reverse"><span data-copy="reverse">倒序播放</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="rui-group">
+        <legend data-copy="preview">放映预览</legend>
+        <div class="preferences-photos">
+          <button class="rui-btn" type="button" aria-pressed="true">
+            <svg viewBox="0 0 64 32" aria-hidden="true">
+              <path fill="#348bda" d="M0 0h64v32H0z"/>
+              <path fill="#83d6ff" d="M0 9h64v10H0z"/>
+              <path fill="#fff" d="M5 7h4V5h7v2h5v2H5zM37 9h5V6h3V3h7v3h4v3h8v2H37z"/>
+              <path fill="#217289" d="M0 13h8v2h6v2h5v3H0zM49 17h6v-2h5v-2h4v7H49z"/>
+              <path fill="#04a6bc" d="M0 19h64v13H0z"/>
+              <path fill="#51e2db" d="M0 24h64v8H0z"/>
+              <path fill="#fff" d="M24 21h6v-9zM31 21h4l-4-6zM5 26h9v1H5zM43 23h8v1h-8zM28 28h9v1h-9z"/>
+              <path fill="#143450" d="M22 22h15l-3 2h-9z"/>
+            </svg>
+            <span data-copy="breeze">海风</span>
+          </button>
+          <button class="rui-btn" type="button" aria-pressed="false">
+            <svg viewBox="0 0 64 32" aria-hidden="true">
+              <path fill="#ad518d" d="M0 0h64v32H0z"/>
+              <path fill="#fa8078" d="M0 7h64v14H0z"/>
+              <path fill="#ffd08b" d="M4 5h15v1H4zM12 9h15v1H12zM0 14h64v5H0z"/>
+              <circle fill="#fff3b1" cx="42" cy="15" r="6"/>
+              <path fill="#644271" d="M0 12h8v2h6v2h9v2h8v1H0zM50 17h5v-2h5v-3h4v7H50z"/>
+              <path fill="#ff9b78" d="M0 19h64v5H0zM0 27h64v1H0z"/>
+              <path fill="#ffeb96" d="M37 20h10v1H37zM40 22h5v1h-5zM38 25h9v1h-9zM34 29h12v1H34z"/>
+              <path fill="#362340" d="M8 6h2v25H8zM4 9h10v1H4zM0 10L64 0v1L0 11zM0 27h13v2h10v3H0z"/>
+            </svg>
+            <span data-copy="sunset">晚霞</span>
+          </button>
+          <button class="rui-btn" type="button" aria-pressed="false">
+            <svg viewBox="0 0 64 32" aria-hidden="true">
+              <path fill="#192452" d="M0 0h64v32H0z"/>
+              <path fill="#334e92" d="M0 12h64v7H0zM0 24h64v1H0z"/>
+              <circle fill="#d7f3ff" cx="19" cy="8" r="4"/>
+              <path fill="#e3faff" d="M8 4h1v1H8zM31 9h1v1h-1zM4 12h1v1H4zM39 3h1v1h-1zM56 6h1v1h-1z"/>
+              <path fill="#6aa9db" d="M16 20h7v1h-7zM14 23h7v1h-7zM18 26h7v1h-7zM13 29h9v1h-9z"/>
+              <path fill="#787e99" d="M48 10L25 7v6z"/>
+              <path fill="#ece7d6" d="M48 10h4l2 14h-8z"/>
+              <path fill="#df525e" d="M47 16h6v3h-6z"/>
+              <path fill="#11182e" d="M46 9l4-5 4 5v3h-8zM35 26h6v-4h14v-2h9v12H28v-3h7z"/>
+              <path fill="#ffed98" d="M48 9h4v2h-4z"/>
+            </svg>
+            <span data-copy="night">星夜</span>
+          </button>
+        </div>
+        <div class="preferences-progress">
+          <progress class="rui-progress" aria-label="放映进度" value="1" max="3"></progress>
+          <span>1 / 3</span>
+          <button class="rui-btn" type="button" id="preferences-play">开始预览</button>
+        </div>
+      </fieldset>
+
+      <footer>
+        <output role="status">默认设置</output>
+        <button class="rui-btn" type="submit" data-copy="save">保存</button>
+        <button class="rui-btn" type="reset" data-copy="restore">还原</button>
+      </footer>
+    </form>
+  </main>
+</body>
+</html>

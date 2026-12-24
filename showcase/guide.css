@@ -1,0 +1,97 @@
+/* The lighthouse opens the component examples. Keep user project icons unchanged. */
+.rui98 .rui-shortcut[data-app="guide"] > svg { display: none; }
+.rui98 .rui-shortcut[data-app="guide"]::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  background: url("../skills/bevelbay/assets/brand/bevelbay.svg") center/contain no-repeat;
+}
+
+.rui98 .rui-guide {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  height: 100%;
+  font: 14px/1.4 var(--rui-font);
+  color: #101010;
+  padding: 12px;
+  max-width: 720px;
+  margin: auto;
+}
+.rui98 .rui-guide nav { display: flex; flex: none; flex-wrap: wrap; gap: 1px; }
+.rui98 .rui-guide nav button {
+  min-width: max-content;
+  padding: 0 10px;
+  height: 30px;
+  font-size: 13px;
+}
+.rui98 .rui-guide nav button[aria-pressed=true] {
+  position: relative;
+  color: #000080;
+  box-shadow: inset 1px 1px #fff, inset -1px 0 #000, inset -2px 0 #808080;
+  margin: -2px 0;
+  height: 34px;
+}
+.rui-guide-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  box-shadow: var(--rui-raised);
+}
+.rui-guide-pane p { margin: 0 0 10px; min-height: 40px; }
+.rui-sample {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-height: 50px;
+  margin-bottom: 10px;
+}
+.rui-sample .rui98, .rui-sample label { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.rui-sample .rui-btn[aria-pressed] { width: 44px; min-width: 44px; height: 44px; padding: 0; }
+.rui-sample .rui-btn[aria-pressed=true] { box-shadow: var(--rui-inset); background: #e1e1e1; }
+.rui-guide .rui-sample input.rui-field { width: min(165px, 46vw); }
+.rui-guide .rui-sample form:has(.rui-group) { display: block; width: 100%; }
+.rui-guide .rui-sample .rui-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 2px;
+  padding: 4px 7px 8px;
+}
+.rui-guide .rui-sample .rui-group label { gap: 1px; flex-wrap: nowrap; }
+.rui-guide .rui-sample a { font: 13px/20px var(--rui-font); color: #000080; }
+.rui98 .rui-guide textarea {
+  display: block;
+  resize: none;
+  width: 100%;
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 60px;
+  margin-bottom: 10px;
+  font: 13px/17px Consolas, monospace;
+  background: white;
+  color: #000062;
+  border: 0;
+  padding: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rui-guide-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.rui-guide-actions button { flex: none; }
+@media (max-width: 480px), (pointer:coarse) {
+  .rui98 .rui-guide { padding: 7px; }
+  .rui98 .rui-guide nav button { flex: 1 0 auto; padding: 0 3px; height: 44px; }
+  .rui98 .rui-guide nav button[aria-pressed=true] { height: 48px; }
+  .rui-guide-pane { padding: 9px; }
+  .rui-guide-pane p { margin-bottom: 5px; min-height: 0; }
+  .rui-guide-pane .rui-sample { gap: 3px; margin-bottom: 6px; min-height: 44px; }
+  .rui-guide .rui-sample input.rui-field { width: min(150px, 40vw); }
+  .rui-guide .rui-sample .rui-group { gap: 0; padding: 0 4px 4px; }
+  .rui-guide .rui-sample .rui-group label { min-height: 44px; }
+  .rui-guide .rui-sample a { display: flex; min-height: 44px; align-items: center; }
+  .rui98 .rui-guide textarea { margin-bottom: 6px; }
+}

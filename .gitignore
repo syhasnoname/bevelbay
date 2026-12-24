@@ -1,0 +1,31 @@
+# Generated files and machine-specific settings
+/dist/
+node_modules/
+__pycache__/
+*.py[cod]
+/.agents/
+/.codex/
+/.aws/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+playwright-report/
+test-results/
+
+# Keep project management, prototypes and past AI experiments local.
+/AGENTS.md
+/prototypes/
+/docs/architecture.md
+/docs/board.md
+/docs/candidate.md
+/docs/preview.md
+/docs/release-prep.md
+/evals/*
+!/evals/check-delivery.cjs
+!/evals/fixtures/
+/evals/fixtures/*
+!/evals/fixtures/delivery/
+!/evals/selection/
+/evals/selection/*
+!/evals/selection/delivery.html.txt
