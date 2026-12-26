@@ -52,6 +52,10 @@ The site and the conversation can be in different languages.
 
 > Use $bevelbay to build a homepage in Simplified Chinese with 关于我 and 夏日相册. Reply in English.
 
+For an existing site, tell the assistant which form should change and what should stay put.
+
+> Use $bevelbay to give the shipping address form a Windows XP look. Keep the billing form and order summary as they are.
+
 Already have a site? The [guide to updating a page](skills/bevelbay/references/changes.md) shows how to reuse your existing controls and keep hand edits between requests.
 
 ## Style a button with CSS

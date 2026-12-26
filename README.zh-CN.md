@@ -52,6 +52,10 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 
 > 用 $bevelbay 给我做个英文主页，放上 About Me 和 Summer Album。继续用中文回复我。
 
+如果同一页有两张相似的表单，可以直接点明要改哪一张。
+
+> 用 $bevelbay 把收货地址表单换成 Windows XP 风格。账单地址表单和订单摘要保持原样。
+
 想给自己的页面加一个控件？[续改指南](skills/bevelbay/references/changes.zh-CN.md)介绍了怎样复用已有功能、保留两轮请求之间的手动修改。
 
 ## 给现有按钮换个样式

@@ -2,11 +2,15 @@
 
 [English](cobaltxp.md) · [相册设置](../assets/examples/album-settings.html)
 
+明确点名 CobaltXP 或要求 Windows XP 风格时选用本主题。只要求蓝色并不意味着要换主题。没有指定主题时，已有区域保留原样，新建 BevelBay 页面默认用 [Teal98](controls.zh-CN.md)。
+
+动手前先查安装包的 `assets/themes/cobaltxp/`，旧包可能缺少需要的样式。CobaltXP 支持面板、标签、文本输入框、提示、错误、按钮、复选框，以及可选的标题栏和状态栏。下拉选择框、菜单、工具栏和完整桌面尚无对应样式。缺少文件或控件支持时说明具体缺口，保留原页。只有用户明确允许，才使用可行的替代方案并说明实际选择。
+
 离线打开示例，在地址末尾加 `?lang=zh-CN` 可直接用简体中文打开。改个相册名并保存。取消勾选「自动开始放映」，再点「还原」。刚保存的名字还在，复选框恢复勾选。刷新页面后，两项都会恢复初始值。试着清空名称再保存，可以同时看到错误提示和焦点框。
 
 ## 给表单加样式
 
-下面假设页面与 `assets` 目录同级。引入一次 [theme.css](../assets/themes/cobaltxp/theme.css)，用到复选框时再加 [forms.css](../assets/themes/cobaltxp/forms.css)。已有表单保留原来的提交地址、事件、标签和字段名称。
+下面假设页面与 `assets` 目录同级。引入一次 [theme.css](../assets/themes/cobaltxp/theme.css)，需要给原生复选框加样式时再加 [forms.css](../assets/themes/cobaltxp/forms.css)。已有表单保留原来的提交地址、事件、标签和字段名称。
 
 ```html
 <link rel="stylesheet" href="assets/themes/cobaltxp/theme.css">
@@ -25,28 +29,26 @@
 </form>
 ```
 
-- 给最小的独立区域加上 `rui-theme-cobaltxp`。需要蓝色边框和暖灰底面时再加 `rui-panel`。不要放进 `rui98` 区域，也不要在同一元素上叠加两个主题类。
-- `rui-primary` 给主按钮加蓝色内沿。实际操作由按钮类型和应用决定。原生重置会恢复初始值。[示例脚本](../assets/examples/album-settings.js)把最近保存的设置留在内存里，点「还原」时再读回来。
+- 给最小的独立容器加上 `rui-theme-cobaltxp`。根元素可兼用 `rui-panel` 画蓝色边框和暖灰底面，控件放在根内。主题会影响内部所有 `label`，只改一个按钮时也要核对范围。
+- 在应用或用户指定的主操作 `button.rui-btn` 上加 `rui-primary`，不要按排列顺序猜测。蓝色内沿不改变按钮行为。原生重置会恢复初始值。[示例脚本](../assets/examples/album-settings.js)把最近保存的设置留在内存里，点「还原」时再读回来。
 - 校验失败时设置 `aria-invalid="true"`，让 `aria-describedby` 指向已显示的错误。输入有效后清除错误状态，隐藏错误并重新关联提示。禁用和只读沿用原生 `disabled` 与 `readonly`。给控件四周的焦点框留出空间。
-- 复制样式时附上[许可证](../LICENSE)。字体由设备提供，无需主题脚本、图标包、图片或外部请求。海湾风景和相册插画仅用于示例。
+- 沿用宿主的语言机制。采用示例的语言助手时才引入 [language.js](../assets/locales/language.js)，译文由应用提供。复制文件时附上[许可证](../LICENSE)。换肤无需主题脚本、插画、Teal98 基础样式或外部请求。
 
 ## 在同一页使用 CobaltXP 和 Teal98
 
 打开[两张相册表单](../assets/examples/album-pair.html)。在个人相册里输入新名字，切换主题，先别保存。清空共享相册的名称并保存，只有共享相册会报错。再切回个人相册原来的主题，看看刚才的草稿。
 
-两个主题的样式各加载一次，最后加载页面布局样式。用到复选框时，给相应主题加上 forms.css。两个表单各用一个根元素，标签关联的 ID 全页唯一，各自管理保存值和错误提示。
+两个主题分别按需加载，按路径去重，最后加载页面布局样式。不同主题的同名文件各有用途，两组主题的先后顺序可以互换。两个表单各用一个根元素，标签和描述关联的 ID 全页唯一，各自管理数据和反馈。
 
 ```html
 <form id="personal" class="rui-theme-cobaltxp rui-panel">…</form>
 <form id="shared" class="rui98 rui-panel">…</form>
 ```
 
-如果只需一次性换肤，替换个人表单的主题类即可。若整个页面已经有主题根，先拆分区域。把新主题嵌在旧主题里，两套规则都会影响内部控件。
+一次性换肤只在源文件中替换目标根的主题类，保留其他类、属性、控件和绑定，不带入示例切换器或额外栏位。不要叠加或嵌套主题根。若已有 `body.rui98` 等祖先导致目标无法隔离，说明需要拆分哪些区域，获得授权后再改外围页面。
 
-[示例的切换按钮](../assets/examples/album-pair.js)在原表单上切换主题，保留草稿和输入选区。缺少任一份 CobaltXP 样式时，个人区仍使用 Teal98。[示例布局](../assets/examples/album-pair.css)为两种边框都留了空间。接入自己的页面后，要复查共享区和页脚的位置，尤其要留意窄屏标签换行的影响。
+需要实时预览时，可参考[示例切换器](../assets/examples/album-pair.js)。它确认两份所需样式都已生效后才切换原根，失败时保留 Teal98 并显示说明。切换主题和语言时核对键盘焦点、输入选区、草稿、勾选和报错状态。[示例布局](../assets/examples/album-pair.css)为两种边框都留了空间。在宽屏、320 像素窄屏和宽屏内的 320 像素容器中[对照周边元素](changes.zh-CN.md#保持周边布局)。
 
 ## 添加标题栏和状态栏
 
-要组合出[相册小工具](../assets/examples/album-tool.html)，在 CobaltXP 的控件样式之后加上 [tools.css](../assets/themes/cobaltxp/tools.css)。把标题放进 `.rui-tool-title`，把 `output.rui-status-cell` 放进 `.rui-statusbar`，用输出元素的 `for` 属性关联字段 ID。[示例布局](../assets/examples/album-tool.css)把内边距留给表单正文，让两条栏贴着外框。
-
-普通表单无需加载 tools.css。现有桌面、工具栏和窗口控件继续使用 Teal98。
+只有明确需要工具标题栏或状态栏时，才在 CobaltXP 控件样式之后加上 [tools.css](../assets/themes/cobaltxp/tools.css)。[相册小工具](../assets/examples/album-tool.html)使用 `header.rui-tool-title > h1` 和 `.rui-statusbar > output.rui-status-cell`。用输出元素的 `for` 属性关联字段 ID，随表单操作更新反馈。[示例布局](../assets/examples/album-tool.css)把内边距留给表单正文，让两条栏贴着外框。普通标题和消息无需加载工具样式。

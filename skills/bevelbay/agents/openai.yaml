@@ -1,6 +1,6 @@
 interface:
   display_name: "BevelBay"
-  short_description: "Build Win98 desktops, standalone tools and forms"
+  short_description: "Build Teal98 desktops, tools and CobaltXP forms"
   icon_small: "./assets/brand/bevelbay.svg"
   brand_color: "#008080"
   default_prompt: "Use $bevelbay to build a Teal98 desktop with About Me, a Summer Album and a switch between English and Simplified Chinese."

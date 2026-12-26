@@ -2,11 +2,13 @@
 
 [简体中文](controls.zh-CN.md)
 
-For a wording change, edit only the requested string, even after a restyle. For a visual change, first locate the existing elements, styles, event bindings and source of state. Check for local edits. Reuse [theme.css](../assets/themes/teal98/theme.css) and verify it supports the requested states. If missing, load it once. Keep the [license](../LICENSE) with copied files.
+New BevelBay pages default to Teal98. On existing pages keep the region's appearance unless asked to change it. For Windows XP styling or an existing XP region, use [CobaltXP](cobaltxp.md). For [wording alone](changes.md), edit only the requested instance and language.
+
+Before styling, locate the elements, styles, event bindings, state and local edits. Reuse Teal98's [theme.css](../assets/themes/teal98/theme.css) or load it once from the installed package. Check support for the requested states. Keep the [license](../LICENSE) with copied files.
 
 ## Style one button
 
-Reuse a `.rui98` ancestor or add the class to the nearest suitable container. Here only Preview gets `rui-btn`. Cancel keeps its original styling.
+Reuse a `.rui98` ancestor or add the class to the nearest independent, unthemed container. Never nest theme roots or put both on one element. Here only Preview gets `rui-btn`. Cancel keeps its original styling.
 
 ```html
 <div class="actions rui98">

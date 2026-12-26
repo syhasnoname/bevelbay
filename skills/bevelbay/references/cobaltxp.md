@@ -2,11 +2,15 @@
 
 [简体中文](cobaltxp.zh-CN.md) · [Album settings](../assets/examples/album-settings.html)
 
-Open the example offline. Add `?lang=en` to the URL to start in English. Rename the album, save, uncheck automatic playback, then select **Restore**. The name you saved stays in place. Reloading the page resets both fields. Try saving a blank name to see an error and the keyboard focus ring together.
+Choose CobaltXP when requested by name or for a Windows XP look. A request for blue alone doesn't authorize a theme change. With no theme specified, preserve the target's current appearance. New BevelBay pages default to [Teal98](controls.md).
+
+Check the installed `assets/themes/cobaltxp/` before editing. An older package may lack a required stylesheet. CobaltXP covers panels, labels, text fields, hints, errors, buttons, checkboxes and optional title and status bars. It doesn't style selects, menus, toolbars or a full desktop. If coverage or files are missing, name the gap and leave the page intact. Use an available fallback only with explicit permission and say what you used.
+
+Open the example offline. Add `?lang=en` to the URL to start in English. Rename the album, save, uncheck automatic playback, then select **Restore**. The saved name stays in place and the box is checked again. Reloading resets both fields. Try saving an empty name to see an error and the keyboard focus ring together.
 
 ## Style a form
 
-This example assumes your page sits next to the `assets` directory. Load [theme.css](../assets/themes/cobaltxp/theme.css) once. Add [forms.css](../assets/themes/cobaltxp/forms.css) only for the checkbox. Keep your own form action, handlers, labels and field names.
+This snippet assumes the page sits next to `assets`. Load [theme.css](../assets/themes/cobaltxp/theme.css) once. Add [forms.css](../assets/themes/cobaltxp/forms.css) only to style a native checkbox. Keep the original action, handlers, labels and field names.
 
 ```html
 <link rel="stylesheet" href="assets/themes/cobaltxp/theme.css">
@@ -25,28 +29,26 @@ This example assumes your page sits next to the `assets` directory. Load [theme.
 </form>
 ```
 
-- Put `rui-theme-cobaltxp` on the smallest independent region. The optional `rui-panel` adds the blue frame and warm background. Keep the region outside any `rui98` ancestor. Never put both theme classes on one element.
-- Use `rui-primary` for the default button's blue inner edge. Its behavior still comes from the button type and your application. A native reset returns to the initial values. The [example script](../assets/examples/album-settings.js) handles saving and restoring an in-memory snapshot.
+- Put `rui-theme-cobaltxp` on the smallest independent container. The root can also take `rui-panel` for a blue frame and warm background. Controls go inside it. The theme styles every `label` inside the root, so check the scope even for a single button.
+- Add `rui-primary` to the `button.rui-btn` designated as primary by the app or user. Button order doesn't establish priority. The blue inner edge has no effect on behavior. Native reset restores initial values. The [example script](../assets/examples/album-settings.js) handles saving and restoring an in-memory snapshot.
 - On error, set `aria-invalid="true"` and point `aria-describedby` to the visible error. Clear the invalid state, hide the error and reconnect the hint when the value is valid. Use native `disabled` and `readonly` attributes. Leave room around controls for the focus outline.
-- Include [the license](../LICENSE) when copying the styles. Fonts come from the device. No theme script, icon pack, image or external request is needed. The scenery and album illustration belong to the example.
+- Keep the host's language handling. Use [language.js](../assets/locales/language.js) only if adopting the example's language helper. The app supplies translations. Include [the license](../LICENSE) with copied files. Styling needs no theme script, artwork, Teal98 base or external request.
 
 ## Use CobaltXP alongside Teal98
 
 Open [the two albums](../assets/examples/album-pair.html). Type a name in the personal album and switch its theme. Leave the name blank in the shared album and try saving it. The warning belongs to the shared album. Switch the personal album back and check your draft.
 
-For a page with both themes, load each theme’s CSS once, followed by your layout styles. A checkbox needs the matching forms.css. Give the forms separate roots, labels and IDs. Keep the saved values and error messages with the form that owns them.
+Load only the required files from each theme, once per path, then your layout styles. Same-named files from different themes are distinct. Either theme can load first. Give the forms separate roots and unique IDs for labels and descriptions. Keep each form’s data and feedback independent.
 
 ```html
 <form id="personal" class="rui-theme-cobaltxp rui-panel">…</form>
 <form id="shared" class="rui98 rui-panel">…</form>
 ```
 
-For a permanent change, replace only the personal form’s theme class. If the whole page already has a theme, separate the regions first. Nesting one root inside the other lets both sets of rules reach the same controls.
+For a permanent restyle, replace only the target root's theme class in its source. Preserve other classes, attributes, controls and bindings. Leave out the demo switch and extra bars. Never combine roots on one node or nest them. If a themed ancestor such as `body.rui98` prevents isolation, explain which regions would need separating and get approval before changing the surrounding page.
 
-The [demo switch](../assets/examples/album-pair.js) uses the existing form element so drafts and selections survive. If either CobaltXP stylesheet is missing, the personal form keeps Teal98. The [page layout](../assets/examples/album-pair.css) leaves room for both sets of borders. Check the shared form and footer after switching, especially when labels wrap. The control styles alone can’t guarantee the same layout on every site.
+For a live preview, the [demo switch](../assets/examples/album-pair.js) checks that both required stylesheets take effect before switching the existing root. On failure it keeps Teal98 and shows a message. Test keyboard focus, text selection, drafts, checks and errors across theme and language changes. The [page layout](../assets/examples/album-pair.css) allows for both borders. [Compare nearby elements](changes.md#keep-neighbors-in-place) at wide and 320 px widths, including a narrow container on a wide page.
 
 ## Add a title and status bar
 
-For the [album tool](../assets/examples/album-tool.html), add [tools.css](../assets/themes/cobaltxp/tools.css) after the other CobaltXP styles. Put a heading in `.rui-tool-title` and an `output.rui-status-cell` inside `.rui-statusbar`. Associate the output with the fields using their IDs in `for`. The [example layout](../assets/examples/album-tool.css) puts padding on the form body so the bars reach the frame.
-
-Leave out tools.css for a plain form. Existing desktops, toolbars and window controls still use Teal98.
+Only for a requested tool title or status bar, add [tools.css](../assets/themes/cobaltxp/tools.css) after the other CobaltXP styles. The [album tool](../assets/examples/album-tool.html) uses `header.rui-tool-title > h1` and `.rui-statusbar > output.rui-status-cell`. List the field IDs in `for` and update the output from the form's own actions. The [example layout](../assets/examples/album-tool.css) puts padding on the form body so the bars reach the frame. Plain headings and messages need no tools stylesheet.

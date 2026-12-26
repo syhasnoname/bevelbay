@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.6.0-alpha.3
+
+- [Choose a theme for one form](docs/releases/0.6.0-alpha.3.md#english). The Skill now covers CobaltXP alongside Teal98 and explains how to undo a restyle without losing later edits.
+
 ### 0.6.0-alpha.2
 
 - [Try two themes on one page](docs/releases/0.6.0-alpha.2.md#english). Switch the personal album between CobaltXP and Teal98 while you edit. The shared album stays in Teal98 and keeps its own saved settings.
@@ -147,6 +151,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.6.0-alpha.3
+
+- [只为目标表单选择主题](docs/releases/0.6.0-alpha.3.md#简体中文)。更新编程助手的双语指南，说明何时选用 CobaltXP、何时沿用 Teal98，如何撤回换肤并保留后来的手改。
 
 ### 0.6.0-alpha.2
 

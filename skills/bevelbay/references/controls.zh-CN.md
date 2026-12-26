@@ -2,11 +2,13 @@
 
 [English](controls.md)
 
-只改文案时，即使上一轮刚换过肤，也只改指定文字。调整外观前，先找到原有元素、样式、事件绑定和状态来源，核对用户的手动修改。已有 [theme.css](../assets/themes/teal98/theme.css) 时复用原文件，确认它支持所需状态。缺少时再加载一次。复制文件时保留[许可](../LICENSE)。
+新建 BevelBay 页面默认使用 Teal98。已有页面未要求换肤时保留目标区域的外观。需要 Windows XP 风格或已有 XP 区域时，参阅 [CobaltXP](cobaltxp.zh-CN.md)。[只改文案](changes.zh-CN.md)时只动指定实例和语言。
+
+调整外观前，找到原有元素、样式、事件绑定和状态来源，核对用户的手改。复用 Teal98 的 [theme.css](../assets/themes/teal98/theme.css)，缺少时从安装包引入一次，确认支持所需状态。复制文件时保留[许可](../LICENSE)。
 
 ## 只给一个按钮换肤
 
-沿用已有的 `.rui98` 祖先元素，若没有，就给最近的合适容器加上这个类。下面只给「预览」加 `rui-btn`，「取消」保留原有样式。
+沿用已有的 `.rui98` 祖先元素，或给最近的无主题独立容器加上这个类。不要嵌套或叠加主题根。下面只给「预览」加 `rui-btn`，「取消」保留原有样式。
 
 ```html
 <div class="actions rui98">

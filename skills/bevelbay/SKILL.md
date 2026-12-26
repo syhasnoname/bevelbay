@@ -1,23 +1,32 @@
 ---
 name: bevelbay
-description: "Build or extend Windows 98-style web desktops, standalone tools, read-only inboxes, file manager demos, folder trees, menu bars, toolbars, searchable lists, reading panes, confirmation dialogs and native forms with BevelBay's Teal98 theme. Use for a Win98 app, a new window or a scoped restyle of a single button, input or form. 适用于复古网页桌面、独立工具、只读收件箱、文件管理器示例、目录树、菜单栏、工具栏、列表详情、给已有搜索页加阅读区、操作确认、已有页面增量修改和单个控件或表单换肤。Skip unrelated copy edits, OS troubleshooting, image generation and unrelated retro styles."
+description: "Build or extend BevelBay web UIs. Use Teal98 for Windows 98 desktops, app windows, standalone tools, inboxes, file managers, trees, menus, toolbars, searchable lists, reading panes, confirmations and forms. Use CobaltXP for Windows XP-style form controls and optional title and status bars. Restyle a single control or independent region. 适用于 Win98 网页桌面、独立工具、收件箱、文件管理器、目录树、菜单栏、工具栏、列表与阅读区、操作确认、XP 风格表单、单控件或独立区域换肤和已有页面续改。Skip unrelated copy edits, OS troubleshooting, image generation and unrelated retro styles."
 ---
 
 # BevelBay
 
-Reread the current source on every request, including manual edits since the last change. For wording alone, edit the requested text at its source in the target language. Verify that the diff contains only the requested string replacements. Leave markup, formatting, dependencies and other translations untouched.
+Reread the current source and manual edits on every request. For wording alone, locate the exact instance and language. Verify that only the requested string literals changed. Leave themes, formatting and other translations untouched.
+
+## Choose a theme for the target
+
+- Follow an explicit theme request. Otherwise keep the existing region's theme or native styling. New BevelBay pages default to Teal98 (Windows 98). Color and language alone never select a theme.
+- For CobaltXP or Windows XP forms, see [CobaltXP](references/cobaltxp.md) or [XP 表单与工具](references/cobaltxp.zh-CN.md). Use `.rui-theme-cobaltxp` and `assets/themes/cobaltxp/theme.css` for panels, labels, text fields, hints, errors and buttons. Add that directory's `forms.css` for styled checkboxes and `tools.css` only for a requested title or status bar. Desktops, menus and toolbars are Teal98 only (`.rui98`, `assets/themes/teal98/`).
+- Check installed files and coverage first. Explain missing files or unsupported features. Clarify conflicting requirements. Substitute only an explicitly authorized alternative. Keep one root per independent region. Never stack or nest roots.
 
 ## Choose the page language
 
-- Follow the user's explicit target language. Otherwise keep the existing site's language and locale handling. For a new site, follow the language of the request.
-- Keep the conversation language independent. For “帮我做英文主页”, answer in Chinese and build the site in English. For “Build a Chinese desktop”, answer in English and build it in Simplified Chinese.
-- Teal98 ships English (`en`) and Simplified Chinese (`zh-CN`). For a single-language page, set its HTML `lang` and pass the locale explicitly. For a bilingual page, keep the starter's language switch and provide both versions of new text. Preserve user-authored copy and assets unless asked to change them.
+- Follow the explicit page language. Otherwise keep the site's locale handling or follow the request language for a new site. For “帮我做英文主页”, answer in Chinese and build the site in English.
+- Examples support English (`en`) and Simplified Chinese (`zh-CN`). Set HTML `lang` and pass the locale explicitly for a single language. Keep an existing language switch and translate new text in both languages on bilingual pages. Preserve user-authored copy and assets.
 
 ## Choose the smallest change
 
 For local UI changes, first mark which elements beside and below the target must stay put. Record their bounds and the target's available width and height. Check the host and component box models, including minimum sizes, padding, gaps and wrapping. Adjust only that instance. Preserve manual edits, focus, disabled behavior and touch targets. Compare bounds and overflow under the same conditions, widths and states. Without a browser, estimate from the CSS and report what remains untested.
 
-For layout checks, component combinations and selective undo, see [Building and updating a page](references/changes.md) or [新建与续改页面](references/changes.zh-CN.md). Track each request's diff separately so later edits survive a partial undo.
+For follow-ups and selective undo, see [Building and updating a page](references/changes.md) or [新建与续改页面](references/changes.zh-CN.md). Track each diff, including new files. Undo only the requested change. Remove resources added solely for it and now unused. Keep shared files and later edits.
+
+Reuse local resources. Copy only missing files with the [MIT license and credit](LICENSE). Preserve the host's framework, build, routing and events. Use `BevelBay` for new code.
+
+## Teal98 components
 
 | Task | English | 简体中文 |
 | --- | --- | --- |
@@ -31,7 +40,7 @@ For layout checks, component combinations and selective undo, see [Building and 
 | Create a desktop or customize the [starter](assets/examples/index.html) | [Desktop](references/desktop.md) | [新建桌面](references/desktop.zh-CN.md) |
 | Add or update a window on an existing desktop | [Extend an app](references/extend.md) | [追加应用](references/extend.zh-CN.md) |
 
-For buttons, text inputs, hints and errors, reuse or load `theme.css` once. Identify the requested instance, record and control under `.rui98`. Merge classes in the template or renderer. With CSS Modules, keep Teal98 classes global and use module exports for local markers. Resolve conflicts on the target only. Preserve shared rules, custom variables and the app's validation, handlers and state. Use the host's build process. Styling needs no new scripts or dependencies.
+For buttons, text inputs, hints and errors, load `theme.css` once. Match the instance, record and control under `.rui98`. Merge classes in the renderer. With CSS Modules, keep theme classes global and use module exports for local markers. Resolve conflicts on the target only. Preserve shared rules, variables, validation, handlers and state. Styling needs no new scripts.
 
 For a tool title, ordinary action row or status bar, load `theme.css` and `tools.css`. Add classes to the existing elements and preserve their Tab order. A layout change needs no new JavaScript. For a drop-down choice in a form, use a native `select` and add `forms.css` for styling.
 
@@ -41,9 +50,7 @@ To add a new flat single-selection list or confirmation, load `collections.css` 
 
 For expandable hierarchies, add only `tree.css` and `tree.js` to the base theme. With `BevelBay.createTree`, browsing moves `activeId`. Keep the host's current folder, list selection and details intact until the app accepts an activation and calls `tree.setCurrent(id)`.
 
-Bay Mail shows messages beside the list when space permits. In a narrow container, open a message and return to the list. For a desktop window, register `BevelBay.bayMail` once on the existing desktop. The standalone inbox needs no desktop files. File Manager replaces the folder and file lists with a preview until you go back. Both examples use in-memory data and have no disk access. For other tasks, use the user's own records and actions. Leave out both examples' scripts, data and artwork.
-
-Use `BevelBay` for new code and scope styles to `.rui98`. Preserve the host's framework, routing, events and edited files. Reuse the desktop instance and paths in older `RetroUI` projects. Copy only needed resources into the project, reference them with local paths and include the [MIT license and credit](LICENSE) with copied code or artwork.
+Bay Mail shows messages beside the list or opens them with a way back in narrow containers. A standalone inbox needs no desktop files. For a window, register `BevelBay.bayMail` once on the existing desktop. Reuse desktop instances and paths in older `RetroUI` projects. File Manager replaces both lists with a preview until you go back. Both demos use in-memory data without disk access. For other tasks, use the user's own records and actions. Omit demo scripts, data and artwork.
 
 ## Check the result
 
