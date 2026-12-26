@@ -1,0 +1,35 @@
+.panel {
+  border-top: 1px dashed #aac1b9;
+  padding: 18px clamp(14px, 4vw, 24px) 22px;
+}
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+.panel p {
+  margin: 10px 0 0;
+  color: #765024;
+  font-size: 13px;
+}
+.panel select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid #85ad9f;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.panel [role="listbox"] > [role="option"] {
+  padding: 10px 12px;
+  border-radius: 5px;
+  font: 500 15px/1.4 system-ui, sans-serif;
+}
+.panel [role="listbox"] > [role="option"][aria-selected="true"] {
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+/* BEGIN PICKER */
+/* END PICKER */

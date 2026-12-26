@@ -92,6 +92,15 @@ def public_files(skill):
         "evals/benchmark/generation.json", "evals/benchmark/generation.py", "evals/benchmark/generation.md",
         "evals/benchmark/generation.zh-CN.md", "evals/benchmark/test_generation.py", "evals/benchmark/record_apps.py",
         "evals/benchmark/regression.py", "evals/benchmark/test_record_apps.py",
+        "evals/benchmark/harbor.json", "evals/benchmark/harbor.md",
+        "evals/benchmark/harbor.zh-CN.md", "evals/benchmark/harbor_rules.py",
+        "evals/benchmark/record_harbor.py", "evals/benchmark/build_harbor.py",
+        "evals/benchmark/evaluate_harbor.py", "evals/benchmark/check-harbor.cjs",
+        "evals/benchmark/test_harbor_rules.py", "evals/benchmark/test_harbor.py",
+        "evals/benchmark/harbor/index.html", "evals/benchmark/harbor/package.json",
+        "evals/benchmark/harbor/package-lock.json", "evals/benchmark/harbor/vite.config.js",
+        "evals/benchmark/harbor/src/Pickup.jsx", "evals/benchmark/harbor/src/Pickup.module.css",
+        "evals/benchmark/harbor/src/host.css", "evals/benchmark/harbor/src/main.jsx",
     ])
     files.update({"skills/bevelbay/" + name: data for name, data in skill.items()})
     return files

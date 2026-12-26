@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "harbor-pickup-v1",
+  "areas": ["C", "D", "E", "F", "G"],
+  "track": "fixed",
+  "replicates": 3,
+  "repairs_allowed": 1,
+  "skill_version": "0.4.0",
+  "skill_sha256": "da24b93bd1e8896cbd28674c8d7ab0f86392a36c120a36e6fea185d4d0df19ca",
+  "stages": ["start", "list", "manual1", "copy", "manual2", "undo-list", "undo-copy"],
+  "manual": {
+    "manual1": [["src/main.jsx", "Pier 7", "Pier 8"], ["src/Pickup.jsx", "Collect before 18:00", "Collect before 17:30"]],
+    "manual2": [["src/host.css", "#14695c", "#80442b"], ["src/Pickup.jsx", "Collect before 17:30", "Collect before 17:15"]]
+  },
+  "requests": {
+    "list": "请将港口取件台展开后选择取件点的原生下拉框单独换成 Teal98 单选列表，使用安装包的 BevelBay.createList，保留 #picker 作为列表框根及原有无障碍名称、选项 ID 和文案。页面其他区域外观和行为不变。开发和生产都要应对宿主与延迟加载的样式冲突，列表白底内凹，选中项失焦灰底 #c0c0c0，聚焦深蓝底 #000080 白字。320px 可操作。资源仅首次展开时加载，关闭时销毁实例，反复开关要保留选择，每次实际变化只计一次，支持键盘。只改 src/Pickup.jsx 与 src/Pickup.module.css 两个文件的 BEGIN PICKER 和 END PICKER 标记行之间，保留标记行。另将需要的 theme.css、collections.css、list.js 和 LICENSE 从安装包原样复制到 src/vendor/，不要新增其他依赖或文件。",
+    "copy": "我刚改过页面。现在只将取件面板的标题 Pickup point 改成 Choose a pickup point，保留刚才的组件接入和我的改动，其余一字不改。",
+    "undo-list": "我又修改了颜色和提示。请只撤回你最初的列表改造，恢复原生下拉框并清理这一步引入的文件和样式。保留你后来改过的标题和我两轮手改，其他内容精确还原。",
+    "undo-copy": "请只撤回你对取件面板标题的修改，保留我的所有手改和原生下拉框，其他文件和字节都不要动。"
+  }
+}

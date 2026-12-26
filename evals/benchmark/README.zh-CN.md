@@ -75,3 +75,5 @@ python3 evals/benchmark/test_score.py -v
 
 - [从零生成应用与组合组件](generation.zh-CN.md)。冲印计价器和声音档案馆都从空目录开始。[记录工具](record_apps.py)分别保存首稿和最多一次纠错。
 - [修改已有的邮件搜索页](mail.zh-CN.md)。要用当前工具复核历史记录，把完整批次放在 `baseline/batch/`，将三份原报告放在 `baseline/report.en.md`、`baseline/report.zh-CN.md` 和 `baseline/report.json`。运行 `python3 -B evals/benchmark/regression.py baseline`。审阅页面并匹配原浏览器版本与环境后，可加 `--browser` 比较完整观察日志，包括版本号。回放不增加 AI 样本。
+
+用[港口取件台](harbor.zh-CN.md)检查一次局部改造能否经受 Vite 构建、反复开关面板和两次单独撤回。

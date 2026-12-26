@@ -75,3 +75,5 @@ The scorer verifies paths and the package digest. Reviewers must verify the evid
 
 - [Build an app from scratch and combine components](generation.md). The print calculator and the sound archive each start in an empty directory. The [recorder](record_apps.py) saves originals and one optional correction separately.
 - [Edit an existing mail filter](mail.md). Preserve each completed batch alongside its reports. To replay it with the current tools, put the evidence in `baseline/batch/` and the three original reports in `baseline/report.en.md`, `baseline/report.zh-CN.md` and `baseline/report.json`. Run `python3 -B evals/benchmark/regression.py baseline`. Add `--browser` only after reviewing the pages and matching the original browser build and environment. It compares the full observation log, including the reported version. Replays add no AI samples.
+
+Try [Harbor pickup](harbor.md) to see how a change holds up in a Vite build, after repeated mounts and through two selective undos.

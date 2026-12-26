@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.5.0-alpha.3
+
+- Try [Harbor pickup](evals/benchmark/harbor.md) in a React app built with Vite. Check when a list loads, whether it cleans up on close and which edits survive two undos. The source includes a small host app and browser checks. The Skill and demo still match 0.4.0.
+
 ### 0.5.0-alpha.2
 
 - Build a print calculator and a sound archive with [two fixed tasks](evals/benchmark/generation.md). Keep the first draft separate from any correction. [Replay a saved mail filter batch](evals/benchmark/README.md#run-the-fixed-tasks) to check earlier results.
@@ -115,6 +119,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.5.0-alpha.3
+
+- 新增[港口取件台](evals/benchmark/harbor.zh-CN.md)。在 React 和 Vite 工程里检查列表的加载时机、关闭后的清理，以及先后撤回两次修改时保留了哪些内容。源码附带原站和浏览器检查脚本，Skill 与演示站沿用 0.4.0。
 
 ### 0.5.0-alpha.2
 
