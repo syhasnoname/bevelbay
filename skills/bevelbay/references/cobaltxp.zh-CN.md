@@ -47,10 +47,10 @@
 <form id="shared" class="rui98 rui-panel">…</form>
 ```
 
-一次性换肤只在源文件中替换目标根的主题类，保留其他类、属性、控件和绑定，不带入示例切换器或额外栏位。不要叠加或嵌套主题根。若已有 `body.rui98` 等祖先导致目标无法隔离，说明需要拆分哪些区域，获得授权后再改外围页面。
+一次性换肤如涉及弹窗，先[核对弹窗归属和授权](collections.zh-CN.md#确定换肤范围)。只在源文件中替换目标根的主题类，保留其他类、属性、控件和绑定，不带入示例切换器或额外栏位。不要叠加或嵌套主题根。若已有 `body.rui98` 等祖先导致目标无法隔离，说明需要拆分哪些区域，获得授权后再改外围页面。
 
 需要实时预览时，可参考[示例切换器](../assets/examples/album-pair.js)。它确认两份所需样式都已生效后才切换原根，失败时保留 Teal98 并显示说明。切换主题和语言时核对键盘焦点、输入选区、草稿、勾选和报错状态。[示例布局](../assets/examples/album-pair.css)为两种边框都留了空间。在宽屏、320 像素窄屏和宽屏内的 320 像素容器中[对照周边元素](changes.zh-CN.md#保持周边布局)。
 
 ## 添加标题栏和状态栏
 
-只有明确需要工具标题栏或状态栏时，才在 CobaltXP 控件样式之后加上 [tools.css](../assets/themes/cobaltxp/tools.css)。[相册小工具](../assets/examples/album-tool.html)使用 `header.rui-tool-title > h1` 和 `.rui-statusbar > output.rui-status-cell`。用输出元素的 `for` 属性关联字段 ID，随表单操作更新反馈。[示例布局](../assets/examples/album-tool.css)把内边距留给表单正文，让两条栏贴着外框。普通标题和消息无需加载工具样式。
+只有明确需要工具标题栏或状态栏时，才在基础样式和可选的表单样式之后加上 [tools.css](../assets/themes/cobaltxp/tools.css)。若也用 `collections.css`，将它放在 `tools.css` 之后。[相册小工具](../assets/examples/album-tool.html)使用 `header.rui-tool-title > h1` 和 `.rui-statusbar > output.rui-status-cell`。用输出元素的 `for` 属性关联字段 ID，随表单操作更新反馈。[示例布局](../assets/examples/album-tool.css)把内边距留给表单正文，让两条栏贴着外框。普通标题和消息无需加载工具样式。

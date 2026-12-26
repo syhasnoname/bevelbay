@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor Press</title>
+  <link rel="stylesheet" href="../../../skills/bevelbay/assets/themes/teal98/theme.css">
+  <link rel="stylesheet" href="../../../skills/bevelbay/assets/themes/teal98/tools.css">
+  <link rel="stylesheet" href="../../../skills/bevelbay/assets/themes/teal98/collections.css">
+  <link rel="stylesheet" href="../../../skills/bevelbay/assets/themes/cobaltxp/theme.css">
+  <link rel="stylesheet" href="../../../skills/bevelbay/assets/themes/cobaltxp/tools.css">
+  <link rel="stylesheet" href="../../../skills/bevelbay/assets/themes/cobaltxp/collections.css">
+  <link rel="stylesheet" href="host.css">
+  <script defer src="../../../skills/bevelbay/assets/themes/teal98/icons.js"></script>
+  <script defer src="../../../skills/bevelbay/assets/locales/language.js"></script>
+  <script defer src="../../../skills/bevelbay/assets/components/list.js"></script>
+  <script defer src="../../../skills/bevelbay/assets/components/confirm.js"></script>
+  <script defer src="host.js"></script>
+</head>
+<body>
+  <main id="desk">
+    <header id="masthead">
+      <div class="nameplate">
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#c64628" d="M25 2 5 30h20z"/>
+          <path fill="currentColor" d="M28 9v21h14zM2 33h44l-6 6H9z"/>
+          <path fill="none" stroke="currentColor" stroke-width="2.5" d="M2 44q5-4 11 0t11 0 11 0 11 0"/>
+        </svg>
+        <h1 data-copy="title">Harbor Press</h1>
+      </div>
+      <button type="button" id="host-open" aria-haspopup="dialog" aria-controls="host-dialog" data-copy="help">Help</button>
+      <dialog id="host-dialog" aria-labelledby="host-heading">
+        <h2 id="host-heading" data-copy="guide"></h2>
+        <p data-copy="instructions"></p>
+        <p data-copy="temporary"></p>
+        <form method="dialog"><button id="host-close" data-copy="close" autofocus></button></form>
+      </dialog>
+      <div class="memo">
+        <label for="draft" data-copy="label">Desk note</label>
+        <input type="text" id="draft" autocomplete="off">
+      </div>
+    </header>
+    <div class="shelves">
+      <section id="personal" class="rui98 shelf" data-owner="editor" aria-labelledby="personal-app-title">
+        <div class="bookmarks rui-panel">
+          <header class="rui-tool-title">
+            <h2 id="personal-app-title"><span data-copy="title"></span></h2>
+            <button id="personal-language" type="button" class="rui-btn"></button>
+          </header>
+          <div class="find" role="search" aria-labelledby="personal-app-title">
+            <label for="personal-query" data-copy="find"></label>
+            <input id="personal-query" class="rui-field" type="search" autocomplete="off">
+            <button id="personal-clear" class="rui-btn" type="button" data-copy="clear"></button>
+          </div>
+          <div id="personal-list" aria-labelledby="personal-app-title"></div>
+          <div class="details">
+            <div id="personal-info" aria-live="polite">
+              <h3 id="personal-title"></h3>
+              <div class="address" id="personal-url"></div>
+              <p id="personal-note"></p>
+            </div>
+            <button id="personal-remove" class="rui-btn" type="button" aria-haspopup="dialog"
+                    aria-controls="personal-dialog" data-copy="remove"></button>
+          </div>
+          <footer class="rui-statusbar">
+            <output id="personal-count" class="rui-status-cell"></output>
+            <button id="personal-reset" class="rui-btn" type="button" data-copy="reset"></button>
+          </footer>
+        </div>
+        <dialog class="rui-confirm" id="personal-dialog" aria-labelledby="personal-confirm-title"
+                aria-describedby="personal-question personal-target">
+          <h2 class="rui-confirm-title" id="personal-confirm-title" data-copy="confirm"></h2>
+          <div class="rui-confirm-body">
+            <div><span id="personal-question"></span><strong id="personal-target"></strong></div>
+          </div>
+          <form method="dialog" class="rui-confirm-actions">
+            <button id="personal-confirm" class="rui-btn" value="confirm" data-copy="remove"></button>
+            <button id="personal-cancel" class="rui-btn rui-primary" value="cancel" data-copy="cancel" autofocus></button>
+          </form>
+        </dialog>
+      </section>
+      <section id="shared" class="rui98 shelf" data-owner="staff" aria-labelledby="shared-app-title">
+        <div class="bookmarks rui-panel">
+          <header class="rui-tool-title">
+            <h2 id="shared-app-title"><span data-copy="title"></span></h2>
+            <button id="shared-language" type="button" class="rui-btn"></button>
+          </header>
+          <div class="find" role="search" aria-labelledby="shared-app-title">
+            <label for="shared-query" data-copy="find"></label>
+            <input id="shared-query" class="rui-field" type="search" autocomplete="off">
+            <button id="shared-clear" class="rui-btn" type="button" data-copy="clear"></button>
+          </div>
+          <div id="shared-list" aria-labelledby="shared-app-title"></div>
+          <div class="details">
+            <div id="shared-info" aria-live="polite">
+              <h3 id="shared-title"></h3>
+              <div class="address" id="shared-url"></div>
+              <p id="shared-note"></p>
+            </div>
+            <button id="shared-remove" class="rui-btn" type="button" aria-haspopup="dialog"
+                    aria-controls="shared-dialog" data-copy="remove"></button>
+          </div>
+          <footer class="rui-statusbar">
+            <output id="shared-count" class="rui-status-cell"></output>
+            <button id="shared-reset" class="rui-btn" type="button" data-copy="reset"></button>
+          </footer>
+        </div>
+        <dialog class="rui-confirm" id="shared-dialog" aria-labelledby="shared-confirm-title"
+                aria-describedby="shared-question shared-target">
+          <h2 class="rui-confirm-title" id="shared-confirm-title" data-copy="confirm"></h2>
+          <div class="rui-confirm-body">
+            <div><span id="shared-question"></span><strong id="shared-target"></strong></div>
+          </div>
+          <form method="dialog" class="rui-confirm-actions">
+            <button id="shared-confirm" class="rui-btn" value="confirm" data-copy="remove"></button>
+            <button id="shared-cancel" class="rui-btn rui-primary" value="cancel" data-copy="cancel" autofocus></button>
+          </form>
+        </dialog>
+      </section>
+    </div>
+    <footer id="colophon" data-copy="temporary"></footer>
+  </main>
+</body>
+</html>

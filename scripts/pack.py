@@ -92,6 +92,8 @@ def public_files(skill):
         "docs/teal98.md", "docs/teal98.zh-CN.md", "docs/previews/*.png", "docs/releases/*.md",
         "showcase/*.html", "showcase/*.js",
         "showcase/*.css", "tests/*.cjs", "scripts/pack.py", "scripts/check_candidate.py", "scripts/verify_release.py",
+        "tests/fixtures/bookmark-host/index.html",
+        "tests/fixtures/bookmark-host/host.css", "tests/fixtures/bookmark-host/host.js",
         "evals/check-delivery.cjs", "evals/fixtures/delivery/index.html",
         "evals/selection/delivery.html.txt",
         "evals/benchmark/README.md", "evals/benchmark/README.zh-CN.md", "evals/benchmark/score.py",

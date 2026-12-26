@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.7.0-alpha.3 · Internal preview
+
+- [Restyle one bookmark manager on a shared page](docs/releases/0.7.0-alpha.3.md#english). The Skill explains how to identify its dialog, protect nearby controls and undo the theme change after a manual edit. The source archive includes a two-instance test page.
+
 ### 0.7.0-alpha.2 · Internal preview
 
 - [Open the bookmark manager in Teal98 or CobaltXP](docs/releases/0.7.0-alpha.2.md#english). Both pages use the same search, selection and deletion code. Switch languages mid-search and check the selected address before you delete a bookmark.
@@ -173,6 +177,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.7.0-alpha.3 · 内部预览
+
+- [在同一页里只给一套书签工具换肤](docs/releases/0.7.0-alpha.3.md#简体中文)。Skill 补充了如何辨认工具自己的确认框、保护相邻区域，以及手改后怎样单独撤回换肤。源码包附带双实例测试页。
 
 ### 0.7.0-alpha.2 · 内部预览
 

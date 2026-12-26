@@ -15,7 +15,22 @@ Check installed files first. An older package may have both scripts but lack Cob
 
 ## Scope a restyle
 
-Trace the trigger to its own dialog. A request limited to the main area excludes a sibling dialog. When both are in scope, use one independent container around them. Never stack or nest roots, pick the first dialog on the page or move an open dialog. If ownership is unclear or isolation requires restructuring, clarify the scope first. Preserve nodes, bindings, state and hand edits. A restyle needs no new listeners or theme switch.
+Before writing, check the existing host.
+
+1. Trace the button and keyboard handler to the actual `dialog` passed to `confirmAction`. Check unique DOM IDs and their references. Use the instance's own list, details and translations. Leave the document title and language alone. Page order, matching labels and repeated record IDs cannot establish ownership.
+2. Check permission for the main area and dialog separately. For a joint restyle, one existing theme root must enclose just that tool and its adjacent, dedicated dialog. Keep their order. Never stack or nest roots, theme the whole host or put the root on the dialog itself.
+3. Check loaded files by full path. For a title or status bar, include the chosen theme's `tools.css` between `theme.css` and `collections.css`. Keep existing imports, order and layout. Don't reload cached scripts, rebind handlers or add standalone page assets or a switch.
+
+**Stop before any write**, even a temporary patch or file copy, if the main area alone is authorized but the root includes its dialog. Do the same for external, shared or unidentified dialogs, missing support, conflicting hand edits or instances that interfere with one another. Explain the smallest adjustment needed. Get approval before splitting a root or changing page-wide code. If the target dialog is open, wait for the user to finish, then recheck. Never force it closed or move it.
+
+For example, both themes are loaded and a review queue and its confirmation are authorized together. Change just the theme class in the source. Leave every child, sibling tool and hand edit intact.
+
+```diff
+-<section id="reviews" class="queue rui98 compact">
++<section id="reviews" class="queue rui-theme-cobaltxp compact">
+```
+
+Switch languages with a duplicate name selected. Match `aria-activedescendant` to the option's DOM ID and its `data-id` to the record. Check that instance's details, confirmation and remaining IDs. Rerun host initialization in a test copy. Each action must run once. At wide and 320 px widths, including a narrow container, compare the host and other tools' text, drafts, dialogs, focus, appearance and bounds at matching scroll positions and states. For [wording and selective undo](changes.md), track translations separately from the theme class.
 
 ## Adjust an existing tool
 

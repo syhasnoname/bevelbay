@@ -1,0 +1,159 @@
+/* Harbor Press */
+body {
+  margin: 0;
+  color: #173249;
+  background: #f8f6f0;
+  font: 16px/1.5 Arial, "Microsoft YaHei", sans-serif;
+}
+#desk {
+  width: min(960px, 100% - 24px);
+  margin: 0 auto;
+  container: desk / inline-size;
+}
+#masthead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px 8px;
+  margin: 36px 0 22px;
+}
+.nameplate { display: flex; align-items: center; gap: 12px; }
+.nameplate h1 {
+  margin: 0;
+  font: bold 42px/1.15 Georgia, "Noto Serif CJK SC", serif;
+  letter-spacing: -.035em;
+}
+#masthead button {
+  padding: 7px 18px;
+  border: 1px solid #476072;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: bold 14px/20px Arial, sans-serif;
+  cursor: pointer;
+}
+#masthead button:hover { background: #e8e7de; }
+#masthead :focus-visible { outline: 2px solid #155c98; outline-offset: 2px; }
+.memo {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 14px;
+  border-block: 1px solid #bcc3c3;
+  border-top: 3px double;
+  padding: 8px 0;
+}
+.memo label { font-size: 14px; font-weight: bold; }
+#draft {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  color: #334d64;
+  background: white;
+  border: 1px solid #c5c9c9;
+  border-radius: 3px;
+  font: inherit;
+}
+#host-dialog {
+  width: min(340px, 100% - 72px);
+  padding: 22px;
+  border: 1px solid;
+  background: #fffef9;
+  color: inherit;
+}
+#host-dialog::backdrop { background: #14293855; }
+#host-heading { font: bold 24px/1.2 Georgia, serif; margin: 0; }
+#host-dialog form { text-align: right; }
+#colophon { margin: 18px 0 24px; font-size: 14px; color: #516372; }
+
+.shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+@container desk (width < 680px) {
+  .shelves { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  #masthead { margin: 16px 0 14px; gap: 10px 6px; }
+  .nameplate { gap: 8px; }
+  .nameplate svg { width: 32px; height: 32px; }
+  .nameplate h1 { font-size: 26px; }
+  #masthead button { padding-inline: 12px; }
+  .memo { gap: 8px; }
+}
+
+/* Keep the same space around each tool's content, including its frame. */
+.shelf { min-width: 0; container: shelf / inline-size; }
+.shelf .bookmarks.rui-panel { padding: 5px 4px; overflow-wrap: anywhere; }
+.shelf.rui-theme-cobaltxp .bookmarks { padding: 0 2px 3px; }
+.shelf .bookmarks .rui-tool-title {
+  padding: 4px 6px 3px;
+  border-bottom: 1px solid transparent;
+  flex-wrap: nowrap;
+}
+.shelf .rui-tool-title h2, .shelf .details h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  min-width: 0;
+  flex: 1;
+  font: inherit;
+}
+.shelf h2 span { min-width: 0; }
+.shelf svg { flex: none; }
+.shelf .rui-tool-title button { min-width: 44px; }
+.shelf .bookmarks:has(+ dialog[open]) .rui-tool-title {
+  background: var(--rui-title-inactive-bg, linear-gradient(#55749f, #486694));
+}
+.shelf .find {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+}
+.shelf .find input { width: 0; flex: 1; min-height: 30px; }
+.shelf .find button, .shelf .details button { min-width: 76px; }
+.shelf .bookmarks .rui-list { margin: 0 8px; height: 224px; }
+.shelf .rui-option-label { font-weight: bold; }
+.shelf .details {
+  position: relative;
+  margin: 10px 8px;
+  padding: 9px;
+  border: 1px solid var(--rui-shadow, #b6b29e);
+  box-shadow: 1px 1px #fff, inset 1px 1px #fff;
+}
+.shelf .details:has([hidden]) { visibility: hidden; }
+.shelf .details h3 {
+  min-height: 28px;
+  margin-right: 84px;
+  font: bold 15px/20px var(--rui-font);
+}
+.shelf .details button { position: absolute; top: 9px; right: 9px; }
+.shelf .address {
+  margin-top: 7px;
+  padding: 5px 8px;
+  color: #163b77;
+  background: white;
+  box-shadow: var(--rui-inset, inset 0 0 0 1px var(--rui-xp-line));
+  user-select: all;
+}
+.shelf .details p { margin: 6px 0 0; min-height: 36px; }
+.shelf .bookmarks .rui-statusbar { padding: 4px; border-top: 1px solid var(--rui-shadow, #b6b29e); gap: 6px; }
+.shelf .rui-statusbar .rui-status-cell { flex: 1; }
+.shelf .rui-confirm-body > div { min-width: 0; }
+.shelf .rui-confirm-body strong { display: block; margin-top: 6px; }
+
+@container shelf (width <= 360px) {
+  .shelf .find { padding-inline: 4px; gap: 6px; }
+  .shelf .find button { min-width: 60px; }
+  .shelf .bookmarks .rui-list { margin-inline: 4px; height: 136px; }
+  .shelf .details { margin-inline: 4px; }
+}
+@media (pointer: coarse), (max-width: 480px) {
+  #masthead button, #draft { box-sizing: border-box; min-height: 44px; }
+  .shelf .find input, .shelf .details h3 { min-height: 44px; }
+  .shelf .bookmarks .rui-list { height: 154px; }
+}
+@media (forced-colors: active) {
+  .shelf.rui98 .bookmarks { padding: 4px 3px; }
+  .shelf.rui98 .bookmarks button { padding-block: 4px; }
+  .shelf .bookmarks:has(+ dialog[open]) .rui-tool-title { color: GrayText; background: Canvas; }
+  .shelf .address { outline: 1px solid CanvasText; }
+}

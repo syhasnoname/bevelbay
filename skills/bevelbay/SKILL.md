@@ -7,7 +7,7 @@ description: "Build or extend BevelBay web UIs. Use Teal98 for Windows 98 deskto
 
 Reread current files and manual edits on every request. For analysis only, report findings without editing. Check mandatory constraints together before changing files. If they cannot all hold within scope, leave files intact, explain the conflict and offer the smallest relaxation for approval.
 
-For wording only, trace the target instance through initialization and redraw. If a locale table drives the label, edit only the requested translation there. Skip temporary text replaced before the control is enabled. Include genuine user-facing fallbacks for that locale or explicitly requested copies. Unless wrapping or movement would violate a requirement, deliver the exact text and report any layout risk. Don't rephrase or edit CSS without permission.
+For wording only, trace the target instance through initialization and redraw. If a locale table drives the label, check who shares its key and edit only the requested translation there. Skip temporary text replaced before the control is enabled. Include genuine user-facing fallbacks for that locale or explicitly requested copies. Unless wrapping or movement would violate a requirement, deliver the exact text and report any layout risk. Don't rephrase or edit CSS without permission.
 
 ## Choose a theme for the target
 
@@ -32,7 +32,9 @@ Reuse local resources. Copy only missing files with the [MIT license and credit]
 
 For [lists and confirmations](references/collections.md) or [列表与操作确认](references/collections.zh-CN.md), load the chosen theme's `theme.css` then its own `collections.css` once. Older packages may lack the CobaltXP sheet. Use `assets/components/list.js` for `BevelBay.createList`, `confirm.js` for `BevelBay.confirmAction` or both for the [simulated print queue](assets/examples/print-queue.html). Capture the record ID before opening. Verify the dialog belongs to the target and is in scope. Never move an open dialog.
 
-For a standalone bookmark manager, choose [Teal98](assets/examples/bookmarks.html) by default or [CobaltXP](assets/examples/bookmarks-xp.html) for an XP look. Check the installed page and its matching CSS. Both use `bookmarks.js`. Each owns its document and state. For an existing host, reuse only the requested components.
+For a standalone bookmark manager, choose [Teal98](assets/examples/bookmarks.html) by default or [CobaltXP](assets/examples/bookmarks-xp.html) for an XP look. Check the installed page and its matching CSS. Both use `bookmarks.js`. Each owns its document and state. Don't mount copies in a host.
+
+Before [restyling one tool](references/collections.md#scope-a-restyle) ([单个已有工具换肤](references/collections.zh-CN.md#确定换肤范围)), verify ownership and permission separately for its main area and dialog. Defer while its dialog is open. If either is outside scope, leave their common root untouched. Unclear ownership, missing coverage or conflicting hand edits mean no writes. With an isolated, fully authorized root and styles already loaded, replace just its theme class. Keep other instances and shared scripts intact.
 
 ## Teal98 components
 
