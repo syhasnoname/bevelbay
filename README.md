@@ -73,6 +73,6 @@ For checkboxes, radio buttons, select menus, progress bars, and fieldsets, load 
 
 ## Version and license
 
-The [0.4.0-rc.1 notes](docs/releases/0.4.0-rc.1.md) cover offline examples, installation and upgrading from 0.3.0. For a stable build, use [0.3.0](https://github.com/syhasnoname/bevelbay/releases/tag/v0.3.0). For the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
+The [0.4.0 release notes](docs/releases/0.4.0.md) cover offline examples, installation and upgrading a customized 0.3.0 site. For the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
 
 The [MIT license](LICENSE) covers the code, documentation, and original artwork. Copyright (c) 2026 BevelBay contributors.

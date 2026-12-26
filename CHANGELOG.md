@@ -4,6 +4,12 @@
 
 ## English
 
+### 0.4.0
+
+- Read a letter in [Bay Mail](skills/bevelbay/assets/examples/inbox.html?lang=en), switch windows and pick up where you left off. You can also [add a reading pane](skills/bevelbay/references/reading.md) to an existing list.
+- The [editing guide](skills/bevelbay/references/changes.md) shows how to change a single translation or undo an earlier request while keeping later edits.
+- The Skill and demo match 0.4.0-rc.1. See the [upgrade notes](docs/releases/0.4.0.md) and the new [release checks](CONTRIBUTING.md#build-the-archives).
+
 ### 0.4.0-rc.1 · Release candidate
 
 - Try [Bay Mail](skills/bevelbay/assets/examples/inbox.html) on its own or in a resizable desktop window. Return to the same message and passage after switching apps or closing and reopening the window.
@@ -101,6 +107,12 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.4.0
+
+- 打开[海湾信箱](skills/bevelbay/assets/examples/inbox.html?lang=zh-CN)，切到其他窗口再回来，仍能接着读。也可以给已有列表单独[加一个阅读区](skills/bevelbay/references/reading.zh-CN.md)。
+- [续改指南](skills/bevelbay/references/changes.zh-CN.md)介绍如何只改一条译文，以及怎样撤回较早的请求并保留后来的手改。
+- Skill 和演示站与 0.4.0-rc.1 一致。详见[升级说明](docs/releases/0.4.0.md#简体中文)和新增的[发布检查](CONTRIBUTING.zh-CN.md#生成分发文件)。
 
 ### 0.4.0-rc.1 · 候选版
 

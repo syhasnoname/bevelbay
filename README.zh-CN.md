@@ -73,6 +73,6 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 
 ## 版本与许可
 
-[0.4.0-rc.1 候选版说明](docs/releases/0.4.0-rc.1.md#简体中文)介绍了离线示例、安装方法和从 0.3.0 升级的步骤。需要稳定版时，可以下载 [0.3.0](https://github.com/syhasnoname/bevelbay/releases/tag/v0.3.0)。用过早期 Retro UI 预览版的用户可以参考[迁移说明](docs/teal98.zh-CN.md#从早期预览迁移)。
+[0.4.0 发行说明](docs/releases/0.4.0.md#简体中文)介绍了离线示例、安装方法和已有定制的 0.3.0 站点如何升级。用过早期 Retro UI 预览版的用户可以参考[迁移说明](docs/teal98.zh-CN.md#从早期预览迁移)。
 
 代码、文档和项目原创素材采用 [MIT 许可](LICENSE)。Copyright (c) 2026 BevelBay contributors.
