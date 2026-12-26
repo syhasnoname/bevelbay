@@ -6,7 +6,7 @@
       title: 'Components', nav: 'Examples', code: 'Sample code',
       copy: 'Copy code', copied: 'Copied', manual: 'Code selected. Copy it manually.',
       tabs: {
-        window: 'Window', buttons: 'Buttons', input: 'Input', forms: 'Forms', list: 'List', icons: 'Icons'
+        window: 'Window', buttons: 'Buttons', input: 'Input', forms: 'Forms', list: 'List', tree: 'Tree', commands: 'Commands', icons: 'Icons'
       },
       hints: {
         window: 'Add this button in mount(container, desk) to open or restore the album.',
@@ -14,6 +14,8 @@
         input: 'Enter an email address and click Save. This demo sends no data.',
         forms: 'Load forms.css after theme.css. Try these native controls.',
         list: 'Load collections.css and list.js after theme.css. Select a row with the arrow keys.',
+        tree: 'Load tree.css and tree.js after theme.css. Browse with the arrow keys. Press Enter to select.',
+        commands: 'Load toolbar.css and toolbar.js after theme.css. Use ← and → to move, then press Enter.',
         icons: 'Choose a pixel icon to see the code that draws it.'
       },
       open: 'Open Summer Album', ok: 'OK', confirmed: 'Confirmed', apply: 'Apply',
@@ -21,6 +23,8 @@
       auto: 'Auto-play', delay: 'Delay', short: '3 sec', long: '5 sec',
       forward: 'Forward', reverse: 'Reverse', link: 'Open album settings (new window)',
       bookmarks: 'Open Bookmark Manager (new window)', font: 'Pixel Fonts',
+      folders: 'Open Album Folders (new window)', albums: 'Albums', summer: 'Summer', winter: 'Winter',
+      desk: 'Open Photo Desk (new window)', zoom: 'Zoom', smaller: 'Zoom out', larger: 'Zoom in',
       icons: {
         about: 'About', album: 'Album', code: 'Code', notes: 'Notes',
         folder: 'Folder', help: 'Help', speaker: 'Speaker', start: 'Start'
@@ -30,7 +34,7 @@
       title: '组件示例', nav: '示例类型', code: '示例代码',
       copy: '复制代码', copied: '已复制', manual: '代码已选中，请手动复制',
       tabs: {
-        window: '窗口', buttons: '按钮', input: '输入框', forms: '表单', list: '列表', icons: '图标'
+        window: '窗口', buttons: '按钮', input: '输入框', forms: '表单', list: '列表', tree: '目录树', commands: '命令', icons: '图标'
       },
       hints: {
         window: '在应用的 mount(container, desk) 中，添加按钮来打开或恢复已有的相册窗口。',
@@ -38,6 +42,8 @@
         input: '试着输入邮箱并点保存。示例仅在本页验证，不会发送数据。',
         forms: '在 theme.css 后加载 forms.css，给原生控件添加类名。下方设置仅供试用。',
         list: '在 theme.css 后加载 collections.css 和 list.js。用上下键选中不同的同名项。',
+        tree: '在 theme.css 后加载 tree.css 和 tree.js。用方向键浏览，按 Enter 进入目录。',
+        commands: '在 theme.css 后加载 toolbar.css 和 toolbar.js。用左右键选择工具，按 Enter 执行。',
         icons: '选择一个像素图标，查看它的调用方式。'
       },
       open: '打开夏日相册', ok: '确定', confirmed: '已确认', apply: '应用',
@@ -45,6 +51,8 @@
       auto: '自动放映', delay: '间隔', short: '3 秒', long: '5 秒',
       forward: '顺序播放', reverse: '倒序播放', link: '打开完整的相册设置示例（新窗口）',
       bookmarks: '打开书签管理器（新窗口）', font: '像素字体',
+      folders: '打开相册目录（新窗口）', albums: '相册', summer: '夏日', winter: '冬日',
+      desk: '打开照片工作台（新窗口）', zoom: '缩放', smaller: '缩小', larger: '放大',
       icons: {
         about: '关于', album: '相册', code: '代码', notes: '随笔',
         folder: '文件夹', help: '帮助', speaker: '扬声器', start: '开始'
@@ -56,6 +64,17 @@
   const listItems = t => ['latin', 'han'].map(id => ({
     id, label: t.font, description: 'type.example/' + id
   }));
+  const treeNodes = t => ['albums', 'summer', 'winter'].map(id => ({
+    id, parentId: id === 'albums' ? null : 'albums', label: t[id]
+  }));
+
+  const zoomControls = t => `<div class="rui98">
+  <div class="rui-toolbar" aria-label="${t.zoom}">
+    <button type="button" class="rui-btn" data-command="out">${t.smaller}</button>
+    <button type="button" class="rui-btn" data-command="in">${t.larger}</button>
+  </div>
+  <output id="zoom">100%</output>
+</div>`;
 
   // Use the same markup for the live controls and the copyable example.
   const snippets = {
@@ -97,6 +116,31 @@ const list = BevelBay.createList(document.querySelector('#fonts'), {
   items: ${JSON.stringify(listItems(t), null, 2)}
 });
 </script>`,
+    tree: t => `<section class="rui98">
+  <div id="folders" aria-label="${t.albums}"></div>
+</section>
+<script>
+const tree = BevelBay.createTree(document.querySelector('#folders'), {
+  nodes: ${JSON.stringify(treeNodes(t), null, 2)},
+  currentId: 'summer',
+  onActivate(id) { tree.setCurrent(id); }
+});
+</script>`,
+    commands: t => `${zoomControls(t)}
+<script>
+const zoom = document.querySelector('#zoom');
+const tools = zoom.previousElementSibling;
+let percent = 100;
+const toolbar = BevelBay.createToolbar(tools, {
+  onCommand(id) {
+    percent += id === 'in' ? 25 : -25;
+    zoom.value = percent + '%';
+    tools.children[0].disabled = percent === 25;
+    tools.children[1].disabled = percent === 200;
+    toolbar.refresh();
+  }
+});
+</script>`,
     icons: (t, icon) => `BevelBay.icon('${icon}', 32)`
   };
 
@@ -127,6 +171,10 @@ const list = BevelBay.createList(document.querySelector('#fonts'), {
     let saved = false;
     let icon = 'about';
     let list;
+    let toolbar;
+    let tree;
+    let folderId = 'summer';
+    let percent = 100;
     let selectedId;
     const options = { auto: true, delay: '3', order: 'forward' };
 
@@ -145,7 +193,13 @@ const list = BevelBay.createList(document.querySelector('#fonts'), {
       result.textContent = '';
       list?.destroy();
       list = null;
-      sample.replaceChildren();
+      toolbar?.destroy();
+      toolbar = null;
+      if (active !== 'tree') {
+        tree?.destroy();
+        tree = null;
+      }
+      if (!tree) sample.replaceChildren();
       if (active === 'window') {
         const open = document.createElement('button');
         open.className = 'rui-btn';
@@ -166,6 +220,46 @@ const list = BevelBay.createList(document.querySelector('#fonts'), {
           items: listItems(t), selectedId,
           onChange(item) { selectedId = item.id; }
         });
+      } else if (active === 'tree') {
+        if (!tree) {
+          const folders = document.createElement('div');
+          const link = document.createElement('a');
+          link.target = '_blank';
+          link.rel = 'noopener';
+          sample.append(folders, link);
+          tree = ui.createTree(folders, {
+            nodes: treeNodes(t), currentId: folderId,
+            onActivate(id) {
+              folderId = id;
+              tree.setCurrent(id);
+            }
+          });
+        } else tree.setNodes(treeNodes(t));
+        sample.firstElementChild.setAttribute('aria-label', t.albums);
+        const link = sample.querySelector('a');
+        link.textContent = t.folders;
+        link.href = '../skills/bevelbay/assets/examples/folders.html?lang=' + encodeURIComponent(desk.locale);
+      } else if (active === 'commands') {
+        sample.innerHTML = zoomControls(t);
+        const zoom = sample.querySelector('output');
+        const tools = sample.querySelector('.rui-toolbar');
+        function updateZoom() {
+          zoom.value = percent + '%';
+          tools.children[0].disabled = percent === 25;
+          tools.children[1].disabled = percent === 200;
+          toolbar.refresh();
+        }
+        toolbar = ui.createToolbar(tools, {onCommand(id) {
+          percent += id === 'in' ? 25 : -25;
+          updateZoom();
+        }});
+        updateZoom();
+        const link = document.createElement('a');
+        link.textContent = t.desk;
+        link.href = '../skills/bevelbay/assets/examples/commands.html?lang=' + encodeURIComponent(desk.locale);
+        link.target = '_blank';
+        link.rel = 'noopener';
+        sample.append(link);
       } else if (active === 'icons') {
         for (const [name, label] of Object.entries(t.icons)) {
           const pick = document.createElement('button');
@@ -253,7 +347,7 @@ const list = BevelBay.createList(document.querySelector('#fonts'), {
     container.append(root);
     return {
       onLocaleChange: render,
-      destroy() { list?.destroy(); },
+      destroy() { list?.destroy(); toolbar?.destroy(); tree?.destroy(); },
       focus() { nav.querySelector('[aria-pressed=true]').focus({preventScroll:true}); }
     };
   }

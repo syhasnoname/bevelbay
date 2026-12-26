@@ -8,10 +8,15 @@
   <title>BevelBay · Teal98 Summer Desktop</title>
   <link rel="stylesheet" href="../skills/bevelbay/assets/themes/teal98/theme.css">
   <link rel="stylesheet" href="../skills/bevelbay/assets/themes/teal98/forms.css">
+  <link rel="stylesheet" href="../skills/bevelbay/assets/themes/teal98/tools.css">
   <link rel="stylesheet" href="../skills/bevelbay/assets/themes/teal98/collections.css">
+  <link rel="stylesheet" href="../skills/bevelbay/assets/themes/teal98/menubar.css">
+  <link rel="stylesheet" href="../skills/bevelbay/assets/themes/teal98/toolbar.css">
+  <link rel="stylesheet" href="../skills/bevelbay/assets/themes/teal98/tree.css">
   <link rel="stylesheet" href="../skills/bevelbay/assets/components/desktop.css">
   <link rel="stylesheet" href="../skills/bevelbay/assets/examples/album.css">
   <link rel="stylesheet" href="../skills/bevelbay/assets/examples/home.css">
+  <link rel="stylesheet" href="../skills/bevelbay/assets/examples/files.css">
   <link rel="stylesheet" href="guide.css">
 </head>
 <body style="margin:0">
@@ -20,7 +25,12 @@
   <script src="../skills/bevelbay/assets/themes/teal98/icons.js"></script>
   <script src="../skills/bevelbay/assets/components/desktop.js"></script>
   <script src="../skills/bevelbay/assets/components/list.js"></script>
+  <script src="../skills/bevelbay/assets/components/menubar.js"></script>
+  <script src="../skills/bevelbay/assets/components/toolbar.js"></script>
+  <script src="../skills/bevelbay/assets/components/tree.js"></script>
   <script src="../skills/bevelbay/assets/examples/scenes.js"></script>
+  <script src="../skills/bevelbay/assets/examples/files-data.js"></script>
+  <script src="../skills/bevelbay/assets/examples/files.js"></script>
   <script src="../skills/bevelbay/assets/examples/album.js"></script>
   <script src="../skills/bevelbay/assets/examples/home.js"></script>
   <script src="guide.js"></script>
@@ -43,7 +53,8 @@
         en: 'I drew the same coast three times. Look for a sailboat at noon, a tram at sunset and a lighthouse after dark.',
         'zh-CN': '我把同一片海画了三次。中午看帆船，傍晚等电车，天黑后去找远处的灯塔。'
       }
-    }, [BevelBay.guide], { locale, languageButton: true, onLocaleChange: updatePage });
+    }, [BevelBay.guide, BevelBay.fileManager], { locale, languageButton: true, onLocaleChange: updatePage });
+    if (new URLSearchParams(location.search).get('app') === 'files') desk.open('files');
   </script>
 </body>
 </html>

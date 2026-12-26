@@ -12,6 +12,10 @@ Paths below start in the [Skill’s assets directory](../skills/bevelbay/assets/
 | --- | --- |
 | Buttons, text inputs, hints, error messages or panels | `themes/teal98/theme.css` |
 | Tool title, action row or status bar | Base theme and `themes/teal98/tools.css`. No JavaScript required |
+| Single-level menu bar | Base theme, `themes/teal98/menubar.css` and `components/menubar.js` |
+| Toolbar with arrow-key navigation | Base theme, `themes/teal98/toolbar.css` and `components/toolbar.js` |
+| Single-selection folder tree | Base theme, `themes/teal98/tree.css` and `components/tree.js` |
+| File manager example | [Styles, scripts and setup](../skills/bevelbay/references/files.md) |
 | Single-selection list | Base theme, `themes/teal98/collections.css` and `components/list.js` |
 | Confirmation dialog | Base theme, `themes/teal98/collections.css` and `components/confirm.js` |
 | Radios, checkboxes, selects, progress bars and fieldsets | Add `themes/teal98/forms.css` after the base theme |
@@ -31,6 +35,20 @@ In the [control states demo](../skills/bevelbay/assets/examples/states.html), ch
 Inside `.rui98`, add `rui-tool-title` to an `h1` or to the `header` containing the heading and a language button. Use `rui-action-row` for search or ordinary buttons and `rui-statusbar` for the footer. Apply `rui-status-cell` only to text in a `span` or `output`. Place buttons alongside the cells. Keep existing controls, Tab order and event handlers.
 
 The [bookmark manager](../skills/bevelbay/assets/examples/bookmarks.html) combines the layout with a list and a confirmation dialog. It loads `theme.css`, `tools.css`, `collections.css` and its own CSS in order, with both list and confirmation scripts. If you already use a list or dialog, add `tools.css` only when you need the layout. See the [markup and examples](../skills/bevelbay/references/collections.md).
+
+## Connect a menu and a toolbar
+
+Use a menu bar to group commands under headings like **File** and **View**. Use a toolbar when you want Tab to stop once and the arrow keys to move between buttons. For separate Tab stops, keep a regular action row.
+
+In [Photo Desk](../skills/bevelbay/assets/examples/commands.html), both bars send the same command ID to the app. Go to the last photo and see how both controls disable **Next**. The [integration guide](../skills/bevelbay/references/commands.md) has a working example for either bar or both.
+
+## Browse folders without changing the preview
+
+In [Album Folders](../skills/bevelbay/assets/examples/folders.html), a dotted outline follows the keyboard cursor. A solid background marks the current folder. When the tree calls `onActivate(id)`, the app decides whether to enter. Call `tree.setCurrent(id)` to accept. For translations and reordering, keep the IDs and call `setNodes`. See the [folder tree guide](../skills/bevelbay/references/tree.md).
+
+## Open a file and return to your place
+
+In [File Manager](../skills/bevelbay/assets/examples/files.html), the Open command follows the last pane you used. In the tree, it enters the highlighted folder. In the list, it previews the selected file. Each folder remembers its selection by ID. The [integration guide](../skills/bevelbay/references/files.md) shows both a standalone page and a desktop window.
 
 ## Minimal desktop
 

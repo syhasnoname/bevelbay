@@ -4,6 +4,30 @@
 
 ## English
 
+### 0.3.0-rc.1 · Release candidate
+
+- Try the menu bar, toolbar and folder tree together in [File Manager](skills/bevelbay/assets/examples/files.html), or add just one to your own page. The [release notes](docs/releases/0.3.0-rc.1.md) cover upgrading from 0.2.0 and asking a coding assistant for a follow-up edit.
+- In Photo Desk and Album Folders, holding Enter no longer closes the preview you just opened. In Album Folders, it also keeps a closed preview from reopening.
+
+### 0.3.0-alpha.4 · Local preview
+
+- The Skill now distinguishes between building a page, adding controls to an existing one and editing a single translation. [Try two edits in a row](docs/releases/0.3.0-alpha.4.md) and check which files changed.
+
+### 0.3.0-alpha.3 · Local preview
+
+- Browse the built-in album in [File Manager](skills/bevelbay/assets/examples/files.html). The tree, file list, menu, toolbar and status bar share one selection per folder.
+- Open the same example from the local desktop. [Try the walkthrough](docs/releases/0.3.0-alpha.3.md) with a keyboard or a narrow screen.
+
+### 0.3.0-alpha.2 · Local preview
+
+- Add an expandable folder tree to an existing app. Arrow keys move the cursor. The app decides when to change folders.
+- Try two folders named Summer in [Album Folders](skills/bevelbay/assets/examples/folders.html). The [walkthrough](docs/releases/0.3.0-alpha.2.md) also covers empty folders and keyboard navigation.
+
+### 0.3.0-alpha.1 · Local preview
+
+- Add a single-level menu bar, a toolbar with arrow-key navigation or both. Existing button rows keep their Tab order.
+- In [Photo Desk](skills/bevelbay/assets/examples/commands.html), open the same photo from the menu, the toolbar or the list. The [local preview notes](docs/releases/0.3.0-alpha.1.md) include a keyboard walkthrough.
+
 ### 0.2.0
 
 - Build a searchable tool with a single-selection list and a confirmation dialog, or give just one form on an existing page the Teal98 look. The [release notes](docs/releases/0.2.0.md) walk through both examples.
@@ -65,6 +89,30 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.3.0-rc.1 · 候选版
+
+- 在[文件管理器](skills/bevelbay/assets/examples/files.html)里试试菜单栏、工具栏和目录树，也可以单独挑一个接入自己的页面。[候选版说明](docs/releases/0.3.0-rc.1.md#简体中文)介绍了怎样从 0.2.0 升级，以及怎样让编程助手接着上一次的修改继续做。
+- 修复照片工作台和相册目录中长按回车会误关预览的问题。在相册目录中按住回车关闭预览时，预览也不会再次弹出。
+
+### 0.3.0-alpha.4 · 本地预览
+
+- Skill 增加了新建页面、局部添加控件和单独修改译文的指引。[连续改两次](docs/releases/0.3.0-alpha.4.md#简体中文)，看看哪些文件发生了变化。
+
+### 0.3.0-alpha.3 · 本地预览
+
+- 新增[文件管理器](skills/bevelbay/assets/examples/files.html)，把目录树、文件列表、菜单栏、工具栏和状态栏接到同一份内置相册上。每个目录都会记住上次的选择。
+- 本地桌面也能打开这个示例。[试用说明](docs/releases/0.3.0-alpha.3.md#简体中文)附有键盘和窄屏操作步骤。
+
+### 0.3.0-alpha.2 · 本地预览
+
+- 新增可独立接入的单选目录树。方向键移动光标，应用决定何时切换目录。
+- 在[相册目录](skills/bevelbay/assets/examples/folders.html)中试试两个同名的「夏日」。[试用说明](docs/releases/0.3.0-alpha.2.md#简体中文)附有空目录和键盘操作步骤。
+
+### 0.3.0-alpha.1 · 本地预览
+
+- 新增单层菜单栏和支持方向键的工具栏。两者可单独使用，原有按钮行的 Tab 顺序保持不变。
+- 在[照片工作台](skills/bevelbay/assets/examples/commands.html)里，可以从菜单、工具栏或列表打开同一张照片。[本地预览说明](docs/releases/0.3.0-alpha.1.md#简体中文)附有键盘操作步骤。
 
 ### 0.2.0
 

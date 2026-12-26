@@ -1,0 +1,205 @@
+/* Teal98 · Single-select folder tree. Load after theme.css. */
+.rui98 .rui-tree {
+  container: rui-tree / inline-size;
+  box-sizing: border-box;
+  min-width: 0;
+  max-height: 18rem;
+  overflow: auto;
+  margin: 0;
+  padding: 4px;
+  scroll-padding: 4px;
+  background: var(--rui-white);
+  box-shadow: var(--rui-inset);
+  color: var(--rui-text);
+  font: 400 13px/18px var(--rui-font);
+  user-select: none;
+}
+.rui98 .rui-tree .rui-tree-item { position: relative; }
+.rui98 .rui-tree .rui-tree-row {
+  --toggle: var(--rui-tree-target, 24px);
+  --middle: max(14px, var(--toggle) / 2);
+  --limit: clamp(0px, 100% - 120px, 120px);
+  --indent: min(var(--limit), var(--rui-depth, 0) * 12px);
+  --parent: clamp(0px, (var(--rui-depth, 0) - 1) * 12px, var(--limit));
+  display: grid;
+  grid-template-columns: var(--toggle) minmax(0, 1fr);
+  padding-left: var(--indent);
+  touch-action: manipulation;
+}
+@media (pointer: coarse), (max-width: 480px) {
+  .rui98 .rui-tree { --rui-tree-target: 44px; font-size: 15px; line-height: 20px; }
+}
+@container rui-tree (max-width: 480px) {
+  .rui98 .rui-tree .rui-tree-row {
+    --rui-tree-target: 44px;
+    --limit: clamp(0px, 100% - 120px, 48px);
+    font-size: 15px;
+    line-height: 20px;
+  }
+}
+
+/* The item spans its subtree. Stop the final sibling's guide at its first line. */
+.rui98 .rui-tree .rui-tree-group > .rui-tree-item > .rui-tree-row::before,
+.rui98 .rui-tree .rui-tree-group > .rui-tree-item > .rui-tree-row::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--parent) + var(--toggle) / 2);
+  pointer-events: none;
+}
+.rui98 .rui-tree .rui-tree-group > .rui-tree-item > .rui-tree-row::before {
+  top: 0;
+  bottom: 0;
+  border-left: 1px dotted var(--rui-shadow);
+}
+.rui98 .rui-tree .rui-tree-group > .rui-tree-item:last-child > .rui-tree-row::before {
+  height: var(--middle);
+}
+.rui98 .rui-tree .rui-tree-group > .rui-tree-item > .rui-tree-row::after {
+  top: var(--middle);
+  width: calc(var(--indent) - var(--parent) + var(--toggle) / 2);
+  border-top: 1px dotted var(--rui-shadow);
+}
+
+.rui98 .rui-tree .rui-tree-toggle {
+  position: relative;
+  min-height: calc(2 * var(--middle));
+}
+.rui98 .rui-tree .rui-tree-item[aria-expanded] > .rui-tree-row > .rui-tree-toggle::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--middle) - 5px);
+  left: calc(50% - 5px);
+  box-sizing: border-box;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--rui-shadow);
+  background:
+    linear-gradient(currentColor 0 0) center / 5px 1px no-repeat,
+    linear-gradient(currentColor 0 0) center / 1px var(--rui-tree-plus, 5px) no-repeat,
+    var(--rui-white);
+}
+.rui98 .rui-tree .rui-tree-item[aria-expanded="true"] > .rui-tree-row > .rui-tree-toggle {
+  --rui-tree-plus: 0px;
+}
+.rui98 .rui-tree .rui-tree-item[aria-expanded="true"] > .rui-tree-row > .rui-tree-toggle::after {
+  content: "";
+  position: absolute;
+  top: var(--middle);
+  bottom: 0;
+  left: 50%;
+  border-left: 1px dotted var(--rui-shadow);
+}
+
+.rui98 .rui-tree .rui-tree-label {
+  position: relative;
+  min-width: 0;
+  padding: calc(var(--middle) - .5lh) 5px calc(var(--middle) - .5lh) 26px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: default;
+}
+/* A tabbed back and a separate front flap, on a 16 × 14 pixel grid. */
+.rui98 .rui-tree .rui-tree-label::before,
+.rui98 .rui-tree .rui-tree-label::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: calc(var(--middle) - 7px);
+  pointer-events: none;
+}
+.rui98 .rui-tree .rui-tree-label::before {
+  width: 15px;
+  height: 14px;
+  clip-path: polygon(0 1px, 1px 1px, 1px 0, 6px 0, 6px 1px, 7px 1px,
+    7px 2px, 14px 2px, 14px 3px, 15px 3px, 15px 100%, 0 100%);
+  background:
+    linear-gradient(#fff3ad 0 0) 1px 1px / 5px 3px no-repeat,
+    linear-gradient(#fffbd5 1px, #df9a21 1px) 1px 3px / 13px 10px no-repeat,
+    var(--rui-dark);
+}
+.rui98 .rui-tree .rui-tree-label::after {
+  box-sizing: border-box;
+  top: calc(var(--middle) - 3px);
+  width: 16px;
+  height: 10px;
+  border: 1px solid var(--rui-dark);
+  background: #ffdc58;
+  box-shadow: inset 1px 1px #fffbd5, inset -1px -1px #d98d16;
+}
+.rui98 .rui-tree :where(.rui-tree-item[aria-expanded="true"] > .rui-tree-row) > .rui-tree-label::after {
+  --flap: linear-gradient(to right, var(--rui-dark) 1px, #fffbd5 1px 2px,
+    #ffe576 2px 12px, #e49c21 12px 13px, var(--rui-dark) 13px);
+  top: calc(var(--middle) - 1px);
+  height: 8px;
+  border: 0;
+  box-shadow: none;
+  background:
+    linear-gradient(var(--rui-dark) 0 0) 2px 0 / 14px 1px,
+    linear-gradient(#fffbd5 0 0) 3px 1px / 12px 1px,
+    var(--flap) 2px 1px / 14px 2px,
+    var(--flap) 1px 3px / 14px 2px,
+    var(--flap) 0 5px / 14px 2px,
+    linear-gradient(var(--rui-dark) 0 0) 0 7px / 14px 1px;
+  background-repeat: no-repeat;
+}
+
+/* Current directory and keyboard cursor can belong to different rows. */
+.rui98 .rui-tree .rui-tree-item[aria-selected="true"] > .rui-tree-row > .rui-tree-label {
+  background: var(--rui-face);
+}
+.rui98 .rui-tree:where(:focus) .rui-tree-item[aria-selected="true"] > .rui-tree-row > .rui-tree-label {
+  background: var(--rui-selection);
+  color: var(--rui-white);
+}
+.rui98 .rui-tree:focus-visible {
+  outline: 1px solid var(--rui-selection);
+  outline-offset: -1px;
+}
+/* Leave a pixel between the two outlines even at a scroll boundary. */
+.rui98 .rui-tree:focus .rui-tree-item[data-active="true"] > .rui-tree-row > .rui-tree-label {
+  outline: 1px dotted currentColor;
+  outline-offset: -3px;
+}
+
+@media (forced-colors: active) {
+  .rui98 .rui-tree {
+    --rui-white: Canvas;
+    --rui-shadow: CanvasText;
+    --rui-selection: Highlight;
+    border: 1px solid CanvasText;
+  }
+  .rui98 .rui-tree .rui-tree-toggle::before {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+  .rui98 .rui-tree .rui-tree-label::before {
+    forced-color-adjust: none;
+    clip-path: none;
+    background: currentColor;
+    width: 7px;
+    height: 3px;
+  }
+  .rui98 .rui-tree .rui-tree-label::after {
+    forced-color-adjust: none;
+    top: calc(var(--middle) - 5px);
+    width: 16px;
+    height: 12px;
+    border: 1px solid currentColor;
+    background: transparent;
+    box-shadow: none;
+  }
+  .rui98 .rui-tree:focus .rui-tree-item[aria-selected="true"] > .rui-tree-row > .rui-tree-label {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .rui98 .rui-tree:not(:focus) .rui-tree-item[aria-selected="true"] > .rui-tree-row > .rui-tree-label {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .rui98 .rui-tree:focus .rui-tree-item[data-active="true"] > .rui-tree-row > .rui-tree-label {
+    outline-width: 2px;
+    outline-offset: -4px;
+  }
+}

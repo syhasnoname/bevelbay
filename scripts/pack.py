@@ -41,8 +41,20 @@ def skill_files():
                             "assets/examples/*.html"])
     if files["LICENSE"] != (project / "LICENSE").read_bytes():
         raise ValueError("Skill and project licenses differ")
+    for name in ["references/commands.md", "references/commands.zh-CN.md",
+                 "references/tree.md", "references/tree.zh-CN.md",
+                 "references/files.md", "references/files.zh-CN.md",
+                 "references/changes.md", "references/changes.zh-CN.md"]:
+        if name not in files:
+            raise FileNotFoundError(name)
     for name in ["themes/teal98/theme.css", "themes/teal98/forms.css", "themes/teal98/icons.js",
                  "themes/teal98/tools.css", "themes/teal98/collections.css",
+                 "themes/teal98/menubar.css", "themes/teal98/toolbar.css",
+                 "components/menubar.js", "components/toolbar.js",
+                 "themes/teal98/tree.css", "components/tree.js",
+                 "examples/folders.html", "examples/folders.css", "examples/folders.js",
+                 "examples/files.html", "examples/files.css", "examples/files-data.js", "examples/files.js",
+                 "examples/commands.html", "examples/commands.css", "examples/commands.js",
                  "components/list.js", "components/confirm.js",
                  "examples/bookmarks.html", "examples/bookmarks.css", "examples/bookmarks.js",
                  "examples/states.html", "examples/states.css", "examples/states.js",

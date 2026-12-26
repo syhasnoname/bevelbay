@@ -1,0 +1,89 @@
+/* Photo Desk owns the layout. The two command bars can be reused independently. */
+body.rui98 {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  background: var(--rui-desk);
+}
+.rui98 .desk {
+  width: min(810px, 100% - 16px);
+  margin: 8px auto;
+  padding: 4px;
+  overflow-wrap: anywhere;
+}
+.desk:has(+ dialog[open]) .rui-tool-title { background: var(--rui-title-inactive-bg); }
+.desk #language, .rui98 #close {
+  min-width: 30px;
+  padding: 3px 6px;
+  font-weight: bold;
+}
+.desk .rui-toolbar button { padding-inline: 12px; }
+.desk .rui-toolbar :is([data-command=prev], [data-command=next])::before {
+  content: "";
+  margin: 2px;
+  border-block: 5px solid transparent;
+  border-right: 7px solid currentColor;
+}
+.desk .rui-toolbar [data-command=next]::before {
+  order: 1;
+  transform: rotate(180deg);
+}
+.desk .panes {
+  display: grid;
+  grid-template-columns: 25% minmax(0, 1fr);
+  gap: 12px;
+  margin: 10px 8px;
+}
+.panes section { display: flex; flex-direction: column; }
+.panes figure { margin: 0; }
+.panes :is(h2, figcaption), dialog h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font: bold 14px/20px var(--rui-font);
+}
+.desk #photos { flex: 1; max-height: none; }
+.desk #photos .rui-option { padding: 8px 10px; }
+.desk .rui-option-label { font-weight: bold; }
+.desk .print { padding: 9px; background: var(--rui-shadow); }
+.print canvas { border: 5px solid white; }
+canvas {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  image-rendering: pixelated;
+}
+.desk .rui-status-cell:nth-child(2) { flex: auto; }
+.rui98 dialog.rui-panel {
+  padding: 4px;
+  width: min(360px, 100% - 20px);
+  max-width: none;
+  max-height: calc(100% - 20px);
+}
+.rui98 dialog:has(canvas) { width: min(990px, 100% - 20px); }
+dialog::backdrop { background: rgb(0 0 0 / 23%); }
+dialog h2 { flex: 1; margin: 0; }
+#content {
+  margin: 14px;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#content:has(canvas) { margin: 4px 0 0; }
+@media (max-width: 560px), (pointer:coarse) {
+  .desk #language, .rui98 #close { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 560px) {
+  .desk .panes { grid-template-columns: minmax(0, 1fr); margin: 6px 3px; gap: 7px; }
+  .desk #photos .rui-option { padding: 5px 8px; }
+  .desk .rui-toolbar button { padding-inline: 6px; flex: 1 0 auto; }
+  .panes :is(h2, figcaption) { margin-bottom: 3px; }
+  .desk .rui-status-cell:nth-child(2) { display: none; }
+  .desk .rui-status-cell:first-child { flex: auto; }
+  .desk .print { padding: 4px; }
+  .print canvas { border-width: 2px; }
+}

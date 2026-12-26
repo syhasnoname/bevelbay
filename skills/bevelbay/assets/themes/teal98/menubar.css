@@ -1,0 +1,121 @@
+/* Teal98 · Single-level menus. Load after theme.css. */
+.rui98 .rui-menubar {
+  container: rui-menubar / inline-size;
+  box-sizing: border-box;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  background: var(--rui-face);
+}
+.rui98 .rui-menubar:where(:not([hidden])) { display: flex; }
+.rui98 .rui-menubar > .rui-menu-group {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.rui98 .rui-menubar > .rui-menu-group > button,
+.rui98 .rui-menubar > .rui-menu-group > .rui-menu > button {
+  appearance: none;
+  box-sizing: border-box;
+  min-height: var(--rui-menu-target, 26px);
+  max-width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 4px 9px;
+  font: 400 13px/18px var(--rui-font);
+  color: var(--rui-text);
+  background: transparent;
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  cursor: default;
+  touch-action: manipulation;
+}
+.rui98 .rui-menubar > .rui-menu-group > button {
+  min-width: var(--rui-menu-target, 0px);
+  height: 100%;
+}
+.rui98 .rui-menubar > .rui-menu-group > button:enabled:hover {
+  box-shadow: inset 1px 1px var(--rui-white), inset -1px -1px var(--rui-shadow);
+}
+.rui98 .rui-menubar > .rui-menu-group > button:enabled:is(:active, [aria-expanded="true"]) {
+  box-shadow: inset 1px 1px var(--rui-shadow), inset -1px -1px var(--rui-white);
+}
+
+/* The controller can move and constrain the popup against the visible edges. */
+.rui98 .rui-menubar > .rui-menu-group > .rui-menu {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  left: 0;
+  box-sizing: border-box;
+  width: 168px;
+  max-width: 100cqi;
+  max-height: calc(100vh - 8px);
+  overflow: auto;
+  padding: 3px;
+  scroll-padding: 3px;
+  background: var(--rui-face);
+  box-shadow: var(--rui-raised), 2px 2px 0 #0006;
+}
+.rui98 .rui-menubar > .rui-menu-group > .rui-menu > button {
+  width: 100%;
+  padding-inline: 18px 10px;
+  text-align: start;
+}
+/* Mouse-opened menus focus the first item too. Paint only one active row. */
+.rui98 .rui-menubar > .rui-menu-group > .rui-menu > button:focus-visible,
+.rui98 .rui-menubar > .rui-menu-group > .rui-menu:where(:not(:hover)) > button:focus,
+.rui98 .rui-menubar > .rui-menu-group > .rui-menu:where(:not(:has(> button:focus-visible))) > button:hover {
+  background: var(--rui-selection);
+  color: var(--rui-white);
+}
+.rui98 .rui-menubar > .rui-menu-group > button:disabled,
+.rui98 .rui-menubar > .rui-menu-group > .rui-menu > button:is(:disabled, [aria-disabled="true"]) {
+  color: var(--rui-disabled-text);
+  background: var(--rui-face);
+  text-shadow: 1px 1px var(--rui-white);
+  opacity: 1;
+}
+.rui98 .rui-menubar > .rui-menu-group > .rui-menu > button[aria-disabled="true"]:focus {
+  background: var(--rui-light);
+}
+.rui98 .rui-menubar > .rui-menu-group > button:focus-visible,
+.rui98 .rui-menubar > .rui-menu-group > .rui-menu > button:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: -3px;
+}
+
+@media (pointer: coarse), (max-width: 480px) {
+  .rui98 .rui-menubar { --rui-menu-target: 44px; }
+}
+@container rui-menubar (max-width: 480px) {
+  .rui98 .rui-menubar > .rui-menu-group { --rui-menu-target: 44px; }
+}
+
+@media (forced-colors: active) {
+  .rui98 .rui-menubar > .rui-menu-group > .rui-menu { border: 1px solid CanvasText; }
+  .rui98 .rui-menubar > .rui-menu-group > button[aria-expanded="true"] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+  .rui98 .rui-menubar > .rui-menu-group > .rui-menu > button:focus-visible:not(:disabled, [aria-disabled="true"]) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .rui98 .rui-menubar > .rui-menu-group > button:disabled,
+  .rui98 .rui-menubar > .rui-menu-group > .rui-menu > button:is(:disabled, [aria-disabled="true"]) {
+    color: GrayText;
+    text-shadow: none;
+  }
+  .rui98 .rui-menubar > .rui-menu-group > button:focus-visible,
+  .rui98 .rui-menubar > .rui-menu-group > .rui-menu > button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+}

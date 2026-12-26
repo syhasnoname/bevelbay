@@ -26,6 +26,9 @@ Switch back with **EN** and click the **Components** lighthouse. Choose **Button
 - In [album settings](skills/bevelbay/assets/examples/preferences.html), choose **Reverse**, then **Start preview**. Saved settings last until you reload the page.
 - Open the [photo caption editor](skills/bevelbay/assets/examples/states.html) to see Teal98 on just one form. The rest of the page keeps its own styles. See [Styling existing controls](skills/bevelbay/references/controls.md) to try it on your site.
 - In the [standalone bookmark manager](skills/bevelbay/assets/examples/bookmarks.html), search for `fonts`. Both results have the same name. Pick one and press **Delete** to check the address before you confirm. [Lists and actions](skills/bevelbay/references/collections.md) explains how to use the same controls in your own app.
+- Open [Photo Desk](skills/bevelbay/assets/examples/commands.html). Choose **View → Next**, then open the photo from the toolbar. [Menu bars and toolbars](skills/bevelbay/references/commands.md) shows how to wire both controls to the same action.
+- In [Album Folders](skills/bevelbay/assets/examples/folders.html), use the arrow keys to browse to Winter, then press **Enter**. The [folder tree guide](skills/bevelbay/references/tree.md) shows how your app decides when to switch folders.
+- Try [File Manager](skills/bevelbay/assets/examples/files.html) on its own or launch **Files** from the [local desktop](showcase/index.html). Open a photo, switch languages and go back to the same file. See [how the controls work together](skills/bevelbay/references/files.md).
 
 The demos follow your browser’s language preferences and fall back to English. To override this, add `?lang=en` or `?lang=zh-CN` to the URL.
 
@@ -47,6 +50,8 @@ The site and the conversation can be in different languages.
 
 > Use $bevelbay to build a homepage in Simplified Chinese with 关于我 and 夏日相册. Reply in English.
 
+Already have a site? The [guide to updating a page](skills/bevelbay/references/changes.md) shows how to reuse your existing controls and keep hand edits between requests.
+
 ## Style a button with CSS
 
 Copy [theme.css](skills/bevelbay/assets/themes/teal98/theme.css) next to your HTML file and keep the [license](LICENSE) with it. The `.rui98` wrapper limits the styles to this part of the page.
@@ -67,6 +72,8 @@ For checkboxes, radio buttons, select menus, progress bars, and fieldsets, load 
 
 ## Version and license
 
-See the [BevelBay 0.2.0 release notes](docs/releases/0.2.0.md) for downloads and upgrade steps. If you already use 0.2.0-rc.1, you can keep your Skill and site files. For the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
+The [live demo](https://syhasnoname.github.io/bevelbay/?lang=en&app=files) runs [0.3.0-rc.1](https://github.com/syhasnoname/bevelbay/releases/tag/v0.3.0-rc.1). See the [release candidate notes](docs/releases/0.3.0-rc.1.md) to try it offline or upgrade from 0.2.0.
+
+The latest stable release is [0.2.0](https://github.com/syhasnoname/bevelbay/releases/tag/v0.2.0). See the [0.2.0 release notes](docs/releases/0.2.0.md) for installation instructions. For the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
 
 The [MIT license](LICENSE) covers the code, documentation, and original artwork. Copyright (c) 2026 BevelBay contributors.

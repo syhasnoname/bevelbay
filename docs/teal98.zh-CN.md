@@ -12,6 +12,10 @@ Teal98 是 BevelBay 的首款主题，内置英文和简体中文。页面使用
 | --- | --- |
 | 按钮、文本输入框、提示、错误文字或面板 | `themes/teal98/theme.css` |
 | 工具标题、操作行或状态栏 | 基础主题和 `themes/teal98/tools.css`，无需脚本 |
+| 单层菜单栏 | 基础主题、`themes/teal98/menubar.css` 和 `components/menubar.js` |
+| 用方向键切换的工具栏 | 基础主题、`themes/teal98/toolbar.css` 和 `components/toolbar.js` |
+| 单选目录树 | 基础主题、`themes/teal98/tree.css` 和 `components/tree.js` |
+| 文件管理器示例 | [样式、脚本与接入步骤](../skills/bevelbay/references/files.zh-CN.md) |
 | 单选列表 | 基础主题、`themes/teal98/collections.css` 和 `components/list.js` |
 | 确认弹窗 | 基础主题、`themes/teal98/collections.css` 和 `components/confirm.js` |
 | 单选、复选、下拉、进度和分组 | 在基础主题后加载 `themes/teal98/forms.css` |
@@ -31,6 +35,20 @@ Teal98 是 BevelBay 的首款主题，内置英文和简体中文。页面使用
 在 `.rui98` 容器内，给 `h1` 加上 `rui-tool-title`。标题旁有语言按钮时，把这个类加到包住两者的 `header` 上。搜索区或普通按钮行用 `rui-action-row`，底部状态栏用 `rui-statusbar`。只给显示文字的 `span` 或 `output` 加 `rui-status-cell`，按钮与文字格并列。保留原有控件、Tab 顺序和事件绑定。
 
 [书签管理器](../skills/bevelbay/assets/examples/bookmarks.html)同时使用布局、列表和确认框。它依次加载 `theme.css`、`tools.css`、`collections.css` 和应用样式，并引入列表和确认脚本。已有列表或弹窗的应用只在需要调整布局时添加 `tools.css`。详见[用法和示例](../skills/bevelbay/references/collections.zh-CN.md)。
+
+## 让菜单和工具栏共用操作
+
+用菜单栏把命令分到「文件」「查看」等菜单中。要按一次 Tab 进入、再用方向键选按钮时，使用工具栏。每个按钮都要单独按 Tab 访问时，保留普通操作行。
+
+[照片工作台](../skills/bevelbay/assets/examples/commands.html)的菜单栏和工具栏会把同一个命令 ID 交给应用。切到最后一张，试试两处「下一张」是否都已禁用。可以照着[接入示例](../skills/bevelbay/references/commands.zh-CN.md)单独使用其中一个组件，也可以一起用。
+
+## 浏览目录，保留当前内容
+
+[相册目录](../skills/bevelbay/assets/examples/folders.html)用虚线框标出正在浏览的目录，用底色标出已进入的目录。应用收到 `onActivate(id)` 后决定能否进入，接受时才调用 `tree.setCurrent(id)`。翻译和重排用 `setNodes`，保持 ID 不变。详见[目录树接入指南](../skills/bevelbay/references/tree.zh-CN.md)。
+
+## 预览后回到原文件
+
+[文件管理器](../skills/bevelbay/assets/examples/files.html)会记住你刚操作的区域。在目录树中点「打开」会进入光标所在的目录，在列表中则会预览选中的文件。每个目录按 ID 记住上次的选择。[接入指南](../skills/bevelbay/references/files.zh-CN.md)给出了独立页和桌面窗口两种用法。
 
 ## 最小桌面
 

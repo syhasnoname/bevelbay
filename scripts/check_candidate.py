@@ -23,6 +23,8 @@ def verify(folder, files_only):
         return
     for script in ["tests/brand.cjs", "tests/portable.cjs", "tests/locales.cjs", "tests/forms.cjs", "tests/preferences.cjs",
                    "tests/states.cjs", "tests/scope.cjs", "tests/collections.cjs", "tests/tools.cjs", "tests/bookmarks.cjs",
+                   "tests/commands.cjs", "tests/photo-desk.cjs", "tests/tree.cjs", "tests/folders.cjs",
+                   "tests/files.cjs", "tests/file-manager.cjs",
                    "evals/check-delivery.cjs"]:
         subprocess.run(["node", project / script, root], check=True)
     subprocess.run(["node", project / "tests/showcase.cjs"], check=True)

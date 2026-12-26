@@ -26,6 +26,9 @@ BevelBay 是一套复古网页设计系统。它的第一款主题 **Teal98** �
 - 打开[相册设置](skills/bevelbay/assets/examples/preferences.html)，选「倒序播放」，再点「开始预览」。设置只保存在当前页，刷新后恢复默认值。
 - 在[照片说明编辑页](skills/bevelbay/assets/examples/states.html)里，只有编辑区用了 Teal98，页面其余部分保留原来的样式。想在自己的网页上试试，可以从[局部换肤指南](skills/bevelbay/references/controls.zh-CN.md)开始。
 - 在[独立书签管理器](skills/bevelbay/assets/examples/bookmarks.html)里搜「字体」，会找到两条同名书签。选中一条，按 **Delete**，确认前可以核对网址。[独立工具与操作确认](skills/bevelbay/references/collections.zh-CN.md)介绍了怎样把这组控件用到自己的应用里。
+- 在[照片工作台](skills/bevelbay/assets/examples/commands.html)里，选择**查看 → 下一张**，再从工具栏打开照片。[菜单栏与工具栏](skills/bevelbay/references/commands.zh-CN.md)介绍了如何让两个入口共用同一段操作逻辑。
+- 在[相册目录](skills/bevelbay/assets/examples/folders.html)里，按方向键浏览「冬日」，再按 **Enter** 进入。想让自己的应用决定何时切换目录，可以参考[目录树指南](skills/bevelbay/references/tree.zh-CN.md)。
+- 单独打开[文件管理器](skills/bevelbay/assets/examples/files.html)，或从[本地桌面](showcase/index.html)启动。预览照片时切换语言，返回后仍选中原文件。[接入指南](skills/bevelbay/references/files.zh-CN.md)介绍了这些控件如何配合。
 
 示例会优先使用浏览器偏好的语言，默认用英文。在网址末尾加上 `?lang=zh-CN` 或 `?lang=en`，就能指定用简体中文或英文打开。
 
@@ -47,6 +50,8 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 
 > 用 $bevelbay 给我做个英文主页，放上 About Me 和 Summer Album。继续用中文回复我。
 
+想给自己的页面加一个控件？[续改指南](skills/bevelbay/references/changes.zh-CN.md)介绍了怎样复用已有功能、保留两轮请求之间的手动修改。
+
 ## 给现有按钮换个样式
 
 把 [theme.css](skills/bevelbay/assets/themes/teal98/theme.css) 放在 HTML 文件旁边，保留[许可文件](LICENSE)。用 `.rui98` 包住要换样式的部分，页面里的其他按钮就不会跟着变。
@@ -67,6 +72,8 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 
 ## 版本与许可
 
-下载和升级步骤见 [BevelBay 0.2.0 发布说明](docs/releases/0.2.0.md#简体中文)。已使用 0.2.0-rc.1 的项目可以继续沿用原来的 Skill 和站点文件。用过早期 Retro UI 预览版的用户可以参考[迁移说明](docs/teal98.zh-CN.md#从早期预览迁移)。
+[在线演示](https://syhasnoname.github.io/bevelbay/?lang=zh-CN&app=files)使用 [0.3.0-rc.1 候选版](https://github.com/syhasnoname/bevelbay/releases/tag/v0.3.0-rc.1)。离线试用和从 0.2.0 升级的步骤见[候选版说明](docs/releases/0.3.0-rc.1.md#简体中文)。
+
+最新正式版仍是 [0.2.0](https://github.com/syhasnoname/bevelbay/releases/tag/v0.2.0)，安装步骤见[正式版说明](docs/releases/0.2.0.md#简体中文)。用过早期 Retro UI 预览版的用户可以参考[迁移说明](docs/teal98.zh-CN.md#从早期预览迁移)。
 
 代码、文档和项目原创素材采用 [MIT 许可](LICENSE)。Copyright (c) 2026 BevelBay contributors.

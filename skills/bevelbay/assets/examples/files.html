@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#008080">
+  <title>File Manager · Teal98</title>
+  <link rel="stylesheet" href="../themes/teal98/theme.css">
+  <link rel="stylesheet" href="../themes/teal98/tools.css">
+  <link rel="stylesheet" href="../themes/teal98/collections.css">
+  <link rel="stylesheet" href="../themes/teal98/menubar.css">
+  <link rel="stylesheet" href="../themes/teal98/toolbar.css">
+  <link rel="stylesheet" href="../themes/teal98/tree.css">
+  <link rel="stylesheet" href="files.css">
+</head>
+<body class="rui98 bb-files-page">
+  <main class="rui-panel bb-files-window">
+    <header class="rui-tool-title">
+      <h1><span id="title"></span></h1>
+      <button class="rui-btn" type="button" id="language"></button>
+    </header>
+    <div id="files"></div>
+  </main>
+  <script src="../locales/language.js"></script>
+  <script src="../themes/teal98/icons.js"></script>
+  <script src="../components/list.js"></script>
+  <script src="../components/menubar.js"></script>
+  <script src="../components/toolbar.js"></script>
+  <script src="../components/tree.js"></script>
+  <script src="scenes.js"></script>
+  <script src="files-data.js"></script>
+  <script src="files.js"></script>
+  <script>
+    (() => {
+      const ui = window.BevelBay;
+      const root = document.getElementById('files');
+      document.querySelector('h1').prepend(ui.icon('folder', 20));
+      let app;
+      ui.bindLanguage(document.getElementById('language'), locale => {
+        const title = ui.fileManager.title({locale});
+        document.getElementById('title').textContent = title;
+        document.title = title + ' · Teal98';
+        if (app) app.onLocaleChange(locale);
+        else app = ui.mountFiles(root, {locale});
+      });
+    })();
+  </script>
+</body>
+</html>
