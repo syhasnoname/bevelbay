@@ -69,6 +69,10 @@
     if (!await ui.confirmAction(dialog, {trigger, fallback: queue})) return;
     jobs = jobs.filter(item => item.id !== job.id);
     render();
+    // A Tab or click can move focus after native close but before the queued close event.
+    const active = document.activeElement;
+    if (active && active !== trigger && active !== document.body &&
+        !dialog.contains(active) && !active.matches(':disabled')) return;
     if (list.selectedId) list.focus();
     else reset.focus();
   }

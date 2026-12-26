@@ -97,7 +97,7 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 
 ## 版本与许可
 
-当前源码含 [0.7.0-alpha.6 内部预览](docs/releases/0.7.0-alpha.6.md#简体中文)。试着在[两套书签共存的页面](tests/fixtures/bookmark-host/index.html?lang=zh-CN)里只给个人书签换肤，看看共享书签的外观和操作是否保持原样。
+当前源码为 [0.7.0-rc.1 内部候选版](docs/releases/0.7.0-rc.1.md#简体中文)。打开 [Teal98](skills/bevelbay/assets/examples/bookmarks.html?lang=zh-CN) 或 [CobaltXP](skills/bevelbay/assets/examples/bookmarks-xp.html?lang=zh-CN) 书签管理器，也可以复制[两套书签共存的测试页](tests/fixtures/bookmark-host/index.html?lang=zh-CN)，让编程助手只给个人书签和它的删除确认框换肤。
 
 [BevelBay 0.6.0](docs/releases/0.6.0.md#简体中文) 新增 CobaltXP，适合表单和小工具。已有的 Teal98 页面无需改动。如果改过 Skill，请按发行说明中的升级步骤保留手改。
 

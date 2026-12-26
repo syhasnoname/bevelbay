@@ -4,6 +4,11 @@
 
 ## English
 
+### 0.7.0-rc.1 · Internal release candidate
+
+- CobaltXP now styles single-selection lists and confirmation dialogs. [Try the bookmark manager in either theme](docs/releases/0.7.0-rc.1.md#english) or remove a simulated print job.
+- The Skill explains how to change one collection and its dialog, preserve nearby controls and return focus after Cancel or Esc. The source archive includes checks for layout shifts in forced colors and for focus changes as a dialog closes.
+
 ### 0.7.0-alpha.6 · Internal evaluation
 
 - [Check where focus lands after Cancel or Esc](docs/releases/0.7.0-alpha.6.md#english). The Skill now covers dialogs shared by several controls, including cases where the next keystroke belongs in a list. The source archive adds regression tests for focus changes during dismissal.
@@ -189,6 +194,11 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.7.0-rc.1 · 内部候选版
+
+- CobaltXP 新增单选列表和确认框样式。试试[两种主题的书签管理器](docs/releases/0.7.0-rc.1.md#简体中文)，或从模拟打印队列移除一项任务。
+- Skill 说明了如何只给一组书签及专属确认框换肤，保护相邻控件，并在取消或按 Esc 后恢复焦点。源码包增加强制颜色布局对照与关框时的焦点回归测试。
 
 ### 0.7.0-alpha.6 · 内部评测
 

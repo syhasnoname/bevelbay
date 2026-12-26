@@ -8,6 +8,7 @@ const root = resolve(process.argv[2] || join(__dirname, '../skills/bevelbay'));
 
 async function check(page) {
   await page.setContent(`<!doctype html><html lang="en">
+    <div id="choices" aria-label="Choices"></div>
     <button id="first">Review first</button><button id="second">Review second</button>
     <button id="shortcut">Review selection</button>
     <input id="target" aria-label="Selection"><input id="backup" aria-label="Search">
@@ -95,6 +96,54 @@ async function check(page) {
     await closed(value === 'confirm', value === 'cancel' ? 'second' : 'target');
   }
   console.log('PASS', engine, 'controlled focus move and immediate retry after cancel and confirm');
+
+  // The editor keeps focus on success. Only cancellation returns to the offscreen list.
+  await page.setViewportSize({width:800, height:240});
+  await page.addScriptTag({path:join(root, 'assets/components/list.js')});
+  await dialog.evaluate(d => {
+    const choices = document.getElementById('choices');
+    choices.style.marginBottom = '125vh';
+    const list = BevelBay.createList(choices, {items:[{id:'a', label:'A'}, {id:'b', label:'B'}]});
+    const editor = document.getElementById('target');
+    choices.onfocus = () => { window.call.visits++; };
+    editor.onkeydown = async e => {
+      if (e.key !== 'Enter' || e.repeat || e.isComposing) return;
+      e.preventDefault();
+      const call = window.call = {visits:0};
+      const accepted = await BevelBay.confirmAction(d, {trigger:editor});
+      if (!accepted && !d.open && d.returnValue !== 'confirm' && document.activeElement === editor) {
+        list.focus();
+      }
+      call.answer = accepted;
+    };
+  });
+  const choices = page.locator('#choices');
+  for (const action of ['cancel', 'escape', 'confirm', 'move']) {
+    await page.locator('#target').focus();
+    const y = await page.evaluate(() => { window.scrollTo(0, document.body.scrollHeight); return scrollY; });
+    assert(await choices.evaluate(n => n.getBoundingClientRect().bottom < 0));
+    await page.keyboard.press('Enter');
+    assert(await cancel.evaluate(n => n === document.activeElement));
+    if (action === 'cancel' || action === 'escape') {
+      if (action === 'cancel') await cancel.click();
+      else await page.keyboard.press('Escape');
+      await closed(false, 'choices');
+      await page.keyboard.press(action === 'cancel' ? 'ArrowDown' : 'ArrowUp');
+      assert.equal(await choices.locator('[aria-selected=true]').getAttribute('data-id'), action === 'cancel' ? 'b' : 'a');
+    } else {
+      if (action === 'confirm') {
+        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press('Enter');
+      } else await dialog.evaluate(d => { d.close('cancel'); document.getElementById('next').focus(); });
+      const field = action === 'confirm' ? 'target' : 'next';
+      await closed(action === 'confirm', field);
+      assert.equal(await page.evaluate(() => window.call.visits), 0, 'Unexpected focus detour through the list');
+      assert.equal(await page.evaluate(() => scrollY), y);
+      await page.keyboard.type('x');
+      assert.equal(await page.locator('#' + field).inputValue(), 'x');
+    }
+  }
+  console.log('PASS', engine, 'separate cancel and confirm destinations, focus path and scroll position');
 }
 
 (async () => {

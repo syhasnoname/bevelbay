@@ -188,6 +188,26 @@ async function queue(page, lang, touch, embedded = false) {
   assert.deepEqual(await ids(), all);
   await active('101');
   assert(await focus(list) && await reset.isDisabled());
+
+  if (!touch) {
+    await key('ArrowDown');
+    await key('Delete');
+    await opened('102');
+    // Model a fast Shift+Tab deterministically, before the queued close handler runs.
+    await page.evaluate(() => document.addEventListener('close', () => {
+      document.getElementById('language').focus();
+    }, {capture:true, once:true}));
+    await key('Shift+Tab');
+    assert(await focus(confirm));
+    await key('Enter');
+    await list.locator('[data-id="102"]').waitFor({state:'detached'});
+    assert.deepEqual(await ids(), all.filter(id => id !== '102'));
+    await active('103');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'language', 'Queue stole focus after confirmation');
+    await key('Space');
+    assert.equal(await page.locator('html').getAttribute('lang'), lang === 'en' ? 'zh-CN' : 'en');
+    await active('103');
+  }
 }
 
 // Load each component independently. Compare a plain host and a Teal98 sibling in both link orders.
