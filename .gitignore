@@ -29,3 +29,6 @@ test-results/
 !/evals/selection/
 /evals/selection/*
 !/evals/selection/delivery.html.txt
+/docs/archive/
+/docs/roadmap.md
+/docs/workflow.md
