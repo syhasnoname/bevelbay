@@ -118,9 +118,13 @@ This CobaltXP example needs only the confirmation script. To use either the list
 ## Combine selection and confirmation
 
 1. Capture the selected ID. Show the target's name and a distinguishing detail using `textContent`.
-2. Await `BevelBay.confirmAction(dialog, {trigger, fallback})` with the opening element and an optional focus fallback. Only a return value of `confirm` resolves to true. Cancel and Esc resolve to false. Block repeat opens only while `dialog.open` is true and let `confirmAction` handle immediate retries after cancellation and any pending confirmation. A busy flag cleared only in the `close` callback can block the next action.
-3. On cancellation, preserve the selection, query and data. If the user has already moved focus to another control, leave it there. Avoid unconditional `focus()` calls after `await`. Fall back to the list or search field only if the trigger can no longer receive focus and focus has been lost.
-4. On confirmation, have the app update the record by the captured ID and refresh the visible rows.
+2. Choose a return element for each entry. Follow the requested cancellation behavior, otherwise preserve the host's convention or pass the opener as `trigger`. Omitting it uses the element focused before opening, which can differ from a clicked button. If every entry must return to the list, use `await BevelBay.confirmAction(dialog, {trigger: listElement, fallback: searchField})`. Here `listElement` is the DOM container passed to `createList`. The optional `fallback` is tried only if focus restoration is attempted and the primary element cannot take focus.
+3. Cancel gets focus first. On either outcome the helper checks focus before resolving. Cancel and Esc resolve to false. Leave the selection, query and data intact. Only `confirm` resolves to true. Update by the captured ID, refresh and follow the requested success path, including when no rows remain.
+4. Avoid unconditional `focus()` after `await`. Respect a Tab or click to another control. The helper tries to restore focus if it is lost, still inside the dialog or back on the previously focused element. It cannot distinguish a deliberate return to that element from native focus restoration.
+
+Block repeat opens only while `dialog.open` is true. Let `confirmAction` handle immediate retries and any pending confirmation. A busy flag held until the `close` callback can swallow a fresh action.
+
+Test each keyboard and button entry with both Cancel and Esc, then reopen immediately. For a list return, check `document.activeElement === listElement`, the active option via `aria-activedescendant` and the record via `list.selectedId`. Press an arrow without clicking first. Also test confirming, losing the original target and moving focus before the close callback.
 
 For new interactions, [guard against held Enter](changes.md#one-action-per-keypress) throughout the focus path. Checking `dialog.open` alone cannot prevent a repeat from clicking Cancel or the next focused button after confirmation.
 

@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.7.0-alpha.6 · Internal evaluation
+
+- [Check where focus lands after Cancel or Esc](docs/releases/0.7.0-alpha.6.md#english). The Skill now covers dialogs shared by several controls, including cases where the next keystroke belongs in a list. The source archive adds regression tests for focus changes during dismissal.
+
 ### 0.7.0-alpha.5 · Internal evaluation
 
 - [Hold Enter as focus moves](docs/releases/0.7.0-alpha.5.md#english) from a list to a confirmation dialog. The Skill explains how to prevent a second action and when to ask before adjusting a layout. The source archive adds a layout comparison for normal and forced colors.
@@ -185,6 +189,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.7.0-alpha.6 · 内部评测
+
+- [检查取消或按 Esc 后的焦点位置](docs/releases/0.7.0-alpha.6.md#简体中文)。新版指引说明多个入口共用确认框时如何指定回焦位置。源码包增加了关闭期间主动移焦的回归测试。
 
 ### 0.7.0-alpha.5 · 内部评测
 

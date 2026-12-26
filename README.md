@@ -97,7 +97,7 @@ Already using the fixed tasks? [Set aside a fresh task](evals/benchmark/holdout.
 
 ## Version and license
 
-This checkout includes the [0.7.0-alpha.5 internal preview](docs/releases/0.7.0-alpha.5.md#english). Try restyling just the personal bookmarks on a [page with two collections](tests/fixtures/bookmark-host/index.html?lang=en). Check that the shared collection still looks and works the same.
+This checkout includes the [0.7.0-alpha.6 internal preview](docs/releases/0.7.0-alpha.6.md#english). Try restyling just the personal bookmarks on a [page with two collections](tests/fixtures/bookmark-host/index.html?lang=en). Check that the shared collection still looks and works the same.
 
 [BevelBay 0.6.0](docs/releases/0.6.0.md#english) adds CobaltXP for forms and small tools. Existing Teal98 pages need no changes. If you customized your Skill, follow the upgrade steps in the release notes to keep your edits.
 

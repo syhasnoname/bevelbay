@@ -118,9 +118,13 @@ show(rows.find(row => row.id === list.selectedId));
 ## 组合列表与确认框
 
 1. 打开前记住选中 ID。用 `textContent` 显示名称和能区分重名项的细节。
-2. 调用 `await BevelBay.confirmAction(dialog, {trigger, fallback})`，传入触发元素，按需提供备用焦点元素 `fallback`。弹窗返回值是 `confirm` 时才得到 true。取消或 Esc 返回 false。只在 `dialog.open` 为真时拦截重复打开，让 `confirmAction` 处理取消后立即重开的请求和前一次确认的结果。等到 `close` 回调才清除的忙碌标记可能会拦住下一次操作。
-3. 取消时保留选中项、检索词和数据。若用户已将焦点移到其他控件，就让焦点留在那里。不要在 `await` 后无条件调用 `focus()`。仅当触发元素已无法接收焦点且焦点确实丢失时，才将焦点移到列表或搜索框。
-4. 确认后，由应用按打开弹窗时记住的 ID 修改记录，刷新可见列表。
+2. 逐个入口确定回焦元素。优先遵循用户指定的取消落点，未指定时保留宿主惯例，或把触发控件传给 `trigger`。省略时使用打开前持有焦点的元素，它可能与点击的按钮不同。若所有入口都要求回列表，调用 `await BevelBay.confirmAction(dialog, {trigger: listElement, fallback: searchField})`。其中 `listElement` 是传给 `createList` 的 DOM 容器。只有在尝试回焦且首选元素无法获焦时，才会尝试可选的 `fallback`。
+3. 弹窗内先聚焦取消。无论取消还是确认，组件都会在返回结果前判断是否回焦。取消和 Esc 返回 false，保留选中项、检索词和数据。只有 `confirm` 返回 true。按打开时记住的 ID 更新记录并刷新，按要求处理成功后的焦点，包括列表已空的情况。
+4. 不要在 `await` 后无条件调用 `focus()`。用户用 Tab 或点击移到其他地方时，保留新焦点。焦点丢失、仍在弹窗内或回到打开前的控件时，组件会尝试回焦。最后一种情况无法区分用户主动返回和浏览器自动还原。
+
+只在 `dialog.open` 为真时拦截重复打开，让 `confirmAction` 处理立即重开和前一次确认的结果。等到 `close` 回调才清除的忙碌标记可能拦住下一次操作。
+
+从快捷键和按钮分别打开，各试取消按钮、Esc 和立即重开。要求回列表时，核对 `document.activeElement === listElement`、`aria-activedescendant` 指向的活动项和 `list.selectedId` 对应的记录。不要先点击，直接按方向键。另测确认成功、原目标失效和关闭回调执行前主动移焦。
 
 新增交互时，沿焦点路径[防止长按回车误触](changes.zh-CN.md#一次按键只执行一次)。仅检查 `dialog.open` 挡不住重复回车触发「取消」或确认后新获焦的按钮。
 
