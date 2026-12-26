@@ -2,7 +2,7 @@
 
 [简体中文](changes.zh-CN.md)
 
-Reread the current files before each change. Distinguish manual edits since the previous delivery from your own changes. Keep each request's before and after versions, including paths and exact contents of new files.
+Reread current files and identify manual edits since the last delivery. Track wording and styling separately, even within one request. Keep before and after versions, including paths and exact contents of new files.
 
 ## Choose the scope
 
@@ -11,13 +11,21 @@ Reread the current files before each change. Distinguish manual edits since the 
 - **New page.** Start with the user's data and actions. For continuous reading, combine a [list and reading pane](reading.md). Add a tree only for expandable groups. Use the [file manager example](files.md) for browsing and previewing files. A standalone page needs no desktop.
 - **Existing page.** Find the target instance, its renderer, mount point, data source and handlers. Connect the requested component through the host's existing slots and callbacks. Preserve layout, filters, selection and translations. Reuse loaded resources. Add only missing local files for this change. Leave the rest of the example out.
 
-For wording alone, verify the diff contains only the requested literal changes. Check matching labels after a redraw and compare wrapping and protected neighbors before and after. Deliver the text even if space is tight. Identify actual or likely movement and suggest a separate layout adjustment. Don't change CSS or substitute shorter wording without permission. Distinguish measured results from estimates.
+## When space is tight
+
+- **Analysis only.** Report available space, what needs to fit and the likely impact. Leave files untouched.
+- **Wording only.** Deliver the exact text unless it would violate a requirement. After redraw, check matching labels, wrapping and protected elements. Report any movement or risk and suggest a remedy separately. Verify that only the requested literals changed.
+- **Requirements conflict.** If the permitted edits cannot meet all mandatory conditions, leave the current files untouched. Show where the content exceeds the available space. Ask which minimal change is acceptable, such as allowing local spacing adjustments or approving shorter text.
+- **Local layout approved later.** Reread the current wording and remaining constraints. Change only the authorized instance's layout using the host measurements below. Keep shared rules and other instances intact. If it still cannot fit, report the remaining conflict without widening scope.
 
 ## Undo one request
 
+Undoing layout alone leaves the wording intact, and vice versa. Flag any layout conflict that may return. If the undo itself conflicts with a still-mandatory condition, resolve that conflict before editing.
+
 1. Compare that request's diff with the current files. Reverse individual changes within a shared line or opening tag. Restoring a whole line can erase later manual edits. Keep all other changes intact. If the same value changed again and the intended result is unclear, clarify just that conflict.
 2. Trace imports and consumers. Remove references and files added solely for that request and no longer used. Preserve pre-existing files, shared styles, licenses still needed and later work. Check modified resources before deleting them.
-3. Verify paths and bytes against the original project with the remaining changes and manual edits applied in order. Exclude previously undone changes. Check for leftover files as well as missing ones. Confirm the page still loads offline.
+3. Verify paths and bytes against the original project with the remaining changes and manual edits applied in order. Exclude previously undone changes. Check for missing or leftover files and confirm offline loading.
+4. Recheck wrapping and protected elements. Report any returning issue without adding an unrequested fix.
 
 ## Keep neighbors in place
 
@@ -25,7 +33,7 @@ For wording alone, verify the diff contains only the requested literal changes. 
 2. **When styling is in scope**, compare native and themed controls, even for an authorized fallback. Trace browser defaults and winning host and theme rules for each input. Check `box-sizing`, minimum sizes, line height and alignment. For each axis, add the computed margins to the measured border box, which already includes padding and borders. Check surrounding gaps separately. Preserve the original footprint locally without shrinking touch targets or clipping focus.
 3. **Compare like states** before and after in the same browser, at matching viewport and container widths, language, data and pointer type. Try long labels, selection and disabled states. Check for extra lines, clipped content, new scrollbars and movement of the recorded elements.
 
-If the target cannot fit, explain the constraint. Avoid shrinking touch targets or moving protected neighbors. Without a browser, use the active CSS rules to estimate both dimensions. For a single flex row, subtract the other items' outer widths and gaps from the container's content width. If the target wraps, include the extra lines in the height estimate. Report assumptions and which checks remain untested.
+Never make content fit by clipping it, shrinking touch targets or moving protected neighbors. Without a browser, estimate both dimensions from CSS. For a single flex row, subtract other items' outer widths and gaps from the container's content width. Include wrapped lines in the height estimate. Distinguish estimates from measurements and report untested conditions.
 
 ## Connect to the host
 

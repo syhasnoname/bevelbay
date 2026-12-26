@@ -5,9 +5,9 @@ description: "Build or extend BevelBay web UIs. Use Teal98 for Windows 98 deskto
 
 # BevelBay
 
-Reread current files and manual edits on every request. For wording alone, trace the target instance through initialization and redraw. If a locale table drives the label, edit only the requested language there. Skip temporary markup text replaced before the control is enabled. Also update a genuine user-facing fallback for that locale or copies explicitly requested by the user.
+Reread current files and manual edits on every request. For analysis only, report findings without editing. Check mandatory constraints together before changing files. If they cannot all hold within scope, leave files intact, explain the conflict and offer the smallest relaxation for approval.
 
-Deliver the requested wording even if it may wrap. Check line breaks and nearby elements for movement. Report any shift or risk and suggest a remedy. Don't change CSS or rephrase the text without permission. Say when layout hasn't been tested.
+For wording only, trace the target instance through initialization and redraw. If a locale table drives the label, edit only the requested translation there. Skip temporary text replaced before the control is enabled. Include genuine user-facing fallbacks for that locale or explicitly requested copies. Unless wrapping or movement would violate a requirement, deliver the exact text and report any layout risk. Don't rephrase or edit CSS without permission.
 
 ## Choose a theme for the target
 
@@ -22,9 +22,9 @@ Deliver the requested wording even if it may wrap. Check line breaks and nearby 
 
 ## Choose the smallest change
 
-For local changes, record the target's available space and the bounds of protected elements beside and below it. For restyling, including an authorized fallback, compare native and themed inputs' total outer sizes. Include browser defaults, padding, borders, margins and minimum sizes. Adjust only the target. Preserve focus, disabled behavior and touch targets. Compare wrapping, bounds and overflow at matching widths and states. Without a browser, estimate from CSS and report what remains untested.
+Record the target's available space and protected bounds beside and below it. For restyling, including an authorized fallback, compare native and themed inputs' outer sizes, including browser defaults, padding, borders, margins and minimum sizes. Later layout permission applies only to the named area. Fit it to actual host dimensions without clipping, shrinking touch targets or moving protected elements. Preserve focus and disabled behavior. Compare wrapping, bounds and overflow at matching widths and states. Without a browser, estimate from CSS and report untested conditions.
 
-For follow-ups and selective undo, see [Building and updating a page](references/changes.md) or [新建与续改页面](references/changes.zh-CN.md). Track each diff, including new files. Reverse only the requested edits, preserving manual and later changes even on the same line. Remove only newly unused resources exclusive to that request. Verify paths and bytes.
+For follow-ups and selective undo, see [Building and updating a page](references/changes.md) or [新建与续改页面](references/changes.zh-CN.md). Track text and styling separately, including new files. Undo only the requested part. Preserve manual and later edits even on the same line. Remove only unused resources added solely for that part. Verify paths and bytes. Flag any layout conflict the undo may bring back.
 
 Reuse local resources. Copy only missing files with the [MIT license and credit](LICENSE). Preserve the host's framework, build, routing and events. Use `BevelBay` for new code.
 

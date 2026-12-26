@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.6.0-alpha.4
+
+- [Handle layout constraints](docs/releases/0.6.0-alpha.4.md#english). The Skill explains when to flag a conflict, how to keep a layout adjustment local and how to undo it separately from a wording change.
+
 ### 0.6.0-alpha.3
 
 - [Choose a theme for one form](docs/releases/0.6.0-alpha.3.md#english). The Skill now covers CobaltXP alongside Teal98 and explains how to undo a restyle without losing later edits.
@@ -151,6 +155,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.6.0-alpha.4
+
+- [处理布局约束](docs/releases/0.6.0-alpha.4.md#简体中文)。指引补充了何时说明条件冲突、获准后如何只调目标控件，以及怎样分别撤回布局和文案。
 
 ### 0.6.0-alpha.3
 
