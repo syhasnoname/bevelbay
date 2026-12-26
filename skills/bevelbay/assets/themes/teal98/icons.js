@@ -11,6 +11,24 @@
     o: '#f89816', f: '#a95716', r: '#ec302d', p: '#ff9283', j: '#8b182d'
   };
   const tiles = {
+    // 海湾信箱。红旗、拱顶和信封在四种桌面尺寸下分别描绘。
+    inbox: `
+.........kkkkkk.
+.........kppprk.
+....kkkkkkrrrjk.
+...kwwiiikrjjjk.
+..kwcciaakrkkkk.
+..kinkcaakrkaak.
+..knnnkbbkykbbk.
+..knnnkbbkkkbbk.
+kkkkkkkkkbbbbnk.
+kffwwwffkbbbbnk.
+kuufffuuknnnnnk.
+kuuuuuuykkkkkkk.
+kkkkkkkkkgsk....
+........klsk....
+........kgsk....
+........kkkk....`,
     // 米色显示器，屏幕里的小猫与个人主页呼应。
     about: `
 ..kkkkkkkkkkkk..
@@ -154,6 +172,89 @@ kkkkkkkkkkkkkkkk
 
   // 28/32 px 的桌面和菜单增加细节，按钮中的风车、文件夹按常用尺寸单独描边。
   const details = {
+    inbox20: `
+....................
+............kkkkkkk.
+............kppppjk.
+............krrrrjk.
+.....kkkkkkkkrrrrjk.
+....kwwwwiiikrjjjjk.
+...kwccicccckrkkkkk.
+..kwinnkiaaakrkaabk.
+..kinnnnkcaakrkbbbk.
+..kinnnnkbakkkkbbbk.
+kkkkkkkkkkkkuykbbnk.
+kwwwwwwwwwkkyokbbnk.
+kffwwwwwffkkkkkbbnk.
+kuuffwffuuknnnnnnnk.
+kuuuufuuuukbaaaaaak.
+kouuuuuuuykkkkkkkkk.
+kkkkkkkkkkksk.......
+.........klsk.......
+.........kgsk.......
+.........kkkk.......`,
+    inbox28: `
+............................
+.................kkkkkkkkkk.
+.................kppppppprk.
+.................kprrrrrrrk.
+.................kprrrrrrjk.
+.......kkkkkkkkkkkrrrrrrrjk.
+.....kkwwwwwwiiiikrjjjjjjjk.
+....kwwiiiiwwiccckrjkkkkkkk.
+...kwicbbbacicccckrjkccccak.
+...kicknnnkbwiaaakrjkaaaabk.
+...kcknnnnnkbiaaakrjkaaaabk.
+...kcknnnnnkbcaabkrjkbbbbbk.
+...kaknnnnnkbcaabkrjkbbbbnk.
+...kaknnnnnkbcaabkkkkbbbbnk.
+kkkkkkkkkkkkkkaakduyskbbbnk.
+kwwwwwwwwwwwwkabkwyyokbbbnk.
+kffwwwwwwwwffkbbkoyofkbbbnk.
+kuuffwwwwffuukbbbkkkkbbbbnk.
+kuuuuffffuuuukbbbbbbbbbbbnk.
+kuuffuuuuffuuknnnnnnnnnnnnk.
+kufuuuuuuuufukaaaaaaaaaaabk.
+kyyyyyyyyyyyokkkkkkkkkkkkkk.
+kkkkkkkkkkkkkkgssk..........
+............kwgssk..........
+............kwgssk..........
+............klgssk..........
+............klgssk..........
+............kkkkkk..........`,
+    inbox32: `
+................................
+....................kkkkkkkkkkk.
+....................kpppppppppk.
+....................kprrrrrrrrk.
+....................kprrrrrrrjk.
+....................kprrrrrrrjk.
+........kkkkkkkkkkkkkrrrrrrrrjk.
+......kkwwwwwwwwiiiikrjjjjjjjjk.
+.....kwwiiiiiwwwwicckrjkkkkkkkk.
+....kwiccccccicccwcckrjkccccck..
+...kwicbnnnbbaiiiccakrjkaaaaabk.
+...kicbknnnnkkbciaaakrjkaaaaabk.
+...kicknnnnnnnkbicaakrjkabbbabk.
+...kccknnnnnnnkbcaaakrjkbbbbbnk.
+...kacknnnnnnnkbcaabkrjkbbbbbnk.
+kkkkkkkkkkkkkkkkkaabkkkkbbbbbnk.
+kwwwwwwwwwwwwwwwkaaksuuykbbbbnk.
+kffwwwwwwwwwwwffkabkwyyokbbbbnk.
+kuuffwwwwwwwffuukabkyyofkbbbbnk.
+kuuuuffwwwffuuuukbbkoffdkbbbbnk.
+kuuuuuufffuuuuuukbbbkkkkbbbbbnk.
+kuuuuffuuuffuuuukbbbbbbbbbbbbnk.
+kuuffuuuuuuuffuuknnnnnnnnnnnnnk.
+kufuuuuuuuuuuufukaaaaaaaaaaabbk.
+kyyyyyyyyyyyyyyokkkkkkkkkkkkkkk.
+kkkkkkkkkkkkkkkkkdddk...........
+..............kwggssk...........
+..............kwggssk...........
+..............kwggssk...........
+..............klggssk...........
+..............klggssk...........
+..............kkkkkkk...........`,
     folder32: `
 ................................
 ................................
@@ -461,7 +562,8 @@ kkkkkkkkkkkkkkk.....
     if (!Number.isFinite(size) || size <= 0) size = 16;
     if (typeof name !== 'string' || !Object.hasOwn(tiles, name)) name = 'help';
     let key = name;
-    if (size >= 28 && details[name + '32']) key = name + '32';
+    if (name === 'inbox' && size >= 20 && size < 32) key = size >= 28 ? 'inbox28' : 'inbox20';
+    else if (size >= 28 && details[name + '32']) key = name + '32';
     else if (size >= 20 && name === 'folder') key = 'folder20';
     else if (size >= 20 && name === 'start') key = 'start21';
     if (!templates.has(key)) templates.set(key, draw(details[key] || tiles[key]));

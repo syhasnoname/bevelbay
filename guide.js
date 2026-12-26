@@ -27,7 +27,7 @@
       desk: 'Open Photo Desk (new window)', zoom: 'Zoom', smaller: 'Zoom out', larger: 'Zoom in',
       icons: {
         about: 'About', album: 'Album', code: 'Code', notes: 'Notes',
-        folder: 'Folder', help: 'Help', speaker: 'Speaker', start: 'Start'
+        folder: 'Folder', inbox: 'Bay Mail', help: 'Help', speaker: 'Speaker', start: 'Start'
       }
     },
     'zh-CN': {
@@ -55,7 +55,7 @@
       desk: '打开照片工作台（新窗口）', zoom: '缩放', smaller: '缩小', larger: '放大',
       icons: {
         about: '关于', album: '相册', code: '代码', notes: '随笔',
-        folder: '文件夹', help: '帮助', speaker: '扬声器', start: '开始'
+        folder: '文件夹', inbox: '海湾信箱', help: '帮助', speaker: '扬声器', start: '开始'
       }
     }
   };

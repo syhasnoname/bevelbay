@@ -41,7 +41,7 @@
 }
 .rui98 .rui-about:lang(en) .rui-intro p { text-wrap: pretty; }
 .rui98 .rui-about:lang(en) .rui-about-actions button { min-width: 96px; }
-/* Keep all three shortcuts above the active window in the narrow layout. */
+/* Arrange shortcuts in rows and reserve enough room for a bold four-character task. */
 @container rui-desktop (width <= 560px) {
   .rui98 .rui-icons {
     flex-flow: row wrap;
@@ -55,10 +55,12 @@
     padding-inline: 3px;
   }
   .rui98 .rui-tasks .rui-task svg { display: none; }
+  .rui98 .rui-taskbar:lang(zh) .rui-tasks .rui-task[aria-pressed="true"] { min-width: 62px; }
   .rui98 .rui-taskbar:lang(en) .rui-tasks .rui-task {
     flex: 1 1 auto;
     max-width: 165px;
   }
+  .rui98 .rui-taskbar:lang(en) .rui-task[data-app="inbox"][aria-pressed="true"] { flex-shrink: 0; }
   .rui98 .rui-about:lang(en) .rui-intro { gap: 10px; }
   .rui98 .rui-about:lang(en) h2 { font-size: 17px; margin-bottom: 4px; }
   .rui98 .rui-about:lang(en) fieldset { margin-block: 8px 10px; padding: 3px 8px 7px; }
