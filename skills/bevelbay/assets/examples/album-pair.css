@@ -1,0 +1,141 @@
+/* The surrounding page and the theme chooser belong to the host. */
+body {
+  margin: 0;
+  background: #f5f7f8;
+  color: #193345;
+  font: 15px/1.45 system-ui, sans-serif;
+}
+main {
+  box-sizing: border-box;
+  max-width: 912px;
+  margin: 0 auto;
+  padding: clamp(20px, min(10vh, 7vw), 92px) clamp(12px, 3vw, 28px) 28px;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+header:where(:not([hidden])),
+.preferences:where(:not([hidden])),
+footer:where(:not([hidden])),
+[role="group"]:where(:not([hidden])) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header { padding-bottom: 20px; border-bottom: 1px solid #c0d0d8; }
+header svg { flex: none; }
+h1, h2, p { margin: 0; }
+h1 { flex: 1; min-width: 0; font-size: 27px; line-height: 1.2; }
+.preferences { justify-content: space-between; flex-wrap: wrap; margin-block: 24px 18px; }
+.preferences > div:first-child { flex: 1 1 255px; min-width: 0; }
+.preferences h2 { font-size: 16px; }
+.preferences p, footer { color: #4b616e; font-size: 14px; }
+#theme-error { color: #942d15; }
+[role="group"] { gap: 6px; flex-wrap: wrap; }
+:is(header, .preferences, footer) button {
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 38px;
+  border: 1px solid #a5b9c3;
+  border-radius: 5px;
+  background: white;
+  color: inherit;
+  padding: 5px 12px;
+  font: 600 14px/20px system-ui, sans-serif;
+  cursor: pointer;
+}
+.preferences button::before {
+  display: inline-block;
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  background: #008080;
+  border: 1px solid rgba(0,0,0,.2);
+}
+#use-cobalt::before { background: #075fd8; border-radius: 3px; }
+.preferences button[aria-pressed="true"] {
+  background: #e2eff6;
+  border-color: #205376;
+  box-shadow: inset 0 0 0 1px #205376;
+}
+.preferences button:disabled { color: #596569; background: #edf0f1; cursor: default; }
+:is(header, .preferences, footer) button:focus-visible { outline: 2px solid #005198; outline-offset: 2px; }
+footer {
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px solid #c0d0d8;
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+footer span { flex: 1; min-width: 0; }
+footer #help { background: none; border: 0; text-decoration: underline; }
+#tips { flex-basis: 100%; }
+
+/* Keep the host's content edges 18px from each outer edge, including real borders. */
+.albums:where(:not([hidden])) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+.albums form:where(:not([hidden])) {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.albums .rui-panel.rui98 { padding: 18px; }
+.albums .rui-panel.rui-theme-cobaltxp { padding: 13px 16px 16px; }
+.albums h2 {
+  margin-bottom: 14px;
+  font: bold 17px/24px Tahoma, Arial, sans-serif;
+}
+.albums form :is(label, .rui-hint, .rui-error, output) {
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+.albums .rui-field {
+  margin: 5px 0 4px;
+  width: 100%;
+  min-height: 30px;
+}
+.albums .playback:where(:not([hidden])) {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  margin: 8px 0 14px;
+}
+.albums .playback input.rui-check[type="checkbox"] { margin: 0; justify-self: center; }
+:is(.summary, .actions):where(:not([hidden])) {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.summary output { flex: 1 1 8em; }
+.albums button.rui-btn { flex: 1 1 80px; min-width: 80px; min-height: 30px; }
+
+@container (max-width: 690px) {
+  .albums { grid-template-columns: minmax(0, 1fr); }
+  header { gap: 8px; padding-bottom: 14px; }
+  h1 { font-size: 21px; }
+  .preferences { margin-block: 16px; }
+}
+@container (max-width: 326px) {
+  .summary output { flex-basis: 100%; }
+}
+@media (pointer: coarse), (max-width: 480px) {
+  .albums .playback { grid-template-columns: 44px minmax(0, 1fr); gap: 2px; min-height: 44px; }
+  .albums button.rui-btn, .albums .rui-field, :is(header, .preferences, footer) button { min-height: 44px; }
+}
+@media (forced-colors: active) {
+  .albums .rui-panel.rui98 { padding: 17px; }
+  .preferences button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -4px; }
+}

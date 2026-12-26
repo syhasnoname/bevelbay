@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Album Settings · BevelBay</title>
+  <link rel="stylesheet" href="../themes/teal98/theme.css">
+  <link rel="stylesheet" href="../themes/teal98/forms.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/theme.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/forms.css">
+  <link rel="stylesheet" href="album-pair.css">
+  <script defer src="../locales/language.js"></script>
+  <script defer src="album-settings.js"></script>
+  <script defer src="album-pair.js"></script>
+</head>
+<body>
+  <main id="album-pair">
+    <header>
+      <svg width="46" height="42" viewBox="0 0 46 42" aria-hidden="true">
+        <rect x="1" y="8" width="34" height="28" rx="3" fill="#b7cddd" transform="rotate(-12 18 22)"/>
+        <rect x="7" y="5" width="37" height="32" rx="3" fill="#fff" stroke="#24455c" stroke-width="2"/>
+        <path fill="#7ccbe8" d="M11 9h29v22H11z"/>
+        <circle cx="32" cy="15" r="4" fill="#fff0a5"/>
+        <path fill="#327780" d="M11 19q12-6 29 9v3H11z"/>
+        <path fill="#17485b" d="M11 29q21-10 29-7v9H11z"/>
+      </svg>
+      <h1 data-copy="title">Album Settings</h1>
+      <button type="button" class="rui-language" hidden></button>
+    </header>
+
+    <div class="preferences">
+      <div>
+        <h2 id="choice" data-copy="theme">Personal album theme</h2>
+        <p id="theme-note" data-copy="note">The shared album keeps Teal98.</p>
+        <p id="theme-error" data-copy="unavailable" role="alert" hidden>CobaltXP unavailable. Reload to retry.</p>
+      </div>
+      <div role="group" aria-labelledby="choice">
+        <button type="button" id="use-teal" aria-pressed="true" aria-controls="personal">Teal98</button>
+        <button type="button" id="use-cobalt" aria-pressed="false" aria-controls="personal" disabled>CobaltXP</button>
+      </div>
+    </div>
+
+    <div class="albums">
+      <form class="rui98 rui-panel" id="personal" data-album="initial" aria-labelledby="personal-title" autocomplete="off">
+        <h2 id="personal-title" data-copy="personal">Personal album</h2>
+        <label for="personal-name" data-copy="name">Album name</label>
+        <input class="rui-field" type="text" id="personal-name" name="album" value="Summer Album"
+               required pattern=".*\S.*" aria-describedby="personal-hint">
+        <small id="personal-hint" class="rui-hint" data-copy="required">Required.</small>
+        <strong id="personal-error" class="rui-error" data-copy="error" role="alert" hidden>Enter an album name.</strong>
+
+        <label class="playback">
+          <input class="rui-check" id="personal-automatic" type="checkbox" name="automatic" checked>
+          <span data-copy="autoplay">Autoplay slideshow</span>
+        </label>
+        <div class="summary">
+          <output id="personal-status" role="status" for="personal-name personal-automatic"></output>
+          <div class="actions">
+            <button type="submit" class="rui-btn rui-primary" data-copy="save" disabled>Save</button>
+            <button type="reset" class="rui-btn" data-copy="restore" disabled>Restore</button>
+          </div>
+        </div>
+      </form>
+
+      <form class="rui98 rui-panel" id="shared" data-album="sharedInitial" aria-labelledby="shared-title" autocomplete="off">
+        <h2 id="shared-title" data-copy="shared">Shared album</h2>
+        <label for="shared-name" data-copy="name">Album name</label>
+        <input class="rui-field" type="text" id="shared-name" name="album" value="Weekend Trip"
+               required pattern=".*\S.*" aria-describedby="shared-hint">
+        <small id="shared-hint" class="rui-hint" data-copy="required">Required.</small>
+        <strong id="shared-error" class="rui-error" data-copy="error" role="alert" hidden>Enter an album name.</strong>
+
+        <label class="playback">
+          <input class="rui-check" id="shared-automatic" type="checkbox" name="automatic">
+          <span data-copy="autoplay">Autoplay slideshow</span>
+        </label>
+        <div class="summary">
+          <output id="shared-status" role="status" for="shared-name shared-automatic"></output>
+          <div class="actions">
+            <button type="submit" class="rui-btn rui-primary" data-copy="save" disabled>Save</button>
+            <button type="reset" class="rui-btn" data-copy="restore" disabled>Restore</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <footer>
+      <span data-copy="temporary">Reloading resets both albums.</span>
+      <button type="button" id="help" aria-controls="tips" aria-expanded="false" data-copy="help" hidden>Help</button>
+      <p id="tips" data-copy="tips" hidden>Save and Restore apply to one album at a time. Switching themes keeps your edits.</p>
+    </footer>
+    <noscript>Enable JavaScript to save, restore or switch themes.</noscript>
+  </main>
+</body>
+</html>

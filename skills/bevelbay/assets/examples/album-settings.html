@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Album Settings · BevelBay</title>
+  <link rel="stylesheet" href="../themes/cobaltxp/theme.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/forms.css">
+  <link rel="stylesheet" href="album-settings.css">
+  <script defer src="../locales/language.js"></script>
+  <script defer src="album-settings.js"></script>
+  <script defer src="album-meadow.js"></script>
+</head>
+<body>
+  <canvas data-meadow aria-hidden="true"></canvas>
+  <main>
+    <form class="rui-theme-cobaltxp rui-panel" id="album-settings" aria-labelledby="title" autocomplete="off">
+      <header>
+        <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="cover" x2=".8" y2="1">
+              <stop stop-color="#fff8bb"/><stop offset=".45" stop-color="#ffcb46"/><stop offset="1" stop-color="#e78509"/>
+            </linearGradient>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="#2675ce"/><stop offset="1" stop-color="#bdeeff"/>
+            </linearGradient>
+          </defs>
+          <path fill="#8c742d" opacity=".3" d="M4 30h30l4 5-25 4z"/>
+          <path d="M4 9 26 3l5 27-21 6q-3 0-3-3L3 12Z" fill="#dc8619" stroke="#945219"/>
+          <path d="m5 8 19-6 1 4-18 6q-6-1-2-4Z" fill="#fffde3" stroke="#b89658"/>
+          <path d="m6 11 21-6 5 24-21 6Z" fill="url(#cover)" stroke="#b66a0c"/>
+          <path d="m10 11 4 22" fill="none" stroke="#ffec95" stroke-width="2"/>
+          <path d="M6 14q-7 3 1 5m1 5q-7 3 1 5" fill="none" stroke="#616f87" stroke-width="2"/>
+          <g transform="rotate(9 26 24)">
+            <rect x="15" y="14" width="22" height="19" rx="1" fill="#fff" stroke="#706347"/>
+            <path fill="url(#sky)" d="M17 16h18v13H17z"/>
+            <circle cx="30" cy="20" r="2.5" fill="#fff182"/>
+            <path fill="#337b2b" d="m17 26 6-6 9 9H17z"/>
+            <path fill="#8ac632" d="m19 29 11-6 5 2v4Z"/>
+          </g>
+        </svg>
+        <h1 id="title" data-copy="title">Album Settings</h1>
+        <button type="button" class="rui-btn rui-language" hidden></button>
+      </header>
+
+      <label for="album-name" data-copy="name">Album name</label>
+      <input class="rui-field" type="text" id="album-name" name="album" value="Summer Album"
+             required pattern=".*\S.*" aria-describedby="hint">
+      <small id="hint" class="rui-hint" data-copy="hint">Required. Reloading resets these settings.</small>
+      <strong id="error" class="rui-error" data-copy="error" role="alert" hidden>Enter an album name.</strong>
+
+      <label class="playback">
+        <input class="rui-check" id="automatic" type="checkbox" name="automatic" checked>
+        <span data-copy="playback">Start the slideshow automatically</span>
+      </label>
+      <footer>
+        <output id="status" role="status" for="album-name automatic"></output>
+        <div class="actions">
+          <button id="save" type="submit" class="rui-btn rui-primary" data-copy="save" disabled>Save</button>
+          <button id="restore" type="reset" class="rui-btn" data-copy="restore" disabled>Restore</button>
+        </div>
+      </footer>
+      <noscript>Enable JavaScript to save settings on this page or switch languages.</noscript>
+    </form>
+  </main>
+</body>
+</html>
