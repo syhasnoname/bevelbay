@@ -109,4 +109,21 @@ This CobaltXP example needs only the confirmation script. To use either the list
 
 Open the offline [CobaltXP print queue](../assets/examples/print-queue.html). It simulates jobs and never prints. It adds [language.js](../assets/locales/language.js) for language switching. Select job 102, switch languages and check its number in the removal dialog. Cancel with Esc, reopen and confirm. Job 101 has the same name and should remain. Focus returns to the list or, after the last removal, to **Restore samples**. Reload to reset.
 
-The [queue](../assets/examples/print-queue.js) and [Teal98 bookmark manager](../assets/examples/bookmarks.html) bind Delete in application code. The list adds no deletion shortcut by itself. In the [bookmark script](../assets/examples/bookmarks.js), check that filtering preserves the intended target. Both demos are standalone pages. Check dialog ownership and unique IDs before embedding them.
+The [queue](../assets/examples/print-queue.js) and bookmark manager bind Delete in application code. The list adds no deletion shortcut by itself.
+
+## Standalone bookmark manager
+
+Open one page offline. Use `?lang=en` or `?lang=zh-CN` to choose the starting language.
+
+| Page | Theme directory under `assets/themes/` | Page styles |
+| --- | --- | --- |
+| [Teal98](../assets/examples/bookmarks.html) (default) | `teal98/` | [bookmarks.css](../assets/examples/bookmarks.css) |
+| [CobaltXP](../assets/examples/bookmarks-xp.html) | `cobaltxp/` | [bookmarks-xp.css](../assets/examples/bookmarks-xp.css) |
+
+Load `theme.css`, `tools.css` and `collections.css` from the chosen theme, then the page styles. Both pages use [Teal98 icons](../assets/themes/teal98/icons.js), [language.js](../assets/locales/language.js), `list.js` and `confirm.js` before [bookmarks.js](../assets/examples/bookmarks.js). Keep the sample data, translations and actions in that shared script. Check older installations for the matching page, styles and script before editing.
+
+Each page owns its title, language and in-memory records. Keep its native `dialog` immediately after `main` under the same themed `body`. These standalone pages have no live theme switch or multi-instance mount. On an existing site, follow the scope rules above.
+
+1. Search for `fonts` or `字体` in either language. Select the second match (`han`) and switch languages. The query, selected ID and both matches should survive. Check that the details and confirmation show `/han`. Use the ID for deletion even if names or URLs repeat.
+2. Press Delete in the list or use the delete button. Cancel gets focus first. Esc or Cancel returns to the trigger. Reopen and confirm. Only `latin` should still match, with focus on the list. Respect any focus the user has moved. Switching languages must preserve the deletion.
+3. Delete that last match. Focus returns to search. Clear the query to see three records. Distinguish no matches from an empty library. Neither offers a deletion. Restore samples to select the first record and focus the list.

@@ -21,6 +21,25 @@ async function checkLayout(page) {
   assert.deepEqual(overflow, []);
 }
 
+async function fieldSizing(browser) {
+  for (const touch of [false, true]) {
+    const page = await browser.newPage(viewport(1280, 720, touch));
+    await page.goto(entry);
+    for (const width of touch ? [1280, 320] : [1280, 481, 480, 320]) {
+      await page.setViewportSize({width, height:720});
+      const large = touch || width <= 480;
+      const sizes = await page.evaluate(() => ['#album-name', '#save', '#album-settings'].map(selector => {
+        const css = getComputedStyle(document.querySelector(selector));
+        return [css.fontSize, css.lineHeight];
+      }));
+      assert.deepEqual(sizes, [large ? ['16px','22px'] : ['13px','18px'],
+        ['13px','18px'], ['13px','18px']], 'Field, button and panel at ' + width + ' touch=' + touch);
+    }
+    await page.close();
+  }
+  console.log('PASS field sizing', engine, '320/480/481/1280 and coarse pointer');
+}
+
 async function exercise(browser, lang, width) {
   const touch = width === 320;
   const en = lang === 'en';
@@ -183,6 +202,7 @@ async function controls(browser, forced) {
 (async () => {
   const browser = await launch();
   try {
+    await fieldSizing(browser);
     for (const lang of ['en', 'zh-CN']) for (const width of [1280, 320]) await exercise(browser, lang, width);
     await controls(browser, false);
     if (engine === 'chromium') await controls(browser, true);

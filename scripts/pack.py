@@ -69,6 +69,7 @@ def skill_files():
                  "examples/inbox.html", "examples/inbox.css", "examples/inbox-art.css",
                  "examples/inbox-data.js", "examples/inbox.js",
                  "examples/mail-search.html", "examples/mail-search.css", "examples/mail-search.js",
+                 "examples/bookmarks-xp.html", "examples/bookmarks-xp.css",
                  "examples/bookmarks.html", "examples/bookmarks.css", "examples/bookmarks.js",
                  "examples/states.html", "examples/states.css", "examples/states.js",
                  "components/desktop.css", "components/desktop.js", "locales/language.js", "examples/index.html",

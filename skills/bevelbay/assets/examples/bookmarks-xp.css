@@ -1,0 +1,105 @@
+/* Standalone CobaltXP page. The shared components own the bars, list and dialog. */
+body.rui-theme-cobaltxp {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  background: linear-gradient(160deg, #4d86ce, #285fae 68%, #21529d);
+}
+.rui-theme-cobaltxp .bookmarks {
+  container: bookmarks / inline-size;
+  width: min(700px, 100% - 24px);
+  margin: 12px auto;
+  padding: 0;
+}
+:where(.rui-theme-cobaltxp) .bookmarks:has(+ dialog.rui-confirm[open]) > .rui-tool-title {
+  background: linear-gradient(#55749f, #486694);
+  text-shadow: 1px 1px #314764;
+}
+:where(.rui-theme-cobaltxp) .bookmarks :is(h1, h3, #remove, .rui-action-row):where(:not([hidden])) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+:where(.rui-theme-cobaltxp) .bookmarks svg { flex: none; }
+:where(.rui-theme-cobaltxp) .bookmarks #language { min-width: 38px; padding-inline: 7px; }
+:where(.rui-theme-cobaltxp) .bookmarks .rui-action-row {
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 8px 7px;
+  border-bottom: 1px solid #b6b29e;
+  box-shadow: 0 1px white;
+}
+:where(.rui-theme-cobaltxp) .bookmarks #query { flex: 1 1 6em; width: 0; }
+:where(.rui-theme-cobaltxp) .bookmarks #clear, :where(.rui-theme-cobaltxp) .bookmarks #remove { min-width: 80px; }
+
+:where(.rui-theme-cobaltxp) .bookmarks .panes:where(:not([hidden])) {
+  display: grid;
+  grid-template-columns: 43% minmax(0, 1fr);
+  gap: 14px;
+  margin: 12px 9px;
+}
+:where(.rui-theme-cobaltxp) .bookmarks h2 { font: bold 14px/20px var(--rui-font); margin: 0 0 6px; }
+/* Allow for two lines of notes beside the list. Longer details can still grow. */
+:where(.rui-theme-cobaltxp) .bookmarks .rui-list { height: 248px; }
+:where(.rui-theme-cobaltxp) .bookmarks .rui-option-label { font-weight: bold; }
+:where(.rui-theme-cobaltxp) .bookmarks .details:where(:not([hidden])) { display: flex; flex-direction: column; min-width: 0; }
+:where(.rui-theme-cobaltxp) .bookmarks .details:has(#info[hidden]) { visibility: hidden; }
+:where(.rui-theme-cobaltxp) .bookmarks #info, :where(.rui-theme-cobaltxp) .bookmarks #actions {
+  border: 1px solid #b6b29e;
+  background: #f7f5ec;
+  box-shadow: 1px 1px white, inset 1px 0 white;
+  padding: 12px;
+}
+:where(.rui-theme-cobaltxp) .bookmarks #info { border-bottom: none; flex: 1; }
+:where(.rui-theme-cobaltxp) .bookmarks #title { margin: 0; gap: 10px; font: bold 16px/1.4 var(--rui-font); }
+:where(.rui-theme-cobaltxp) .bookmarks dl { margin: 0; }
+:where(.rui-theme-cobaltxp) .bookmarks dt { margin-top: 10px; }
+:where(.rui-theme-cobaltxp) .bookmarks dd { margin: 3px 0 0; font-size: 14px; line-height: 1.5; }
+:where(.rui-theme-cobaltxp) .bookmarks #url {
+  padding: 6px 8px;
+  background: white;
+  border: 1px solid var(--rui-xp-line);
+  color: #154788;
+  user-select: all;
+}
+:where(.rui-theme-cobaltxp) .bookmarks #actions { border-top: none; padding-top: 8px; }
+:where(.rui-theme-cobaltxp) .bookmarks #remove { margin-inline-start: auto; justify-content: center; gap: 5px; }
+:where(.rui-theme-cobaltxp) .bookmarks .rui-statusbar { padding: 3px 5px 3px 0; }
+:where(.rui-theme-cobaltxp) .bookmarks #count { flex: 1 1 8rem; }
+:where(.rui-theme-cobaltxp) .bookmarks .keys { white-space: pre-wrap; }
+:where(.rui-theme-cobaltxp) .bookmarks #reset { padding-inline: 12px; }
+:where(.rui-theme-cobaltxp) .bookmarks + .rui-confirm #target:where(:not([hidden])) { display: block; margin-top: 6px; }
+
+@media (pointer: coarse), (max-width: 480px) {
+  :where(.rui-theme-cobaltxp) .bookmarks .rui-list { height: 264px; }
+  :where(.rui-theme-cobaltxp) .bookmarks .keys { display: none; }
+  :where(.rui-theme-cobaltxp) .bookmarks #language { min-width: 44px; }
+}
+/* Keep the content at most 540px wide until the wider margins fit two panes. */
+@media (max-width: 568px) {
+  .rui-theme-cobaltxp .bookmarks {
+    width: min(544px, 100% - 12px);
+    margin: 6px auto;
+    align-self: start;
+  }
+}
+@container bookmarks (width <= 540px) {
+  :where(.rui-theme-cobaltxp) .bookmarks .keys { display: none; }
+  :where(.rui-theme-cobaltxp) .bookmarks .panes { grid-template-columns: minmax(0, 1fr); margin: 9px 5px; gap: 10px; }
+  :where(.rui-theme-cobaltxp) .bookmarks .rui-list { height: auto; min-height: 132px; max-height: clamp(132px, 27svh, 154px); }
+  :where(.rui-theme-cobaltxp) .bookmarks .details:has(#info[hidden]) { display: none; }
+  :where(.rui-theme-cobaltxp) .bookmarks #info { padding: 9px; }
+  :where(.rui-theme-cobaltxp) .bookmarks #actions { padding: 7px 9px; }
+  :where(.rui-theme-cobaltxp) .bookmarks h2 { margin-bottom: 4px; }
+  :where(.rui-theme-cobaltxp) .bookmarks dt { margin-top: 6px; }
+}
+@media (forced-colors: active) {
+  :where(.rui-theme-cobaltxp) .bookmarks:has(+ dialog.rui-confirm[open]) > .rui-tool-title {
+    background: Canvas;
+    text-shadow: none;
+    color: GrayText;
+  }
+}

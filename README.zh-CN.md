@@ -29,7 +29,7 @@ BevelBay 是一套复古网页设计系统。它的第一款主题 **Teal98** �
 - 打开 [CobaltXP 打印队列](skills/bevelbay/assets/examples/print-queue.html?lang=zh-CN)，选中任务 **102**，按 **Delete**。核对任务号，再决定取消还是移除。任务 **101** 的文件名和它一样。示例不会实际打印。
 - 打开[Teal98 相册设置](skills/bevelbay/assets/examples/preferences.html)，选「倒序播放」，再点「开始预览」。设置只保存在当前页，刷新后恢复默认值。
 - 在[照片说明编辑页](skills/bevelbay/assets/examples/states.html)里，只有编辑区用了 Teal98，页面其余部分保留原来的样式。想在自己的网页上试试，可以从[局部换肤指南](skills/bevelbay/references/controls.zh-CN.md)开始。
-- 在[独立书签管理器](skills/bevelbay/assets/examples/bookmarks.html)里搜「字体」，会找到两条同名书签。选中一条，按 **Delete**，确认前可以核对网址。[独立工具与操作确认](skills/bevelbay/references/collections.zh-CN.md)介绍了怎样把这组控件用到自己的应用里。
+- 打开 [Teal98](skills/bevelbay/assets/examples/bookmarks.html?lang=zh-CN) 或 [CobaltXP](skills/bevelbay/assets/examples/bookmarks-xp.html?lang=zh-CN) 书签管理器。搜「字体」，选中第二条「像素字体」，再切到英文。名字变了，网址末尾仍是 `/han`。[列表与操作确认](skills/bevelbay/references/collections.zh-CN.md)介绍了两个页面如何共用这组控件。
 - 在[照片工作台](skills/bevelbay/assets/examples/commands.html)里，选择**查看 → 下一张**，再从工具栏打开照片。[菜单栏与工具栏](skills/bevelbay/references/commands.zh-CN.md)介绍了如何让两个入口共用同一段操作逻辑。
 - 在[相册目录](skills/bevelbay/assets/examples/folders.html)里，按方向键浏览「冬日」，再按 **Enter** 进入。想让自己的应用决定何时切换目录，可以参考[目录树指南](skills/bevelbay/references/tree.zh-CN.md)。
 - 单独打开[文件管理器](skills/bevelbay/assets/examples/files.html)，或从[本地桌面](showcase/index.html)启动。预览照片时切换语言，返回后仍选中原文件。[接入指南](skills/bevelbay/references/files.zh-CN.md)介绍了这些控件如何配合。
@@ -97,7 +97,7 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 
 ## 版本与许可
 
-当前源码含 [0.7.0-alpha.1 内部预览](docs/releases/0.7.0-alpha.1.md#简体中文)，可试用 CobaltXP 列表和确认对话框。
+当前源码含 [0.7.0-alpha.2 内部预览](docs/releases/0.7.0-alpha.2.md#简体中文)，可试用两种主题的书签管理器。
 
 [BevelBay 0.6.0](docs/releases/0.6.0.md#简体中文) 新增 CobaltXP，适合表单和小工具。已有的 Teal98 页面无需改动。如果改过 Skill，请按发行说明中的升级步骤保留手改。
 

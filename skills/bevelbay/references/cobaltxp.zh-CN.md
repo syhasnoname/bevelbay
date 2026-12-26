@@ -6,7 +6,7 @@
 
 动手前先查安装包的 `assets/themes/cobaltxp/`。下拉选择框、菜单、工具栏和完整桌面尚无对应样式。缺少文件或控件支持时说明具体缺口，保留原页。只有用户明确允许，才使用可行的替代方案并说明实际选择。
 
-需要[单选列表或确认框](collections.zh-CN.md)时，在基础主题之后加 [collections.css](../assets/themes/cobaltxp/collections.css)。旧包即使有组件脚本，也可能缺少这份样式。[模拟打印队列](../assets/examples/print-queue.html)组合了两者，书签管理器仍是 Teal98 示例。
+需要[单选列表或确认框](collections.zh-CN.md)时，在基础主题之后加 [collections.css](../assets/themes/cobaltxp/collections.css)。[模拟打印队列](../assets/examples/print-queue.html)组合了两者。要试用搜索和详情，打开[独立 XP 书签管理器](../assets/examples/bookmarks-xp.html)。另行核对[所需文件](collections.zh-CN.md#独立书签管理器)，旧包可能已有列表样式却没有 XP 入口。
 
 离线打开相册设置，在地址末尾加 `?lang=zh-CN` 可直接用简体中文打开。改个相册名并保存。取消勾选「自动开始放映」，再点「还原」。刚保存的名字还在，复选框恢复勾选。刷新页面后，两项都会恢复初始值。试着清空名称再保存，可以同时看到错误提示和焦点框。
 

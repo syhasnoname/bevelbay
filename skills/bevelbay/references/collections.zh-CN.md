@@ -109,4 +109,21 @@ show(rows.find(row => row.id === list.selectedId));
 
 离线打开 [CobaltXP 打印队列](../assets/examples/print-queue.html)。它只模拟任务，不会实际打印。示例另用 [language.js](../assets/locales/language.js) 切换语言。选中任务 102，切换语言，在移除确认框中核对任务号。按 Esc 取消，重新打开并确认，同名的任务 101 应保留。焦点回到列表，移除最后一项后回到「恢复示例」。刷新页面可复原。
 
-[打印队列](../assets/examples/print-queue.js)和 [Teal98 书签管理器](../assets/examples/bookmarks.html)的 Delete 快捷键都由应用绑定，列表本身不提供删除快捷键。对照[书签脚本](../assets/examples/bookmarks.js)核对筛选后的操作目标。两个示例都是独立页面。嵌入前先核对弹窗归属和 ID 唯一性。
+[打印队列](../assets/examples/print-queue.js)和书签管理器的 Delete 快捷键都由应用绑定，列表本身不提供删除快捷键。
+
+## 独立书签管理器
+
+任选一页离线打开。可用 `?lang=en` 或 `?lang=zh-CN` 指定初始语言。
+
+| 页面 | `assets/themes/` 下的主题目录 | 页面样式 |
+| --- | --- | --- |
+| [Teal98](../assets/examples/bookmarks.html)（默认） | `teal98/` | [bookmarks.css](../assets/examples/bookmarks.css) |
+| [CobaltXP](../assets/examples/bookmarks-xp.html) | `cobaltxp/` | [bookmarks-xp.css](../assets/examples/bookmarks-xp.css) |
+
+只加载所选主题的 `theme.css`、`tools.css` 和 `collections.css`，最后加对应页面样式。两页都先加载 [Teal98 图标](../assets/themes/teal98/icons.js)、[language.js](../assets/locales/language.js)、`list.js` 和 `confirm.js`，再加载 [bookmarks.js](../assets/examples/bookmarks.js)。数据、翻译和操作逻辑只维护这一份。使用旧包时，改动前先核对入口、样式和脚本是否配套。
+
+两页各自管理页签标题、语言和内存中的记录。在独占页面里，保持原生 `dialog` 紧跟 `main`，共用带主题类的 `body`。示例没有运行中切换主题或多实例挂载的接口。接入已有页面时按上文核对授权范围。
+
+1. 两种语言下都能搜 `fonts` 或「字体」。选中第二项（`han`）后切换语言，搜索词、选中 ID 和两条结果应保留。核对详情和确认框中的网址都以 `/han` 结尾。即使名称或网址重复，删除也要按 ID 执行。
+2. 在列表按 Delete 或点删除按钮，「取消」先获焦。按 Esc 或取消后回到触发控件。重新打开并确认，应只剩 `latin` 匹配，焦点回列表。若用户已主动移焦，不再抢回。切换语言后已删记录不能重现。
+3. 删除最后一条匹配项，焦点回到搜索框。清空查询应看到三条记录。无匹配和空库的提示应不同，两种状态都不能删除。还原示例后选中第一条，焦点回列表。

@@ -29,7 +29,7 @@ Switch back with **EN** and click the **Components** lighthouse. Choose **Button
 - In the [CobaltXP print queue](skills/bevelbay/assets/examples/print-queue.html?lang=en), select job **102** and press **Delete**. Check the job number, then cancel or remove it. Job **101** has the same filename. The demo never sends anything to a printer.
 - In [Teal98 album settings](skills/bevelbay/assets/examples/preferences.html), choose **Reverse**, then **Start preview**. Saved settings last until you reload the page.
 - Open the [photo caption editor](skills/bevelbay/assets/examples/states.html) to see Teal98 on just one form. The rest of the page keeps its own styles. See [Styling existing controls](skills/bevelbay/references/controls.md) to try it on your site.
-- In the [standalone bookmark manager](skills/bevelbay/assets/examples/bookmarks.html), search for `fonts`. Both results have the same name. Pick one and press **Delete** to check the address before you confirm. [Lists and actions](skills/bevelbay/references/collections.md) explains how to use the same controls in your own app.
+- Open the bookmark manager in [Teal98](skills/bevelbay/assets/examples/bookmarks.html?lang=en) or [CobaltXP](skills/bevelbay/assets/examples/bookmarks-xp.html?lang=en). Search for `fonts` and select the second **Pixel Fonts**. Switch languages. The name changes, but the address still ends in `/han`. [Lists and actions](skills/bevelbay/references/collections.md) shows how the two pages share the same controls.
 - Open [Photo Desk](skills/bevelbay/assets/examples/commands.html). Choose **View → Next**, then open the photo from the toolbar. [Menu bars and toolbars](skills/bevelbay/references/commands.md) shows how to wire both controls to the same action.
 - In [Album Folders](skills/bevelbay/assets/examples/folders.html), use the arrow keys to browse to Winter, then press **Enter**. The [folder tree guide](skills/bevelbay/references/tree.md) shows how your app decides when to switch folders.
 - Try [File Manager](skills/bevelbay/assets/examples/files.html) on its own or launch **Files** from the [local desktop](showcase/index.html). Open a photo, switch languages and go back to the same file. See [how the controls work together](skills/bevelbay/references/files.md).
@@ -97,7 +97,7 @@ Already using the fixed tasks? [Set aside a fresh task](evals/benchmark/holdout.
 
 ## Version and license
 
-This checkout includes the [0.7.0-alpha.1 internal preview](docs/releases/0.7.0-alpha.1.md#english) of CobaltXP lists and confirmation dialogs.
+This checkout includes the [0.7.0-alpha.2 internal preview](docs/releases/0.7.0-alpha.2.md#english) of the bookmark manager in both themes.
 
 [BevelBay 0.6.0](docs/releases/0.6.0.md#english) adds CobaltXP for forms and small tools. Existing Teal98 pages need no changes. If you customized your Skill, follow the upgrade steps in the release notes to keep your edits.
 

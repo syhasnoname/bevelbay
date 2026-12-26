@@ -1,6 +1,6 @@
 ---
 name: bevelbay
-description: "Build or extend BevelBay web UIs. Use Teal98 for Windows 98 desktops, app windows, standalone tools, inboxes, file managers, trees, menus, toolbars, searchable lists, reading panes, confirmations and forms. Use CobaltXP for Windows XP-style forms, single-selection lists, confirmation dialogs and optional title and status bars. Restyle a single control or independent region. 适用于 Win98 网页桌面、独立工具、收件箱、文件管理器、目录树、菜单栏、工具栏、列表与阅读区、XP 风格表单、单选列表、操作确认、单控件或独立区域换肤和已有页面续改。Skip unrelated copy edits, OS troubleshooting, image generation and unrelated retro styles."
+description: "Build or extend BevelBay web UIs. Use Teal98 for Windows 98 desktops, app windows, standalone tools, inboxes, file managers, trees, menus, toolbars, searchable lists, reading panes, confirmations and forms. Use CobaltXP for Windows XP-style forms, single-selection lists, confirmation dialogs and optional title and status bars. Both themes include a standalone bookmark manager. Restyle a single control or independent region. 适用于 Win98 网页桌面、独立工具、书签管理器、收件箱、文件管理器、目录树、菜单栏、工具栏、列表与阅读区、XP 风格表单、单选列表、操作确认、单控件或独立区域换肤和已有页面续改。Skip unrelated copy edits, OS troubleshooting, image generation and unrelated retro styles."
 ---
 
 # BevelBay
@@ -31,6 +31,8 @@ Reuse local resources. Copy only missing files with the [MIT license and credit]
 ## Lists and confirmations in either theme
 
 For [lists and confirmations](references/collections.md) or [列表与操作确认](references/collections.zh-CN.md), load the chosen theme's `theme.css` then its own `collections.css` once. Older packages may lack the CobaltXP sheet. Use `assets/components/list.js` for `BevelBay.createList`, `confirm.js` for `BevelBay.confirmAction` or both for the [simulated print queue](assets/examples/print-queue.html). Capture the record ID before opening. Verify the dialog belongs to the target and is in scope. Never move an open dialog.
+
+For a standalone bookmark manager, choose [Teal98](assets/examples/bookmarks.html) by default or [CobaltXP](assets/examples/bookmarks-xp.html) for an XP look. Check the installed page and its matching CSS. Both use `bookmarks.js`. Each owns its document and state. For an existing host, reuse only the requested components.
 
 ## Teal98 components
 

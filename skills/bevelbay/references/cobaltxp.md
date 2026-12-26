@@ -6,7 +6,7 @@ Choose CobaltXP when requested by name or for a Windows XP look. A request for b
 
 Check the installed `assets/themes/cobaltxp/` before editing. CobaltXP doesn't style selects, menus, toolbars or a full desktop. If coverage or files are missing, name the gap and leave the page intact. Use an available fallback only with explicit permission and say what you used.
 
-For a [single-selection list or confirmation](collections.md), add [collections.css](../assets/themes/cobaltxp/collections.css) after the base theme. Older packages may have the scripts but lack this stylesheet. The [simulated print queue](../assets/examples/print-queue.html) uses both components. The bookmark manager remains a Teal98 example.
+For a [single-selection list or confirmation](collections.md), add [collections.css](../assets/themes/cobaltxp/collections.css) after the base theme. The [simulated print queue](../assets/examples/print-queue.html) uses both components. For search and details, open the [standalone XP bookmark manager](../assets/examples/bookmarks-xp.html). Check [its dependencies](collections.md#standalone-bookmark-manager) separately. An older package may include the list styles without the XP page.
 
 Open Album Settings offline. Add `?lang=en` to the URL to start in English. Rename the album, save, uncheck automatic playback, then select **Restore**. The saved name stays in place and the box is checked again. Reloading resets both fields. Try saving an empty name to see an error and the keyboard focus ring together.
 

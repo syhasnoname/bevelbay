@@ -113,7 +113,7 @@
 @media (pointer: coarse), (max-width: 480px) {
   .rui-theme-cobaltxp.rui-panel, .rui-theme-cobaltxp .rui-panel { padding: 12px; }
   .rui-theme-cobaltxp button.rui-btn { min-width: 44px; min-height: 44px; }
-  .rui-theme-cobaltxp .rui-field { min-height: 44px; font-size: 16px; line-height: 22px; }
+  .rui-theme-cobaltxp :is(input, textarea).rui-field { min-height: 44px; font-size: 16px; line-height: 22px; }
 }
 @media (forced-colors: active) {
   .rui-theme-cobaltxp.rui-panel,

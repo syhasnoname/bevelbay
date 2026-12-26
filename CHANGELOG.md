@@ -4,6 +4,11 @@
 
 ## English
 
+### 0.7.0-alpha.2 · Internal preview
+
+- [Open the bookmark manager in Teal98 or CobaltXP](docs/releases/0.7.0-alpha.2.md#english). Both pages use the same search, selection and deletion code. Switch languages mid-search and check the selected address before you delete a bookmark.
+- CobaltXP text fields now use the intended 16px type on narrow screens and touch devices. In the narrow bookmark view, the search field stays in place when the last match disappears.
+
 ### 0.7.0-alpha.1 · Internal preview
 
 - [Try a simulated print queue](docs/releases/0.7.0-alpha.1.md#english). CobaltXP now styles single-selection lists and confirmation dialogs. Use either control on its own or combine both with the same scripts as Teal98.
@@ -168,6 +173,11 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.7.0-alpha.2 · 内部预览
+
+- [书签管理器可选 Teal98 或 CobaltXP](docs/releases/0.7.0-alpha.2.md#简体中文)。两个页面共用一套搜索、选择和删除逻辑。搜索中途可以切换语言，删除前能核对选中的网址。
+- CobaltXP 文本框在窄屏或粗指针设备上恢复为 16px 字号。窄屏下搜索结果变空时，书签管理器的搜索框会留在原位。
 
 ### 0.7.0-alpha.1 · 内部预览
 
