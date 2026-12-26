@@ -32,3 +32,18 @@ test-results/
 /docs/archive/
 /docs/roadmap.md
 /docs/workflow.md
+
+# Only the portable checks and the published fixed task belong in Git.
+/evals/benchmark/*
+!/evals/benchmark/
+!/evals/benchmark/README.md
+!/evals/benchmark/README.zh-CN.md
+!/evals/benchmark/score.py
+!/evals/benchmark/test_score.py
+!/evals/benchmark/mail.md
+!/evals/benchmark/mail.zh-CN.md
+!/evals/benchmark/mail.json
+!/evals/benchmark/capture.py
+!/evals/benchmark/check-mail.cjs
+!/evals/benchmark/evaluate.py
+!/evals/benchmark/test_mail.py

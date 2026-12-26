@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
@@ -21,6 +22,8 @@ def verify(folder, files_only):
     print(f"PASS {len(expected)} files, project-scoped layout", flush=True)
     if files_only:
         return
+    for test in ["test_score.py", "test_mail.py"]:
+        subprocess.run([sys.executable, "-B", project / "evals/benchmark" / test], check=True)
     for script in ["tests/brand.cjs", "tests/portable.cjs", "tests/locales.cjs", "tests/forms.cjs", "tests/preferences.cjs",
                    "tests/states.cjs", "tests/scope.cjs", "tests/collections.cjs", "tests/tools.cjs", "tests/bookmarks.cjs",
                    "tests/commands.cjs", "tests/photo-desk.cjs", "tests/tree.cjs", "tests/folders.cjs",

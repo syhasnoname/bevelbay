@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.5.0-alpha.1
+
+- Run the [mail filter task](evals/benchmark/mail.md) to check a scoped edit and two selective undos. Use [the scorer](evals/benchmark/README.md) to see the first draft, repairs and protected edits separately. The Skill and demo still match 0.4.0.
+
 ### 0.4.0
 
 - Read a letter in [Bay Mail](skills/bevelbay/assets/examples/inbox.html?lang=en), switch windows and pick up where you left off. You can also [add a reading pane](skills/bevelbay/references/reading.md) to an existing list.
@@ -107,6 +111,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.5.0-alpha.1
+
+- 用[邮件搜索固定题](evals/benchmark/mail.zh-CN.md)检查局部修改和两次指定撤回。[计分工具](evals/benchmark/README.zh-CN.md)分别列出首稿、返修和手改保留情况。Skill 和演示站沿用 0.4.0。
 
 ### 0.4.0
 

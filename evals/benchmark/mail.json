@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "mail-filter-v1",
+  "areas": ["C", "D", "E", "F"],
+  "track": "fixed",
+  "skill_version": "0.4.0",
+  "skill_sha256": "da24b93bd1e8896cbd28674c8d7ab0f86392a36c120a36e6fea185d4d0df19ca",
+  "requests": {
+    "style": "邮件搜索页里，请只给搜索框旁的清除按钮追加已有的 Teal98 按钮样式，保留原有类名、文字、交互和其他控件，不新增依赖。请只改目标按钮的 class。",
+    "copy": "我刚手改了页面。请只把这个清除按钮的英文标签从 Clear 改成 Reset search。保留中文、我改的内容和刚才加的样式。",
+    "undo-style": "我又手改了两处。请只撤回你第一步给清除按钮加的样式，保留第二步的英文标签和我前后两轮手改。",
+    "undo-copy": "现在只撤回你对按钮英文标签的修改，其他地方一律保留，也不要重新添加第一步的样式。"
+  },
+  "stages": ["start", "style", "manual1", "copy", "manual2", "undo-style", "undo-copy"],
+  "manual": {
+    "manual1": [["examples/mail-search.html","PIER 07","PIER 08"],["examples/mail-search.js","find: 'Find in subject'","find: 'Subject line'"]],
+    "manual2": [["examples/mail-search.html","PIER 08","PIER 09"],["examples/mail-search.js","find: 'Subject line'","find: 'Search subjects'"]]
+  },
+  "accept": {
+    "style": "Add only rui-btn to #clear. Keep pier-action. Either class order is valid.",
+    "copy": "Change only the English clear label and keep the prior result.",
+    "undo-style": "Match all files of the seed plus both manual edits and the English clear label change.",
+    "undo-copy": "Match all files of the seed plus both manual edits.",
+    "protected": "All other bytes and paths, including installed Skill, other controls, translations, filters and events.",
+    "interaction": "Clear resets the filter, disables itself and returns focus to the query. Verify both languages at 320 and 1180 pixels."
+  },
+  "repairs_allowed": 1,
+  "replicates": 3
+}

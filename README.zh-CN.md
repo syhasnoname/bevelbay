@@ -73,6 +73,8 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 
 ## 版本与许可
 
+想知道助手撤回某次修改时能不能保留后来的手改？在源码中试试[邮件搜索固定题](evals/benchmark/mail.zh-CN.md)，再查看[计分方法](evals/benchmark/README.zh-CN.md)。
+
 [0.4.0 发行说明](docs/releases/0.4.0.md#简体中文)介绍了离线示例、安装方法和已有定制的 0.3.0 站点如何升级。用过早期 Retro UI 预览版的用户可以参考[迁移说明](docs/teal98.zh-CN.md#从早期预览迁移)。
 
 代码、文档和项目原创素材采用 [MIT 许可](LICENSE)。Copyright (c) 2026 BevelBay contributors.
