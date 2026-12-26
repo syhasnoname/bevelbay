@@ -6,6 +6,8 @@ Use Python 3.9+ to convert a completed, reviewed batch. Each task starts with an
 
 ## Record six sessions
 
+If you use the command line at the end of this guide, put `environment.json`, `prefix.txt` and the ZIP one level above the source root. Let `init` create `../batch` and populate it for you. The steps below describe how to do that part by hand and what to record for each session.
+
 1. Choose a fresh `BATCH` directory outside the workspaces. Copy `generation.json` byte for byte as `task.json` and the archive as `skill.zip`. Save a common instruction prefix in `prefix.txt`. Require offline `site/index.html`, edits only in `site/`, the installed Skill unchanged and no outside solutions or network access. Keep the rubric and other attempts private.
 2. Save `environment.json` using the example below with actual settings. Give each batch a unique `suite`. Freeze the four files before sending prompts. In `inputs.sha256` write one line per file with its lowercase SHA-256, two spaces, filename and LF. Retain a trusted copy of the hashes.
 3. For every task and run use a fresh conversation, unique worker ID and separate workspace. Unpack the Skill under `.agents/skills/`. Record `start` before sending the prefix followed by the exact task prompt. Save `first` before any feedback. After a failure, allow at most one `repair` in that same conversation. Describe the symptom and retain both drafts. No manual edits.

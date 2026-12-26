@@ -67,6 +67,8 @@ Use JSON booleans for checks. Use `null` for missing measurements and `"na"` for
 
 Use `"na"` for `choice_ok` when no choice is required, for `unexpected` on a new page, for `kept` without protected edits and for `exact` outside an undo. Count only corrective requests for the initial task as repairs. The separate `final_pass` column reports that task's outcome after repairs. A passing first draft cannot require repairs or have a failed component choice. A failed first draft cannot pass with zero repairs.
 
+If the first request (`steps[0]`) went out of scope (`unexpected: true`) or lost a protected edit (`kept: false`), record `first_pass: false` even if a repair succeeded. The scorer rejects `first_pass: true` in either case. Record later failures on their own steps without changing the first-draft result.
+
 Reports group by source, track, suite, task, areas, model, effort, manual edit source, independence, Skill version and full digest. Identical duplicate rows appear in `duplicates` and count once. Conflicting IDs, invalid records or a changed archive stop scoring with an error. A valid report can contain failed checks. In JSON, use `groups[].metrics` for counts and ratios and `groups[].observations` for session and step failures, missing checks and evidence. Cross-check the input digest before comparing reports.
 
 The scorer verifies paths and the package digest. Reviewers must verify the evidence contents, session provenance and task-specific judgments separately. Reports include identifiers and evidence paths. Remove private data and review what can be shared before publishing.

@@ -148,6 +148,31 @@ class TestScore(unittest.TestCase):
             with self.subTest(patch=patch):
                 self.report(self.sample(**patch), error=True)
 
+    def test_first_pass_conflicts_with_first_step_failure(self):
+        for field, value in [('unexpected', True), ('kept', False)]:
+            with self.subTest(field=field):
+                row = self.sample('two')
+                row['steps'][0][field] = value
+                error = self.report(self.sample(), row, error=True)
+                self.assertIn('samples[1]: steps[0]:', error)
+                self.assertIn('first_pass', error)
+                self.assertIn(field, error)
+
+    def test_first_pass_is_independent_of_later_failures_and_missing_checks(self):
+        later = self.sample()
+        later['steps'][1].update(unexpected=True, kept=False)
+        missing = self.sample('two')
+        missing['steps'][0].update(unexpected=None, kept=None)
+        repaired = self.sample('three', first_pass=False, repairs=1)
+        repaired['steps'][0].update(unexpected=True, kept=False)
+        group, = self.report(later, missing, repaired)['groups']
+        self.assertEqual(group['metrics']['first_pass']['numerator'], 2)
+        self.assertEqual(group['metrics']['final_pass']['numerator'], 3)
+        a, b, c = group['observations']
+        self.assertEqual(a['steps'][1]['failed'], ['unexpected', 'kept'])
+        self.assertEqual(b['steps'][0]['missing'], ['unexpected', 'kept'])
+        self.assertEqual(c['steps'][0]['failed'], ['unexpected', 'kept'])
+
     def test_invalid_requests(self):
         for index, patch in [(0, dict(target='b')), (0, dict(exact=False)), (1, dict(kind='new')),
                              (1, dict(unexpected='na')), (2, dict(exact='na')), (2, dict(target='u2')),

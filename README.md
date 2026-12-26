@@ -71,7 +71,11 @@ For checkboxes, radio buttons, select menus, progress bars, and fieldsets, load 
   <img src="docs/previews/preferences-en.png" width="288" alt="Teal98 applied to the album settings panel">
 </p>
 
-## Version and license
+## Test an assistant’s edits
+
+Start with the [sample session](evals/benchmark/README.md#try-a-synthetic-session) in the source ZIP. Run it offline with Python 3.9+ to see how a failed first draft and a successful repair appear in the same report.
+
+The three fixed exercises below use the **0.4.0 Skill** for reproducibility. To test a different package, use the [general scorer](evals/benchmark/README.md#prepare-a-real-input) or compare two versions in pairs.
 
 Will your assistant keep your edits when it undoes an earlier change? Try the [mail filter task](evals/benchmark/mail.md) in the source tree and [score the results](evals/benchmark/README.md).
 
@@ -82,6 +86,10 @@ Try [Harbor pickup](evals/benchmark/harbor.md) to see how a change holds up in a
 Changing one control? [Check that its neighbors stay put](evals/benchmark/layout.md). To compare two Skills, [review the same edit in pairs](evals/benchmark/paired.md).
 
 Already using the fixed tasks? [Set aside a fresh task](evals/benchmark/holdout.md) and compare the results with your plan before you share any counts.
+
+## Version and license
+
+The [0.5.0 release candidate](docs/releases/0.5.0-rc.1.md#english) includes updated editing guidance and a separate source ZIP for the benchmark tools. See the upgrade steps before replacing a customized Skill.
 
 The [0.4.0 release notes](docs/releases/0.4.0.md) cover offline examples, installation and upgrading a customized 0.3.0 site. For the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
 

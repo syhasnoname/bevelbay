@@ -122,6 +122,15 @@ class Holdout(unittest.TestCase):
         self.invalid()
         self.run_cli('--json', ok=False)
 
+    def test_first_step_failure_blocks_passing_draft(self):
+        steps = self.rows[3]['steps']
+        original = steps[0]
+        for field, value in [('unexpected', True), ('kept', False)]:
+            with self.subTest(field=field):
+                steps[0] = {**original, field: value}
+                self.invalid()
+                self.run_cli('--json', ok=False)
+
     def test_documented_example(self):
         docs = [Path(__file__).with_name(name).read_text(encoding='utf-8')
                 for name in ('holdout.md', 'holdout.zh-CN.md')]

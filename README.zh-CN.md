@@ -71,7 +71,11 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
   <img src="docs/previews/preferences.png" width="288" alt="只为相册设置面板换肤的页面">
 </p>
 
-## 版本与许可
+## 检查助手的改动
+
+先用源码 ZIP 里的[示例记录](evals/benchmark/README.zh-CN.md#试算一条合成记录)试算。只需 Python 3.9+，离线就能看到报告怎样分开记录首稿失败和返修通过。
+
+下面三组固定练习都用 **0.4.0 版 Skill** 来复现原有条件。要测试其他版本，可以用[通用计分器](evals/benchmark/README.zh-CN.md#准备真实输入)或逐对比较。
 
 想知道助手撤回某次修改时能不能保留后来的手改？在源码中试试[邮件搜索固定题](evals/benchmark/mail.zh-CN.md)，再查看[计分方法](evals/benchmark/README.zh-CN.md)。
 
@@ -82,6 +86,10 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 只改一个控件时，试试[对照周边布局](evals/benchmark/layout.zh-CN.md)。也可以给两个版本相同的请求，[逐对查看首稿](evals/benchmark/paired.zh-CN.md)。
 
 熟悉固定题后，可以[留一组新题](evals/benchmark/holdout.zh-CN.md)，先核对试次是否符合计划，再分享各题的统计结果。
+
+## 版本与许可
+
+[0.5.0 候选版](docs/releases/0.5.0-rc.1.md#简体中文)更新了局部修改指引。评测工具单独放在源码 ZIP 中。如果改过 Skill，替换前请先阅读升级步骤。
 
 [0.4.0 发行说明](docs/releases/0.4.0.md#简体中文)介绍了离线示例、安装方法和已有定制的 0.3.0 站点如何升级。用过早期 Retro UI 预览版的用户可以参考[迁移说明](docs/teal98.zh-CN.md#从早期预览迁移)。
 

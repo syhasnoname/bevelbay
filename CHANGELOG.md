@@ -4,6 +4,11 @@
 
 ## English
 
+### 0.5.0-rc.1
+
+- [Try the release candidate](docs/releases/0.5.0-rc.1.md#english). The Skill now asks assistants to check nearby controls when editing a page. The source ZIP includes fixed exercises, layout checks and reports for first drafts, repairs and selective undo. Component code and the demo are unchanged from 0.4.0.
+- The scorer now rejects a passing first draft if the same request records an out-of-scope change or the loss of a protected edit.
+
 ### 0.5.0-alpha.5
 
 - [Check neighboring controls](docs/releases/0.5.0-alpha.5.md#english) when editing an existing page. The source ZIP includes tools to compare bounds and review paired first drafts.
@@ -127,6 +132,11 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.5.0-rc.1
+
+- [试用候选版](docs/releases/0.5.0-rc.1.md#简体中文)。Skill 提醒助手在局部修改时核对相邻控件。源码 ZIP 提供固定练习、布局检查及首稿、返修和指定撤回的评测报告工具。组件代码和演示站与 0.4.0 一致。
+- 如果首次请求记录了越界修改或受保护的手改丢失，计分器会拒绝把这份首稿登记为通过。
 
 ### 0.5.0-alpha.5
 

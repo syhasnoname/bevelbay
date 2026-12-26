@@ -139,6 +139,9 @@ def validate(row, base):
                     undone.add(target)
             else:
                 require(step['exact'] == 'na', 'exact must be na outside an undo')
+            if i == 0 and first is True:
+                require(step['unexpected'] is not True, 'first_pass=true conflicts with unexpected=true')
+                require(step['kept'] is not False, 'first_pass=true conflicts with kept=false')
             if step['kind'] == 'new':
                 require(i == 0 and step['unexpected'] == step['kept'] == 'na', 'new page')
             else:

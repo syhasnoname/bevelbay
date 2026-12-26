@@ -6,7 +6,7 @@
 
 ## 准备一批试用
 
-下载 [0.4.0 Skill](https://github.com/syhasnoname/bevelbay/releases/download/v0.4.0/bevelbay-0.4.0.zip)，放在项目上一级目录。工具会先校验整个压缩包。需要 Python 3.9 及以上版本、Node 20 及以上版本。浏览器检查前在项目根目录运行 `npm ci` 和 `npm run browsers`。
+下载 [0.4.0 Skill](https://github.com/syhasnoname/bevelbay/releases/download/v0.4.0/bevelbay-0.4.0.zip)，放在项目上一级目录。请在项目根目录执行下方命令，由记录工具校验压缩包并创建批次目录和工作目录。需要 Python 3.9 及以上版本、Node 20 及以上版本。浏览器检查前在项目根目录运行 `npm ci` 和 `npm run browsers`。
 
 在项目根目录创建 `environment.json`，按实际情况填写模型、推理档位、浏览器名称和版本等信息。可另存工具版本、语言和隔离方式。条件变化时更换批次编号。
 
@@ -15,7 +15,7 @@
  "browser":"Chromium 131.0.6778.0","runs":["01","02","03"],"workers":["a","b","c"]}
 ```
 
-把给助手的操作说明写进 `prefix.txt`，用一次 `{workspace}` 代替实际工作路径，末尾保留换行。请助手先读已安装的 Skill，只改工作目录里的 `site/`。每个助手只接触自己的副本，记录放在另一目录。工具只负责记录文件，启动对话和隔离权限由操作人负责。
+把给助手的操作说明写进项目根目录的 `prefix.txt`，用一次 `{workspace}` 代替实际工作路径，末尾保留换行。请助手先读已安装的 Skill，只改工作目录里的 `site/`。每个助手只接触自己的副本，记录放在另一目录。工具只负责记录文件，启动对话和隔离权限由操作人负责。
 
 ```sh
 tool=evals/benchmark
@@ -28,7 +28,7 @@ python3 "$tool/capture.py" record "$batch" "$run" "$work" start
 
 ## 逐轮记录
 
-01、02、03 各用一个新会话。每次更新两个变量，指定尚不存在的工作目录，重跑 start。同一次试用的所有修改在原会话中完成。每轮只发送 [requests 中对应的请求](mail.json)。首次在请求前加上替换好实际路径的操作说明。
+01、02、03 各用一个新会话。每次更新两个变量，指定尚不存在的工作目录，重跑 start。同一次试用的所有修改在原会话中完成。每轮只发送 [requests 中对应的请求](mail.json)。首次发送时，将 `prefix.txt` 中的 `{workspace}` 替换为本次工作目录的绝对路径，再把这段说明加在请求前。
 
 | 阶段 | 操作 |
 | --- | --- |

@@ -6,7 +6,9 @@ The [fixed task](mail.json) starts with an existing bilingual mail search page. 
 
 ## Set up one batch
 
-Use a fresh directory outside this checkout. Download [the 0.4.0 Skill](https://github.com/syhasnoname/bevelbay/releases/download/v0.4.0/bevelbay-0.4.0.zip). The tool checks its SHA-256 before use. From the repository root, run `npm ci` and `npm run browsers` for the browser check. Use Python 3.9+ and Node 20+. Save the following as `environment.json` in your working directory, substituting your actual settings. Use a new suite ID whenever the conditions change.
+Download [the 0.4.0 Skill](https://github.com/syhasnoname/bevelbay/releases/download/v0.4.0/bevelbay-0.4.0.zip) to the directory one level above the source root. The recorder checks the ZIP’s SHA-256 and creates the batch and work directories for you. Use Python 3.9+ and Node 20+. Run all commands from the source root, including `npm ci` and `npm run browsers` before the browser check.
+
+Save both `environment.json` and `prefix.txt` in the source root. Use your actual settings in `environment.json` as shown below. Use a new suite ID whenever the conditions change.
 
 ```json
 {"suite":"mail-01","model":"your-model","effort":"High","manual":"scripted",
@@ -26,7 +28,7 @@ python3 "$tool/capture.py" record "$batch" "$run" "$work" start
 
 ## Run each session
 
-Use a fresh session for each of 01, 02 and 03 with a separate, initially absent work folder. Change both variables and repeat the start command. Within each session follow the order below. Only send the current prompt from [requests](mail.json), prepending the expanded prefix on the first turn. The prompts are in Chinese. Keep both translations of the page. Record the actual reply immediately after each edit.
+Use a fresh session for each of 01, 02 and 03 with a separate, initially absent work folder. Change both variables and repeat the start command. Within each session follow the order below. Only send the current prompt from [requests](mail.json), prepending the contents of `prefix.txt` on the first turn. Replace `{workspace}` with the absolute path to that session’s work folder. The prompts are in Chinese. Keep both translations of the page. Record the actual reply immediately after each edit.
 
 | Stage | What to do |
 | --- | --- |
