@@ -23,7 +23,7 @@ def verify(folder, files_only):
     if files_only:
         return
     for test in ["test_score.py", "test_mail.py", "test_generation.py", "test_record_apps.py",
-                 "test_harbor_rules.py", "test_harbor.py"]:
+                 "test_harbor_rules.py", "test_harbor.py", "test_holdout.py"]:
         subprocess.run([sys.executable, "-B", project / "evals/benchmark" / test], check=True)
     for script in ["tests/brand.cjs", "tests/portable.cjs", "tests/locales.cjs", "tests/forms.cjs", "tests/preferences.cjs",
                    "tests/states.cjs", "tests/scope.cjs", "tests/collections.cjs", "tests/tools.cjs", "tests/bookmarks.cjs",

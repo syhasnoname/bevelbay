@@ -97,6 +97,8 @@ def public_files(skill):
         "evals/benchmark/record_harbor.py", "evals/benchmark/build_harbor.py",
         "evals/benchmark/evaluate_harbor.py", "evals/benchmark/check-harbor.cjs",
         "evals/benchmark/test_harbor_rules.py", "evals/benchmark/test_harbor.py",
+        "evals/benchmark/holdout.py", "evals/benchmark/test_holdout.py",
+        "evals/benchmark/holdout.md", "evals/benchmark/holdout.zh-CN.md",
         "evals/benchmark/harbor/index.html", "evals/benchmark/harbor/package.json",
         "evals/benchmark/harbor/package-lock.json", "evals/benchmark/harbor/vite.config.js",
         "evals/benchmark/harbor/src/Pickup.jsx", "evals/benchmark/harbor/src/Pickup.module.css",

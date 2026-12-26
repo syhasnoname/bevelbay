@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.5.0-alpha.4
+
+- [Run a holdout evaluation](evals/benchmark/holdout.md) with tasks your assistant hasn’t seen. Check the recorded attempts against a plan and export counts by task without names, prompts or file paths. The Skill and demo still match 0.4.0.
+
 ### 0.5.0-alpha.3
 
 - Try [Harbor pickup](evals/benchmark/harbor.md) in a React app built with Vite. Check when a list loads, whether it cleans up on close and which edits survive two undos. The source includes a small host app and browser checks. The Skill and demo still match 0.4.0.
@@ -119,6 +123,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.5.0-alpha.4
+
+- 用助手从未见过的任务做一次[留出评测](evals/benchmark/holdout.zh-CN.md)。按预先确定的计划核对试次，分题导出统计结果，省去姓名、题面和文件路径。Skill 与演示站沿用 0.4.0。
 
 ### 0.5.0-alpha.3
 

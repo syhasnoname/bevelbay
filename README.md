@@ -79,6 +79,8 @@ Will your assistant keep your edits when it undoes an earlier change? Try the [m
 
 Try [Harbor pickup](evals/benchmark/harbor.md) to see how a change holds up in a Vite build, after repeated mounts and through two selective undos.
 
+Already using the fixed tasks? [Set aside a fresh task](evals/benchmark/holdout.md) and compare the results with your plan before you share any counts.
+
 The [0.4.0 release notes](docs/releases/0.4.0.md) cover offline examples, installation and upgrading a customized 0.3.0 site. For the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
 
 The [MIT license](LICENSE) covers the code, documentation, and original artwork. Copyright (c) 2026 BevelBay contributors.

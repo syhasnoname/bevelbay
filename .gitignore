@@ -77,3 +77,7 @@ test-results/
 !/evals/benchmark/harbor/src/Pickup.module.css
 !/evals/benchmark/harbor/src/host.css
 !/evals/benchmark/harbor/src/main.jsx
+!/evals/benchmark/holdout.py
+!/evals/benchmark/test_holdout.py
+!/evals/benchmark/holdout.md
+!/evals/benchmark/holdout.zh-CN.md
