@@ -47,3 +47,11 @@ test-results/
 !/evals/benchmark/check-mail.cjs
 !/evals/benchmark/evaluate.py
 !/evals/benchmark/test_mail.py
+!/evals/benchmark/generation.json
+!/evals/benchmark/generation.py
+!/evals/benchmark/generation.md
+!/evals/benchmark/generation.zh-CN.md
+!/evals/benchmark/test_generation.py
+!/evals/benchmark/record_apps.py
+!/evals/benchmark/regression.py
+!/evals/benchmark/test_record_apps.py

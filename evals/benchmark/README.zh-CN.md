@@ -70,3 +70,8 @@ python3 evals/benchmark/test_score.py -v
 报告按来源、题组、批次、题号、覆盖项、模型、档位、手改方式、独立性、Skill 版本和完整摘要分组。完全相同的重复记录列在 `duplicates` 中，只计一次。编号冲突、无效记录或包摘要变化会中止计分并报错。计分成功的报告可以包含失败项。JSON 的 `groups[].metrics` 提供计数与比率，`groups[].observations` 列出各会话和步骤的失败、缺测及证据。对照两份报告前先核实输入摘要。
 
 计分器核对路径和包摘要。证据内容、会话来源与题目判定需要另行复核。报告含编号和证据路径，对外分享前请清除私有信息，确认可公开的范围。
+
+## 使用固定题
+
+- [从零生成应用与组合组件](generation.zh-CN.md)。冲印计价器和声音档案馆都从空目录开始。[记录工具](record_apps.py)分别保存首稿和最多一次纠错。
+- [修改已有的邮件搜索页](mail.zh-CN.md)。要用当前工具复核历史记录，把完整批次放在 `baseline/batch/`，将三份原报告放在 `baseline/report.en.md`、`baseline/report.zh-CN.md` 和 `baseline/report.json`。运行 `python3 -B evals/benchmark/regression.py baseline`。审阅页面并匹配原浏览器版本与环境后，可加 `--browser` 比较完整观察日志，包括版本号。回放不增加 AI 样本。

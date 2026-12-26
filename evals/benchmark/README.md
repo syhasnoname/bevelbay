@@ -70,3 +70,8 @@ Use `"na"` for `choice_ok` when no choice is required, for `unexpected` on a new
 Reports group by source, track, suite, task, areas, model, effort, manual edit source, independence, Skill version and full digest. Identical duplicate rows appear in `duplicates` and count once. Conflicting IDs, invalid records or a changed archive stop scoring with an error. A valid report can contain failed checks. In JSON, use `groups[].metrics` for counts and ratios and `groups[].observations` for session and step failures, missing checks and evidence. Cross-check the input digest before comparing reports.
 
 The scorer verifies paths and the package digest. Reviewers must verify the evidence contents, session provenance and task-specific judgments separately. Reports include identifiers and evidence paths. Remove private data and review what can be shared before publishing.
+
+## Run the fixed tasks
+
+- [Build an app from scratch and combine components](generation.md). The print calculator and the sound archive each start in an empty directory. The [recorder](record_apps.py) saves originals and one optional correction separately.
+- [Edit an existing mail filter](mail.md). Preserve each completed batch alongside its reports. To replay it with the current tools, put the evidence in `baseline/batch/` and the three original reports in `baseline/report.en.md`, `baseline/report.zh-CN.md` and `baseline/report.json`. Run `python3 -B evals/benchmark/regression.py baseline`. Add `--browser` only after reviewing the pages and matching the original browser build and environment. It compares the full observation log, including the reported version. Replays add no AI samples.

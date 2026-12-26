@@ -89,6 +89,9 @@ def public_files(skill):
         "evals/benchmark/test_score.py", "evals/benchmark/mail.md", "evals/benchmark/mail.zh-CN.md",
         "evals/benchmark/mail.json", "evals/benchmark/capture.py", "evals/benchmark/check-mail.cjs",
         "evals/benchmark/evaluate.py", "evals/benchmark/test_mail.py",
+        "evals/benchmark/generation.json", "evals/benchmark/generation.py", "evals/benchmark/generation.md",
+        "evals/benchmark/generation.zh-CN.md", "evals/benchmark/test_generation.py", "evals/benchmark/record_apps.py",
+        "evals/benchmark/regression.py", "evals/benchmark/test_record_apps.py",
     ])
     files.update({"skills/bevelbay/" + name: data for name, data in skill.items()})
     return files

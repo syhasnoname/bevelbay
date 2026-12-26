@@ -75,6 +75,8 @@ For checkboxes, radio buttons, select menus, progress bars, and fieldsets, load 
 
 Will your assistant keep your edits when it undoes an earlier change? Try the [mail filter task](evals/benchmark/mail.md) in the source tree and [score the results](evals/benchmark/README.md).
 
+[Try two standalone app tasks](evals/benchmark/generation.md) to see how an assistant builds a print calculator and combines a tree, list and reading pane in a sound archive.
+
 The [0.4.0 release notes](docs/releases/0.4.0.md) cover offline examples, installation and upgrading a customized 0.3.0 site. For the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
 
 The [MIT license](LICENSE) covers the code, documentation, and original artwork. Copyright (c) 2026 BevelBay contributors.

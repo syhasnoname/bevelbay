@@ -22,7 +22,7 @@ def verify(folder, files_only):
     print(f"PASS {len(expected)} files, project-scoped layout", flush=True)
     if files_only:
         return
-    for test in ["test_score.py", "test_mail.py"]:
+    for test in ["test_score.py", "test_mail.py", "test_generation.py", "test_record_apps.py"]:
         subprocess.run([sys.executable, "-B", project / "evals/benchmark" / test], check=True)
     for script in ["tests/brand.cjs", "tests/portable.cjs", "tests/locales.cjs", "tests/forms.cjs", "tests/preferences.cjs",
                    "tests/states.cjs", "tests/scope.cjs", "tests/collections.cjs", "tests/tools.cjs", "tests/bookmarks.cjs",

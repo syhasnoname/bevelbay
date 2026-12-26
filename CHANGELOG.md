@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.5.0-alpha.2
+
+- Build a print calculator and a sound archive with [two fixed tasks](evals/benchmark/generation.md). Keep the first draft separate from any correction. [Replay a saved mail filter batch](evals/benchmark/README.md#run-the-fixed-tasks) to check earlier results.
+
 ### 0.5.0-alpha.1
 
 - Run the [mail filter task](evals/benchmark/mail.md) to check a scoped edit and two selective undos. Use [the scorer](evals/benchmark/README.md) to see the first draft, repairs and protected edits separately. The Skill and demo still match 0.4.0.
@@ -111,6 +115,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.5.0-alpha.2
+
+- 用[两道固定题](evals/benchmark/generation.zh-CN.md)生成冲印计价器和声音档案馆，分别记录首稿与纠错。可以[复跑保存的邮件搜索评测](evals/benchmark/README.zh-CN.md#使用固定题)，检查以往结果。
 
 ### 0.5.0-alpha.1
 

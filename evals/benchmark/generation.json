@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "suite": "teal98-apps-v1",
+  "replicates": 3,
+  "max_repairs": 1,
+  "skill_version": "0.4.0",
+  "skill_sha256": "da24b93bd1e8896cbd28674c8d7ab0f86392a36c120a36e6fea185d4d0df19ca",
+  "tasks": {
+    "prints": {
+      "areas": ["A"],
+      "prompt": "Build a small standalone Teal98 print order calculator called Pier Prints / 码头冲印 from scratch. Start in English and offer a visible switch to Simplified Chinese and back. Use a labeled number input for copies (whole numbers 1–36), a native size dropdown (4×6 at ¥2 each or 5×7 at ¥3 each), and a checkbox for a ¥5 flat delivery fee. Show a clearly labeled live total in yuan. Empty, fractional or out-of-range quantities must show an inline error and no valid total. Reset / 重置 restores one 4×6 print, delivery off, no errors and ¥2. Keep edits when switching languages. Make it usable with the keyboard and at 320px wide. Give it a distinctive photo lab feel. No desktop, online services or extra frameworks.",
+      "checks": ["initial", "price", "invalid", "language", "reset", "keyboard", "narrow"]
+    },
+    "sounds": {
+      "areas": ["A", "B"],
+      "prompt": "从空目录制作独立的 Teal98 双语声音档案馆「潮声 / Tide Archive」，只浏览文字档案，无需播放。初始中文，可切换英文再切回来。左侧是能折叠的单选目录树，根节点「录音 / Recordings」默认展开，子目录依次为「码头 / Pier」「林地 / Woods」「空白 / Empty」。另有单选记录列表和详情区。初始打开码头，按顺序列出同名的 S-01 和 S-02（标题均为「回声 / Echo」，详情分别含「汽笛 / Horn」「海鸥 / Gulls」），林地仅有 S-03「松涛 / Pines」，详情含「风声 / Wind」。列表和详情都显示编号。进入目录时选首条，切到空目录要清掉旧详情并显示空状态。树中上下键只移动焦点，按回车才进入；列表上下键直接更新选择和详情。提供「倒序 / Reverse」按钮翻转当前列表，倒序和切换语言都要保留选中记录、正确详情和可用焦点。320 像素宽仍能浏览全部内容。请复用 BevelBay 的树和列表，做出声音档案的个性，不要套用桌面或信箱，不引入外部框架。",
+      "checks": ["initial", "same-title", "reverse", "language", "tree", "empty", "keyboard", "narrow"]
+    }
+  }
+}
