@@ -89,7 +89,7 @@ Already using the fixed tasks? [Set aside a fresh task](evals/benchmark/holdout.
 
 ## Version and license
 
-The [0.5.0 release candidate](docs/releases/0.5.0-rc.1.md#english) includes updated editing guidance and a separate source ZIP for the benchmark tools. See the upgrade steps before replacing a customized Skill.
+[BevelBay 0.5.0](docs/releases/0.5.0.md#english) adds guidance for small edits and tools to check what moved, what changed and what survived an undo. The benchmark tools come with the source ZIP. If you customized the Skill, follow the upgrade steps before replacing it.
 
 The [0.4.0 release notes](docs/releases/0.4.0.md) cover offline examples, installation and upgrading a customized 0.3.0 site. For the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
 

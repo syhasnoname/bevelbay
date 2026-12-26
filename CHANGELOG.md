@@ -4,6 +4,12 @@
 
 ## English
 
+### 0.5.0
+
+- [Check an assistant’s edits](docs/releases/0.5.0.md#english). The Skill guides small changes to existing pages. The source ZIP includes exercises for building apps, combining components and editing a React/Vite project.
+- Compare neighboring controls, score first drafts and repairs separately, and check whether an undo preserves later edits. Run a fixed exercise or compare two Skill versions on the same edit.
+- The Skill and benchmark tools match 0.5.0-rc.1. The components and demo are unchanged from 0.4.0.
+
 ### 0.5.0-rc.1
 
 - [Try the release candidate](docs/releases/0.5.0-rc.1.md#english). The Skill now asks assistants to check nearby controls when editing a page. The source ZIP includes fixed exercises, layout checks and reports for first drafts, repairs and selective undo. Component code and the demo are unchanged from 0.4.0.
@@ -132,6 +138,12 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.5.0
+
+- [检查助手的改动](docs/releases/0.5.0.md#简体中文)。Skill 更新了已有页面的局部修改指引。源码包提供从零生成应用、组合组件和修改 React/Vite 工程的练习。
+- 对照相邻控件的位置，分开记录首稿和返修结果，检查撤回时有没有保留后续修改。可以复现固定练习，也可以让两版 Skill 完成同一次局部修改，逐对比较。
+- Skill 和评测工具与 0.5.0-rc.1 相同，组件与演示站沿用 0.4.0。
 
 ### 0.5.0-rc.1
 
