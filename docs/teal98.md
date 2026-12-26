@@ -143,7 +143,7 @@ For the bilingual starter, copy [locales/language.js](../skills/bevelbay/assets/
 | `window.RetroUI` | `window.BevelBay` |
 | `.rui98`, `.rui-*` and `--rui-*` | Unchanged |
 
-Existing projects can stay on their original files. To upgrade, back up local edits, replace the runtime files and update references. You can also copy the new theme files into the existing theme folder to keep relative URLs intact. Preserve your profiles, writing and custom apps. The package ships one theme directory.
+Existing projects can stay on their original files. To upgrade, back up local edits, replace the runtime files and update references. You can also copy the new theme files into the existing theme folder to keep relative URLs intact. Preserve your profiles, writing and custom apps. Keep the files under `themes/teal98/` together. The separate [LunaXP form preview](../skills/bevelbay/references/lunaxp.md) needs no changes to existing Teal98 pages.
 
 `RetroUI` remains a compatibility alias. If the host already defines two separate objects, components use `BevelBay` and leave `RetroUI` intact. Load the desktop script once per page.
 

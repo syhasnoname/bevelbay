@@ -41,7 +41,8 @@ def skill_files():
                             "assets/examples/*.html"])
     if files["LICENSE"] != (project / "LICENSE").read_bytes():
         raise ValueError("Skill and project licenses differ")
-    for name in ["references/inbox.md", "references/inbox.zh-CN.md",
+    for name in ["references/lunaxp.md", "references/lunaxp.zh-CN.md",
+                 "references/inbox.md", "references/inbox.zh-CN.md",
                  "references/reading.md", "references/reading.zh-CN.md",
                  "references/commands.md", "references/commands.zh-CN.md",
                  "references/tree.md", "references/tree.zh-CN.md",
@@ -50,6 +51,9 @@ def skill_files():
         if name not in files:
             raise FileNotFoundError(name)
     for name in ["themes/teal98/theme.css", "themes/teal98/forms.css", "themes/teal98/icons.js",
+                 "themes/lunaxp/theme.css", "themes/lunaxp/forms.css",
+                 "examples/album-settings.html", "examples/album-settings.js",
+                 "examples/album-settings.css", "examples/album-meadow.js",
                  "themes/teal98/tools.css", "themes/teal98/collections.css",
                  "themes/teal98/menubar.css", "themes/teal98/toolbar.css",
                  "components/menubar.js", "components/toolbar.js",

@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.6.0-alpha.1
+
+- [Try LunaXP](docs/releases/0.6.0-alpha.1.md#english) on a standalone album settings form. Its panel, text input, buttons, feedback and native checkbox work without desktop scripts. Existing Teal98 pages keep their styles.
+
 ### 0.5.0
 
 - [Check an assistant’s edits](docs/releases/0.5.0.md#english). The Skill guides small changes to existing pages. The source ZIP includes exercises for building apps, combining components and editing a React/Vite project.
@@ -138,6 +142,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.6.0-alpha.1
+
+- 在独立相册设置表单中[试用 LunaXP](docs/releases/0.6.0-alpha.1.md#简体中文)。面板、文本框、按钮、提示、报错和原生复选框均无需桌面脚本。已有 Teal98 页面保持原样。
 
 ### 0.5.0
 

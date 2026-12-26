@@ -1,0 +1,66 @@
+/* LunaXP native checkbox. Load after theme.css. */
+.rui-theme-lunaxp input.rui-check[type="checkbox"] {
+  box-sizing: border-box;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0 5px 0 0;
+  vertical-align: middle;
+  touch-action: manipulation;
+}
+
+/* Keep native marks and focus indicators in forced colors. */
+@media not all and (forced-colors: active) {
+  .rui-theme-lunaxp input.rui-check[type="checkbox"] {
+    appearance: none;
+    position: relative;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    color: #167435;
+    background: linear-gradient(135deg, #c9ced3, #fff 62%) padding-box;
+    box-shadow: inset 0 0 0 1px #365777;
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    .rui-theme-lunaxp input.rui-check[type="checkbox"]:enabled:hover {
+      box-shadow: inset 0 0 0 1px #365777, inset 0 0 0 3px #ffd38b;
+    }
+  }
+  .rui-theme-lunaxp input.rui-check[type="checkbox"]:enabled:active {
+    background: #d5e4f3 padding-box;
+    box-shadow: inset 0 0 0 1px #365777, inset 2px 2px #a6b2c0;
+  }
+  .rui-theme-lunaxp input.rui-check[type="checkbox"]:is(:checked, :indeterminate)::before {
+    content: "";
+    position: absolute;
+    inset: 19%;
+    background: currentColor;
+    clip-path: polygon(0 30%, 38% 62%, 100% 0, 100% 36%, 38% 100%, 0 67%);
+  }
+  .rui-theme-lunaxp input.rui-check[type="checkbox"]:indeterminate::before {
+    inset-block: 39%;
+    clip-path: none;
+  }
+  .rui-theme-lunaxp input.rui-check[type="checkbox"]:disabled {
+    color: var(--rui-disabled-text);
+    background: #e3e1d5 padding-box;
+    box-shadow: inset 0 0 0 1px #949489;
+  }
+  .rui-theme-lunaxp input.rui-check[type="checkbox"]:focus-visible {
+    outline: 1px dotted var(--rui-text);
+    outline-offset: 2px;
+  }
+}
+
+@media (pointer: coarse), (max-width: 480px) {
+  .rui-theme-lunaxp input.rui-check[type="checkbox"] {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+  }
+  @media not all and (forced-colors: active) {
+    .rui-theme-lunaxp input.rui-check[type="checkbox"] { border: 12px solid transparent; }
+    .rui-theme-lunaxp input.rui-check[type="checkbox"]:focus-visible { outline-offset: -9px; }
+  }
+}
