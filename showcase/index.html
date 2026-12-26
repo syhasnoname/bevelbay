@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="../skills/bevelbay/assets/examples/album.css">
   <link rel="stylesheet" href="../skills/bevelbay/assets/examples/home.css">
   <link rel="stylesheet" href="../skills/bevelbay/assets/examples/files.css">
+  <link rel="stylesheet" href="../skills/bevelbay/assets/examples/inbox.css">
+  <link rel="stylesheet" href="../skills/bevelbay/assets/examples/inbox-art.css">
   <link rel="stylesheet" href="guide.css">
 </head>
 <body style="margin:0">
@@ -31,6 +33,8 @@
   <script src="../skills/bevelbay/assets/examples/scenes.js"></script>
   <script src="../skills/bevelbay/assets/examples/files-data.js"></script>
   <script src="../skills/bevelbay/assets/examples/files.js"></script>
+  <script src="../skills/bevelbay/assets/examples/inbox-data.js"></script>
+  <script src="../skills/bevelbay/assets/examples/inbox.js"></script>
   <script src="../skills/bevelbay/assets/examples/album.js"></script>
   <script src="../skills/bevelbay/assets/examples/home.js"></script>
   <script src="guide.js"></script>
@@ -53,8 +57,9 @@
         en: 'I drew the same coast three times. Look for a sailboat at noon, a tram at sunset and a lighthouse after dark.',
         'zh-CN': '我把同一片海画了三次。中午看帆船，傍晚等电车，天黑后去找远处的灯塔。'
       }
-    }, [BevelBay.guide, BevelBay.fileManager], { locale, languageButton: true, onLocaleChange: updatePage });
-    if (new URLSearchParams(location.search).get('app') === 'files') desk.open('files');
+    }, [BevelBay.guide, BevelBay.fileManager, BevelBay.bayMail], { locale, languageButton: true, onLocaleChange: updatePage });
+    const initialApp = new URLSearchParams(location.search).get('app');
+    if (initialApp === 'files' || initialApp === 'inbox') desk.open(initialApp);
   </script>
 </body>
 </html>

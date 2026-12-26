@@ -36,10 +36,14 @@ desk.register({
 });
 ```
 
-One registration creates both a shortcut and a Start menu entry. Use a short `label` for a long `title`. Both accept strings or functions of the desktop instance. For old projects without `setLocale`, use plain strings in the site's language. The built-in icons are `about`, `album`, `start`, `folder`, `notes`, `help`, `speaker` and `code`.
+One registration creates both a shortcut and a Start menu entry. Use a short `label` for a long `title`. Both accept strings or functions of the desktop instance. For old projects without `setLocale`, use plain strings in the site's language. The built-in icons are `about`, `album`, `start`, `folder`, `inbox`, `notes`, `help`, `speaker` and `code`.
+
+[Bay Mail](inbox.md) sets `resizable: true` on its registration. Drag the lower-right grip or focus it and press an arrow key for a 16 px step. Esc returns focus to the app. Resizing respects the workspace bounds and a 304 × 220 px minimum outer size where space permits. Maximizing hides the grip. Other apps opt in individually.
 
 ## State and lifecycle
 
 Use `desk.open(id)`, `desk.minimize(id)`, `desk.restore(id)` and `desk.close(id)` for window actions. The desktop manages focus, stacking and the taskbar. The app owns its content state. Closing a window retains its mounted content. A mount function can return `focus()`, `onVisibility(visible, reason)`, `onLocaleChange(locale)` and `destroy()` for focus, timers, text updates and cleanup.
+
+Use `onVisibility` to pause and resume work. Avoid saving zero scroll positions measured while hidden. When the host removes the entire desktop, `desk.destroy()` calls each mounted app's `destroy()` hook.
 
 Check long titles, reopening from another entry and restoring from the taskbar. In a bilingual app, switch languages while reading the second article and confirm the selection survives.

@@ -110,7 +110,7 @@ body.bb-inbox-page {
 }
 .bb-inbox .rui-tree .rui-tree-row { font-size: 14px; }
 .bb-inbox .rui-tree:empty::after { content: attr(data-empty); display: block; padding: 12px 6px; }
-.bb-inbox .rui-list { container-type: inline-size; }
+.bb-inbox .rui-list { position: relative; container-type: inline-size; }
 .bb-inbox .rui-list > .rui-option {
   min-height: 50px;
   padding: 5px 9px 5px 32px;
@@ -138,7 +138,15 @@ body.bb-inbox-page {
   padding: 15px 18px;
   font: 15px/1.5 var(--rui-font);
 }
-.bb-inbox article:focus-visible { outline: 1px dotted var(--rui-selection); outline-offset: 0; }
+/* Keep the desktop's returned-focus indicator off the scrolling text. */
+.rui98 .bb-inbox :is(.rui-tree, .rui-list).rui-focus-returned:focus {
+  outline: 1px solid var(--rui-selection);
+  outline-offset: -2px;
+}
+.bb-inbox article:focus-visible, .rui98 .bb-inbox article.rui-focus-returned:focus {
+  outline: 1px dotted var(--rui-selection);
+  outline-offset: 0;
+}
 .bb-inbox .bb-letter { max-width: 44em; margin-inline: auto; }
 .bb-inbox .bb-letter header {
   display: flow-root;
@@ -162,6 +170,18 @@ body.bb-inbox-page {
 .bb-inbox[data-columns="1"] .rui-statusbar { grid-template-columns: 1.2fr 1fr; gap: 4px; }
 .bb-inbox[data-columns="1"] .bb-info { gap: 3px; }
 
+/* In a tall desktop frame the grip shares the last status cell. */
+@container rui-frame (min-height: 302px) {
+  .rui-window.is-resizable > .rui-content:has(> .bb-inbox) { --rui-resize-gutter: 0px; }
+  .rui-window.is-resizable .bb-inbox .rui-status-cell {
+    padding-block: max(3px, (var(--rui-resize-size) - 18px) / 2);
+  }
+  .rui-window.is-resizable .bb-inbox .bb-info { margin-right: var(--rui-resize-size); }
+  .rui-window.is-resizable .bb-inbox[data-columns="1"] .rui-statusbar {
+    grid-template-columns: minmax(0, 1fr) calc(45% + var(--rui-resize-size) / 2);
+  }
+}
+
 @media (pointer: coarse), (max-width: 480px) {
   .bb-inbox-page #language { min-width: 44px; min-height: 44px; }
   .bb-inbox [data-action] { min-height: 44px; }
@@ -179,8 +199,16 @@ body.bb-inbox-page {
 }
 @container bb-inbox (max-height: 245px) {
   .bb-inbox .rui-statusbar { display: none; }
+  .rui-window.is-resizable .bb-inbox .bb-inbox-view { grid-template-rows: auto minmax(0, 1fr); }
+  .rui-window.is-resizable .bb-inbox .bb-inbox-panes { margin-bottom: 3px; }
+}
+@container bb-inbox (max-height: 145px) {
+  .rui-window.is-resizable .bb-inbox h2:not([hidden]) { display: none; }
+  .rui-window.is-resizable .bb-inbox article.rui-well { padding-block: 7px; }
 }
 @media (forced-colors: active) {
-  .bb-inbox article:focus-visible { outline: 2px solid Highlight; }
+  .bb-inbox article:focus-visible, .rui98 .bb-inbox article.rui-focus-returned:focus {
+    outline: 2px solid Highlight;
+  }
   .bb-inbox [data-action]::before { display: none; }
 }

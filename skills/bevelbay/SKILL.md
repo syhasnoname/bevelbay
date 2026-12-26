@@ -21,7 +21,7 @@ When combining components or extending a page, start with [Building and updating
 | --- | --- | --- |
 | Style one button, input, hint, error message or form, or adapt the [settings example](assets/examples/preferences.html) | [Controls](references/controls.md) | [局部换肤](references/controls.zh-CN.md) |
 | Add, update or remove a reading pane for an existing list without adding dependencies | [Reading pane](references/reading.md) | [列表阅读区](references/reading.zh-CN.md) |
-| Build a standalone read-only inbox with a folder tree, message list and reading pane | [Bay Mail](references/inbox.md) | [海湾信箱](references/inbox.zh-CN.md) |
+| Build a read-only inbox with folders, messages and a reading pane, standalone or in an existing desktop | [Bay Mail](references/inbox.md) | [海湾信箱](references/inbox.zh-CN.md) |
 | Build or restyle a standalone tool, add a list with details, or confirm an action | [Tool layouts, lists and confirmations](references/collections.md) | [工具布局、列表与操作确认](references/collections.zh-CN.md) |
 | Browse nested folders or categories and enter one on request | [Folder tree](references/tree.md) | [单选目录树](references/tree.zh-CN.md) |
 | Add a menu bar, a toolbar with arrow-key navigation or both to a new or existing app | [Menu bars and toolbars](references/commands.md) | [菜单栏与工具栏](references/commands.zh-CN.md) |
@@ -39,7 +39,7 @@ To add a new flat single-selection list or confirmation, load `collections.css` 
 
 For expandable hierarchies, add only `tree.css` and `tree.js` to the base theme. With `BevelBay.createTree`, browsing moves `activeId`. Keep the host's current folder, list selection and details intact until the app accepts an activation and calls `tree.setCurrent(id)`.
 
-Bay Mail shows messages beside the list when space permits. In a narrow container, open a message and return to the list. File Manager replaces the folder and file lists with a preview until you go back. Both examples use in-memory data and have no disk access. For a partial change, keep the host's selection, commands and data. Add only the requested pane or control.
+Bay Mail shows messages beside the list when space permits. In a narrow container, open a message and return to the list. For a desktop window, register `BevelBay.bayMail` once on the existing desktop. The standalone inbox needs no desktop files. File Manager replaces the folder and file lists with a preview until you go back. Both examples use in-memory data and have no disk access. For an existing list, add only the requested pane or control and preserve the host's selection, commands and data.
 
 Use `BevelBay` for new code and scope styles to `.rui98`. Preserve the host's framework, routing, events and edited files. Reuse the desktop instance and paths in older `RetroUI` projects. Copy only needed resources into the project, reference them with local paths and include the [MIT license and credit](LICENSE) with copied code or artwork.
 

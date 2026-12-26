@@ -98,6 +98,7 @@
     let locale = options.locale === 'zh-CN' ? 'zh-CN' : 'en';
     let t = strings[locale];
     let pane = 'list';
+    let lastButton;
     let mode;
     let showTree = true;
     let browsing = false;
@@ -155,7 +156,24 @@
     root.append(app);
 
     function rememberList() {
-      if (folder && listRoot.clientWidth && listRoot.clientHeight) folder.top = listRoot.scrollTop;
+      if (folder && app.clientWidth && app.clientHeight && listRoot.clientWidth && listRoot.clientHeight) {
+        folder.top = listRoot.scrollTop;
+        const row = listRoot.querySelector('[aria-selected=true]');
+        folder.follow = row && row.offsetTop + row.offsetHeight > folder.top &&
+          row.offsetTop < folder.top + listRoot.clientHeight;
+      }
+    }
+
+    function positionList(restore) {
+      if (!folder || listPane.hidden || !listRoot.clientHeight) return;
+      if (restore) listRoot.scrollTop = folder.top;
+      if (listRoot.matches(':focus')) return list.focus();
+      // A shorter window can hide the current row. Keep it in view without focusing
+      // the list, unless the user had already scrolled away from it.
+      const row = listRoot.querySelector('[aria-selected=true]');
+      if (!row || folder.follow === false) return;
+      const end = row.offsetTop + row.offsetHeight - listRoot.clientHeight;
+      listRoot.scrollTop = Math.min(row.offsetTop, Math.max(end, listRoot.scrollTop));
     }
 
     function renderLetter() {
@@ -181,7 +199,10 @@
       const item = messages()[index];
       passage.suspend(!item || current?.id !== item.id || text(current.body) !== text(item.body));
       current = item;
-      if (folder) folder.selected = list.selectedId;
+      if (folder) {
+        if (folder.selected !== list.selectedId) folder.follow = true;
+        folder.selected = list.selectedId;
+      }
       position.textContent = item ? t.position(index + 1, messages().length) : t.count(0);
       prev.disabled = index <= 0;
       next.disabled = index < 0 || index === messages().length - 1;
@@ -212,11 +233,10 @@
         description: text(item.from) + ' · ' + item.id + '\t' + item.time
       })), folder?.selected ?? messages()[0]?.id);
       if (before === list.selectedId) selectMessage();
-      if (!listPane.hidden && folder) listRoot.scrollTop = folder.top;
-      if (listRoot.matches(':focus')) list.focus();
+      positionList(true);
     }
 
-    function focus() {
+    function focusPane() {
       if (signal.aborted || app.hidden) return;
       if (pane === 'tree') tree.focus();
       else if (pane === 'reading') article.focus({preventScroll: true});
@@ -224,6 +244,15 @@
         listRoot.focus({preventScroll: true});
         if (listRoot.matches(':focus')) list.focus();
       }
+    }
+
+    // The desktop calls focus after activation. Passive reveals and locale updates must not take focus.
+    function focus() {
+      if (signal.aborted || app.hidden) return;
+      layout();
+      if (lastButton && !lastButton.disabled && !lastButton.hidden && lastButton.getClientRects().length) {
+        lastButton.focus({preventScroll: true});
+      } else focusPane();
     }
 
     function layout(navigating = false) {
@@ -256,10 +285,9 @@
       info.firstElementChild.textContent = current ? current.id + (single ? '' : ' · ' + text(current.from)) : '';
       info.lastElementChild.textContent = t.readOnly;
 
-      if (folder && wasHidden && !listPane.hidden) listRoot.scrollTop = folder.top;
-      if (listRoot.matches(':focus')) list.focus();
+      positionList(wasHidden);
       // Explicit navigation has its own destination, including the single-pane Back button.
-      if (!navigating && app.contains(focused) && focused.closest('[hidden]')) focus();
+      if (!navigating && app.contains(focused) && focused.closest('[hidden]')) focusPane();
       passage.restore();
     }
 
@@ -269,7 +297,7 @@
       browsing = target === 'tree';
       layout(true);
       if (target === 'reading' && mode === 'single') back.focus({preventScroll: true});
-      else focus();
+      else focusPane();
     }
 
     function enter(id) {
@@ -280,7 +308,7 @@
       pane = 'list';
       browsing = false;
       render();
-      focus();
+      focusPane();
     }
 
     function command(action) {
@@ -298,6 +326,7 @@
 
     function setData(data) {
       if (signal.aborted) return;
+      const focused = doc.activeElement;
       const replacement = prepare(data);
       tree.setNodes(labels(replacement));
       rememberList();
@@ -305,6 +334,7 @@
         const old = model.folders.get(node.id);
         if (!old) continue;
         node.top = old.top;
+        node.follow = old.follow;
         const index = old.messages.findIndex(row => row.id === old.selected);
         const match = node.messages.find(row => row.id === old.selected);
         node.selected = (match || node.messages[Math.min(index, node.messages.length - 1)])?.id ?? null;
@@ -317,6 +347,8 @@
         browsing = false;
       }
       render();
+      if (app.contains(focused) && focused.disabled &&
+          (doc.activeElement === focused || doc.activeElement === doc.body)) focusPane();
     }
 
     function onLocaleChange(tag) {
@@ -335,7 +367,10 @@
       rememberList();
       passage.suspend();
       app.hidden = !visible;
-      if (visible) layout();
+      if (visible) {
+        layout();
+        positionList(true);
+      }
     }
 
     for (const [element, name] of [[treeRoot, 'tree'], [listRoot, 'list'], [article, 'reading']]) {
@@ -344,6 +379,9 @@
         if (name !== 'reading') browsing = name === 'tree';
       }, {signal});
     }
+    app.addEventListener('focusin', event => {
+      lastButton = event.target.closest('button');
+    }, {signal});
     listRoot.addEventListener('scroll', rememberList, {signal});
     app.addEventListener('click', event => {
       const button = event.target.closest('[data-action]');
@@ -386,5 +424,13 @@
     const hooks = {focus, onLocaleChange, onVisibility, setData, destroy};
     instances.set(root, hooks);
     return hooks;
+  };
+
+  ui.bayMail = {
+    id: 'inbox', icon: 'inbox', width: 976, height: 448, compactHeight: 448, resizable: true,
+    title: desk => desk.locale === 'zh-CN' ? '海湾信箱' : 'Bay Mail',
+    mount(container, desk) {
+      return ui.mountInbox(container, {locale: desk.locale});
+    }
   };
 })();

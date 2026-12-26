@@ -7,11 +7,13 @@
   const strings = {
     en: {
       start: 'Start', startMenu: 'Start menu', minimize: 'Minimize', maximize: 'Maximize',
+      resize: 'Resize window. Drag or use the arrow keys. Escape returns to the app.',
       restore: 'Restore', close: 'Close', unknown: 'Unknown app',
       invalid: 'An app needs a unique id, a title and a mount function'
     },
     'zh-CN': {
       start: '开始', startMenu: '开始菜单', minimize: '最小化', maximize: '最大化',
+      resize: '调整窗口大小。拖动或按方向键，按 Esc 返回应用。',
       restore: '还原', close: '关闭', unknown: '未注册的应用',
       invalid: '应用需提供唯一 id、title 和 mount'
     }
@@ -115,14 +117,21 @@
     const top = () => stack.at(-1);
     const compact = () => area.clientWidth <= 560;
     const clamp = (n, max) => Math.max(0, Math.min(Math.round(n), max));
+    const minWidth = 304, minHeight = 220;
+    const steps = { ArrowUp: [0,-16], ArrowDown: [0,16], ArrowLeft: [-16,0], ArrowRight: [16,0] };
+
+    function availableWidth(w, app) {
+      if (!compact()) return w;
+      return Math.min(w, Math.max(app.resizable ? minWidth : 0, w - 22));
+    }
 
     function layout(app) {
       const { clientWidth: w, clientHeight: h } = area;
       const small = compact();
-      const width = app.max ? w : Math.min(app.width, Math.max(0, w - (small ? 22 : 0)));
-      const height = app.max ? h : Math.min(small ? app.compactHeight : app.height, h);
       // 窄屏和桌面各自记住上次拖动位置。
       const pos = small ? app.narrow : app;
+      const width = app.max ? w : Math.min(pos.width ?? app.width, availableWidth(w, app));
+      const height = app.max ? h : Math.min(pos.height ?? app.compactHeight, h);
       const centerX = (w - width) / 2;
       const centerY = (h - height) / 2;
       const left = pos.x ?? (small ? centerX : Math.max(90, centerX + app.offset));
@@ -139,15 +148,20 @@
         const active = app === top();
         const visible = app.state === 'open' && (active || !compact());
         app.frame.classList.toggle('is-active', active);
-        app.frame.hidden = !visible;
         app.task.setAttribute('aria-pressed', active);
         if (visible) {
+          app.frame.hidden = false;
           app.frame.style.zIndex = stack.indexOf(app) + 1;
           layout(app);
         }
         if (visible !== app.visible || (changed === app && reason === 'close')) {
           app.visible = visible;
           app.hooks.onVisibility?.(visible, app === changed ? reason : visible ? 'reveal' : 'cover');
+        }
+        // Let the app read its actual scroll offsets before the frame becomes unmeasurable.
+        if (!visible) {
+          app.resizing = null;
+          app.frame.hidden = true;
         }
       }
       if (top()) revealTask(top().task);
@@ -169,8 +183,65 @@
       layout(app);
     }
 
+    function resize(app, width, height) {
+      const pos = compact() ? app.narrow : app;
+      const {offsetLeft: x, offsetTop: y} = app.frame;
+      // Anchor the top left corner. When space is scarce, the work area wins.
+      pos.x = x;
+      pos.y = y;
+      pos.width = clamp(Math.max(minWidth, width), Math.min(area.clientWidth - x, availableWidth(area.clientWidth, app)));
+      pos.height = clamp(Math.max(minHeight, height), area.clientHeight - y);
+      layout(app);
+    }
+
+    // Raising a background window by its frame does not go through the taskbar open path.
+    function focusForDrag(app, event) {
+      event.preventDefault();
+      if (!app.content.contains(document.activeElement)) focus(app);
+    }
+
+    function addResizeHandle(app) {
+      const frame = app.frame;
+      frame.classList.add('is-resizable');
+      const grip = app.grip = element(frame, 'button', 'rui-resize');
+      grip.type = 'button';
+      grip.title = t('resize');
+      grip.setAttribute('aria-label', grip.title);
+      listen(grip, 'pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0 || app.max) return;
+        focusForDrag(app, event);
+        const rect = frame.getBoundingClientRect();
+        app.resizing = {id: event.pointerId, x: event.clientX, y: event.clientY,
+          width: frame.offsetWidth, height: frame.offsetHeight,
+          scaleX: frame.offsetWidth / rect.width, scaleY: frame.offsetHeight / rect.height};
+        grip.setPointerCapture(event.pointerId);
+      });
+      listen(grip, 'pointermove', event => {
+        const drag = app.resizing;
+        if (drag?.id !== event.pointerId) return;
+        resize(app, drag.width + (event.clientX - drag.x) * drag.scaleX,
+          drag.height + (event.clientY - drag.y) * drag.scaleY);
+      });
+      listen(grip, 'lostpointercapture', () => { app.resizing = null; });
+      listen(grip, 'keydown', event => {
+        if (app.max || event.defaultPrevented || event.isComposing || event.shiftKey ||
+            event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          focus(app, false);
+          return;
+        }
+        const step = steps[event.key];
+        if (!step) return;
+        event.preventDefault();
+        resize(app, frame.offsetWidth + step[0], frame.offsetHeight + step[1]);
+      });
+    }
+
     function maximize(app) {
       app.max = !app.max;
+      app.resizing = null;
+      if (app.grip) app.grip.hidden = app.max;
       app.frame.classList.toggle('is-maximized', app.max);
       app.zoom.title = t(app.max ? 'restore' : 'maximize');
       app.zoom.setAttribute('aria-label', app.zoom.title);
@@ -197,7 +268,8 @@
       control('minimize', t('minimize'), () => desk.minimize(app.id));
       app.zoom = control('maximize', t('maximize'), () => maximize(app));
       control('close', t('close'), () => desk.close(app.id));
-      const content = element(frame, 'div', 'rui-content');
+      const content = app.content = element(frame, 'div', 'rui-content');
+      if (app.resizable) addResizeHandle(app);
       layout(app);
       app.hooks = app.mount(content, desk) || {};
 
@@ -208,7 +280,7 @@
       listen(frame, 'keydown', event => {
         if (event.defaultPrevented || !event.shiftKey || event.ctrlKey || event.altKey || event.metaKey ||
             app.max || event.target.closest('input, textarea, select, [contenteditable]')) return;
-        const step = { ArrowUp: [0,-16], ArrowDown: [0,16], ArrowLeft: [-16,0], ArrowRight: [16,0] }[event.key];
+        const step = steps[event.key];
         if (!step) return;
         move(app, frame.offsetLeft + step[0], frame.offsetTop + step[1]);
         event.preventDefault();
@@ -217,7 +289,9 @@
         if (!event.target.closest('button')) maximize(app);
       });
       listen(title, 'pointerdown', event => {
-        if (event.target.closest('button') || !event.isPrimary || event.button !== 0 || app.max) return;
+        if (event.target.closest('button') || !event.isPrimary || event.button !== 0) return;
+        if (app.resizable) focusForDrag(app, event);
+        if (app.max) return;
         app.drag = { id: event.pointerId, x: event.clientX - frame.offsetLeft, y: event.clientY - frame.offsetTop };
         title.setPointerCapture(event.pointerId);
       });
@@ -296,6 +370,10 @@
         }
         if (!app.frame) continue;
         app.frame.setAttribute('aria-label', app.title);
+        if (app.grip) {
+          app.grip.title = t('resize');
+          app.grip.setAttribute('aria-label', app.grip.title);
+        }
         const bar = app.frame.firstElementChild;
         const title = bar.querySelector('.rui-title');
         title.textContent = title.title = app.title;
@@ -312,7 +390,7 @@
     const resolveText = source => typeof source === 'function' ? source(desk) : source;
     function register({
       id, title, label = title, icon = 'folder', width = 400, height = 300,
-      compactHeight = height, x, y, mount,
+      compactHeight = height, x, y, mount, resizable = false,
     }) {
       if (!id || apps.has(id) || !title || typeof mount !== 'function') {
         throw new Error(t('invalid'));
@@ -331,8 +409,9 @@
         node.dataset.app = id;
         node.title = title;
       }
-      const offset = apps.size === 0 ? -Math.min(220, width / 2) : 96 + (apps.size - 1) * 24;
-      apps.set(id, { id, title, icon, width, height, compactHeight, x, y, offset, mount,
+      // Leave growing room to the right of a resizable window, even when registered last.
+      const offset = apps.size === 0 ? -Math.min(220, width / 2) : resizable ? 48 : 96 + (apps.size - 1) * 24;
+      apps.set(id, { id, title, icon, width, height, compactHeight, x, y, offset, mount, resizable,
         shortcut, entry, task, titleSource, labelSource, narrow: {}, state: 'closed', visible: false });
     }
 

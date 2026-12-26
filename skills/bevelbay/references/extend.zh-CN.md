@@ -36,10 +36,14 @@ desk.register({
 });
 ```
 
-注册一次即可生成桌面图标和开始菜单入口。长标题可另配简短的 `label`。它和 `title` 都可传字符串或接收桌面实例的函数。旧项目若没有 `setLocale`，按原站点语言传入字符串。内置图标名为 `about`、`album`、`start`、`folder`、`notes`、`help`、`speaker` 和 `code`。
+注册一次即可生成桌面图标和开始菜单入口。长标题可另配简短的 `label`。它和 `title` 都可传字符串或接收桌面实例的函数。旧项目若没有 `setLocale`，按原站点语言传入字符串。内置图标名为 `about`、`album`、`start`、`folder`、`inbox`、`notes`、`help`、`speaker` 和 `code`。
+
+[海湾信箱](inbox.zh-CN.md)在注册时设置了 `resizable: true`。拖动右下角手柄可调整窗口大小，也可聚焦手柄后按方向键，每次调整 16 像素。按 Esc 将焦点交还应用。调整时不能越出工作区，空间足够时外框最小为 304 × 220 像素。最大化时手柄隐藏。其他应用可分别按需开启。
 
 ## 状态与生命周期
 
 通过 `desk.open(id)`、`desk.minimize(id)`、`desk.restore(id)` 和 `desk.close(id)` 操作窗口。桌面管理焦点、层级和任务栏。应用管理自身的内容状态。关闭窗口后保留已挂载的内容。`mount` 可返回 `focus()`、`onVisibility(visible, reason)`、`onLocaleChange(locale)` 和 `destroy()`，分别用于焦点、计时器、文字更新和资源释放。
+
+用 `onVisibility` 暂停和恢复工作。避免用隐藏时测得的零值覆盖滚动位置。宿主移除整个桌面时，`desk.destroy()` 会调用各已挂载应用的 `destroy()`。
 
 检查长标题、从另一个入口重复打开和任务栏恢复。双语应用还要在阅读第二篇文章时切换语言，确认所选文章保持不变。

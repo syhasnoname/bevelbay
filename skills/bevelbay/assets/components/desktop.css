@@ -160,6 +160,51 @@
   padding: 0;
 }
 
+/* A status bar can reserve the corner itself and set --rui-resize-gutter to 0px. */
+.rui98 .rui-window.is-resizable {
+  container: rui-frame / size;
+  --rui-resize-size: 24px;
+}
+@media (pointer: coarse) {
+  .rui98 .rui-window.is-resizable { --rui-resize-size: 44px; }
+}
+.rui98 .rui-window.is-resizable.is-maximized { --rui-resize-size: 0px; }
+.rui98 .rui-window.is-resizable > .rui-content {
+  margin-bottom: var(--rui-resize-gutter, var(--rui-resize-size));
+}
+.rui98 .rui-window > .rui-resize {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: var(--rui-resize-size);
+  height: var(--rui-resize-size);
+  cursor: nwse-resize;
+  touch-action: none;
+  user-select: none;
+  appearance: none;
+  background: var(--rui-face, #c0c0c0);
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.rui98 .rui-resize::after {
+  content: "";
+  position: absolute;
+  inset: auto 3px 3px auto;
+  width: 16px;
+  height: 16px;
+  background: repeating-linear-gradient(135deg, transparent 0 2px, white 2px 3px, #808080 3px 5px);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.rui98 .rui-resize:focus-visible { outline: 1px dotted; outline-offset: -2px; }
+@media (forced-colors: active) {
+  .rui98 .rui-resize::after {
+    clip-path: none;
+    border: solid ButtonText;
+    border-width: 0 3px 3px 0;
+  }
+}
+
 /* 任务数较多时只滚动中间一段，保留开始按钮。 */
 .rui98 .rui-taskbar {
   position: relative;
