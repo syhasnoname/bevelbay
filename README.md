@@ -8,6 +8,8 @@
 
 BevelBay is a retro UI design system for the web. With **Teal98**, the first theme, your homepage works like a Windows 98 desktop. Open your bio in one window and a photo album in another, then drag them around or minimize them to the taskbar.
 
+For a Windows XP look, try [CobaltXP](skills/bevelbay/references/cobaltxp.md) on a [settings form](skills/bevelbay/assets/examples/album-settings.html?lang=en). Give it a blue frame and rounded buttons while the rest of the page keeps its own styles.
+
 It’s all plain HTML, CSS, and JavaScript. Borrow the button styles for an existing page, or build a site with your coding assistant and the [BevelBay Skill](skills/bevelbay/SKILL.md).
 
 [Live demo](https://syhasnoname.github.io/bevelbay/?lang=en) · [Downloads](https://github.com/syhasnoname/bevelbay/releases) · [Teal98 guide](docs/teal98.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
@@ -94,7 +96,9 @@ Already using the fixed tasks? [Set aside a fresh task](evals/benchmark/holdout.
 
 ## Version and license
 
-[BevelBay 0.5.0](docs/releases/0.5.0.md#english) adds guidance for small edits and tools to check what moved, what changed and what survived an undo. The benchmark tools come with the source ZIP. If you customized the Skill, follow the upgrade steps before replacing it.
+This checkout contains the [0.6.0-rc.1 internal candidate](docs/releases/0.6.0-rc.1.md#english). The live demo and public downloads are separate. Existing Teal98 pages need no changes. If you edited your copy of the Skill, check the upgrade steps in the candidate notes first.
+
+[BevelBay 0.5.0](docs/releases/0.5.0.md#english) introduced the benchmark tools in the source ZIP.
 
 The [0.4.0 release notes](docs/releases/0.4.0.md) cover offline examples, installation and upgrading a customized 0.3.0 site. For the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
 

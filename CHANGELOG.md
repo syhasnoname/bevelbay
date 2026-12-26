@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.6.0-rc.1 · Internal candidate
+
+- [Try CobaltXP alongside Teal98](docs/releases/0.6.0-rc.1.md#english). This candidate brings together three offline examples and guidance for restyling a single form, handling layout constraints and undoing one edit at a time.
+
 ### 0.6.0-alpha.4
 
 - [Handle layout constraints](docs/releases/0.6.0-alpha.4.md#english). The Skill explains when to flag a conflict, how to keep a layout adjustment local and how to undo it separately from a wording change.
@@ -155,6 +159,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.6.0-rc.1 · 内部候选版
+
+- [在同一页试用 CobaltXP 和 Teal98](docs/releases/0.6.0-rc.1.md#简体中文)。候选版收录三个离线示例，双语指引涵盖单个表单换肤、布局冲突处理和逐项撤回。
 
 ### 0.6.0-alpha.4
 

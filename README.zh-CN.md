@@ -8,6 +8,8 @@
 
 BevelBay 是一套复古网页设计系统。它的第一款主题 **Teal98** 能把个人主页变成 Windows 98 风格的桌面。「关于我」和「夏日相册」各有一扇窗口，可以随手拖到一边，也可以最小化到任务栏。
 
+喜欢 Windows XP 的蓝色边框和圆角按钮？试试给[相册设置表单](skills/bevelbay/assets/examples/album-settings.html?lang=zh-CN)换上 [CobaltXP](skills/bevelbay/references/cobaltxp.zh-CN.md)，页面其他地方照旧。
+
 组件用原生 HTML、CSS 和 JavaScript 写成。给现有网页添几个立体按钮，单用 CSS 就够了。也可以把 [BevelBay Skill](skills/bevelbay/SKILL.md) 交给编程助手，让它帮你搭个完整的主页。
 
 [在线演示](https://syhasnoname.github.io/bevelbay/?lang=zh-CN) · [下载](https://github.com/syhasnoname/bevelbay/releases) · [Teal98 使用指南](docs/teal98.zh-CN.md) · [版本记录](CHANGELOG.md) · [参与开发](CONTRIBUTING.zh-CN.md) · [MIT](LICENSE)
@@ -94,7 +96,9 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 
 ## 版本与许可
 
-[BevelBay 0.5.0](docs/releases/0.5.0.md#简体中文) 更新了局部修改指引。用源码 ZIP 中的评测工具，可以检查相邻控件有没有移位、哪些内容被改动，以及撤回后保留了什么。如果改过 Skill，替换前请先阅读升级步骤。
+当前源码为 [0.6.0-rc.1 内部候选版](docs/releases/0.6.0-rc.1.md#简体中文)。在线演示和公开下载仍沿用原有版本。已有的 Teal98 页面无需改动。若自行改过 Skill，请先阅读候选版说明中的升级步骤。
+
+从 [BevelBay 0.5.0](docs/releases/0.5.0.md#简体中文) 起，源码 ZIP 中还提供了评测工具。
 
 [0.4.0 发行说明](docs/releases/0.4.0.md#简体中文)介绍了离线示例、安装方法和已有定制的 0.3.0 站点如何升级。用过早期 Retro UI 预览版的用户可以参考[迁移说明](docs/teal98.zh-CN.md#从早期预览迁移)。
 
