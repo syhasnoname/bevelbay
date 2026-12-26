@@ -96,7 +96,7 @@ Already using the fixed tasks? [Set aside a fresh task](evals/benchmark/holdout.
 
 ## Version and license
 
-This checkout contains the [0.6.0-rc.1 internal candidate](docs/releases/0.6.0-rc.1.md#english). The live demo and public downloads are separate. Existing Teal98 pages need no changes. If you edited your copy of the Skill, check the upgrade steps in the candidate notes first.
+[BevelBay 0.6.0](docs/releases/0.6.0.md#english) adds CobaltXP for forms and small tools. Existing Teal98 pages need no changes. If you customized your Skill, follow the upgrade steps in the release notes to keep your edits.
 
 [BevelBay 0.5.0](docs/releases/0.5.0.md#english) introduced the benchmark tools in the source ZIP.
 

@@ -96,7 +96,7 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 
 ## 版本与许可
 
-当前源码为 [0.6.0-rc.1 内部候选版](docs/releases/0.6.0-rc.1.md#简体中文)。在线演示和公开下载仍沿用原有版本。已有的 Teal98 页面无需改动。若自行改过 Skill，请先阅读候选版说明中的升级步骤。
+[BevelBay 0.6.0](docs/releases/0.6.0.md#简体中文) 新增 CobaltXP，适合表单和小工具。已有的 Teal98 页面无需改动。如果改过 Skill，请按发行说明中的升级步骤保留手改。
 
 从 [BevelBay 0.5.0](docs/releases/0.5.0.md#简体中文) 起，源码 ZIP 中还提供了评测工具。
 

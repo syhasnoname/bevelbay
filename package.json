@@ -1,6 +1,6 @@
 {
   "name": "bevelbay",
-  "version": "0.6.0-rc.1",
+  "version": "0.6.0",
   "private": true,
   "license": "MIT",
   "description": "Retro UI design system for AI coding assistants, featuring Teal98 and CobaltXP",

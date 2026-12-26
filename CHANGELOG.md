@@ -4,6 +4,11 @@
 
 ## English
 
+### 0.6.0
+
+- [Use CobaltXP on a form or a small tool](docs/releases/0.6.0.md#english). Try switching one album between themes while the other stays in Teal98. Each keeps its own draft, errors and saved settings.
+- The Skill explains how to choose a theme, handle missing styles and undo one change without losing later edits. If a longer label won’t fit, your assistant can ask which constraint to relax before adjusting the layout.
+
 ### 0.6.0-rc.1 · Internal candidate
 
 - [Try CobaltXP alongside Teal98](docs/releases/0.6.0-rc.1.md#english). This candidate brings together three offline examples and guidance for restyling a single form, handling layout constraints and undoing one edit at a time.
@@ -159,6 +164,11 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.6.0
+
+- [给表单或小工具换上 CobaltXP](docs/releases/0.6.0.md#简体中文)。在双相册示例中，个人相册可以切换主题，共享相册沿用 Teal98。两边各自保留草稿、报错和已保存的设置。
+- Skill 补充了主题选择、样式缺失和单独撤回一次修改的指引。遇到放不下的长文案时，助手会先确认可以放宽哪项限制，再调整布局。
 
 ### 0.6.0-rc.1 · 内部候选版
 
