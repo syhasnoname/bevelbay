@@ -67,6 +67,6 @@ For checkboxes, radio buttons, select menus, progress bars, and fieldsets, load 
 
 ## Version and license
 
-This is the [0.2.0-rc.1 release candidate](docs/releases/0.2.0-rc.1.md). For this exact version, use the examples in the source archive. The [previous public preview](https://github.com/syhasnoname/bevelbay/releases/tag/v0.1.0-rc.3) predates the bookmark manager and photo caption editor. If you used the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
+See the [BevelBay 0.2.0 release notes](docs/releases/0.2.0.md) for downloads and upgrade steps. If you already use 0.2.0-rc.1, you can keep your Skill and site files. For the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
 
 The [MIT license](LICENSE) covers the code, documentation, and original artwork. Copyright (c) 2026 BevelBay contributors.

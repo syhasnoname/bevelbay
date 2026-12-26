@@ -4,6 +4,11 @@
 
 ## English
 
+### 0.2.0
+
+- Build a searchable tool with a single-selection list and a confirmation dialog, or give just one form on an existing page the Teal98 look. The [release notes](docs/releases/0.2.0.md) walk through both examples.
+- The Skill and demo site are unchanged from 0.2.0-rc.1. The source archive includes the new version number and updated documentation.
+
 ### 0.2.0-rc.1 · Release candidate
 
 - Build a standalone tool with a single-selection list, a confirmation dialog and a status bar. Try the bookmark manager to see how selection follows a record through a search.
@@ -60,6 +65,11 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.2.0
+
+- 用单选列表和确认框搭建可搜索的小工具，或只给现有页面中的一张表单换上 Teal98 外观。[发布说明](docs/releases/0.2.0.md#简体中文)里有两个示例的试用步骤。
+- Skill 和演示站与 0.2.0-rc.1 完全一致。源码包更新了版本号和文档。
 
 ### 0.2.0-rc.1 · 候选版
 
