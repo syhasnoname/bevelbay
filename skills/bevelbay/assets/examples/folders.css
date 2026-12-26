@@ -1,0 +1,104 @@
+/* Page layout only. The tree can also run in a plain .rui98 container. */
+body.rui98 {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  background: var(--rui-desk);
+}
+.rui98 .albums {
+  width: min(852px, 100% - 16px);
+  margin: 8px auto;
+  padding: 4px;
+  overflow-wrap: anywhere;
+}
+.albums:has(+ dialog[open]) .rui-tool-title { background: var(--rui-title-inactive-bg); }
+.albums #language, .rui98 #close {
+  min-width: 30px;
+  padding: 3px 6px;
+  font-weight: bold;
+}
+.albums .location {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 7px;
+}
+.location svg { flex: none; }
+.albums .workspace {
+  display: grid;
+  grid-template-columns: max(184px, 29%) minmax(0, 1fr);
+  gap: 8px;
+  margin: 10px 6px 6px;
+}
+.workspace section { display: flex; flex-direction: column; min-width: 0; }
+.workspace h2, dialog h2 {
+  font: bold 14px/20px var(--rui-font);
+  margin: 0 0 5px;
+}
+.albums #folders { flex: 1; min-height: 0; max-height: none; }
+/* Let the preview set the pane height. Expanding another year only scrolls the tree. */
+@media (min-width: 640px) {
+  .workspace section:first-child { contain: size; }
+}
+.albums #preview {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+  place-items: center;
+  aspect-ratio: 1.94;
+  padding: 9px;
+  background: var(--rui-shadow);
+  text-align: center;
+}
+.albums #preview:not(:has(canvas)) { background: var(--rui-white); }
+canvas {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  image-rendering: pixelated;
+}
+#preview canvas {
+  height: 100%;
+  object-fit: contain;
+  border: 5px solid var(--rui-white);
+  background: var(--rui-white);
+}
+.caption {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.caption #filename { padding-left: 3px; font-weight: bold; }
+.caption #open { min-width: 84px; }
+.albums #tip { flex: 1; }
+.rui98 dialog.rui-panel {
+  padding: 4px;
+  width: min(990px, 100% - 20px);
+  max-width: none;
+  max-height: calc(100% - 20px);
+}
+dialog::backdrop { background: rgb(0 0 0 / 23%); }
+dialog h2 { flex: 1; margin: 0; }
+#print { margin-top: 4px; }
+@media (max-width: 639px), (pointer:coarse) {
+  .albums .rui-btn, .rui98 #close, .albums #language { min-height: 44px; min-width: 44px; }
+}
+@media (max-width: 639px) {
+  .albums .workspace { grid-template-columns: minmax(0,1fr); margin: 6px 3px; gap: 6px; }
+  .albums #folders { flex: none; height: clamp(144px, 26svh, 228px); }
+  .albums .rui-action-row { padding: 4px 3px; gap: 4px; }
+  .albums .location { padding: 5px 7px; }
+  .albums .location svg, .albums #address { display: none; }
+  .albums #preview { padding: 5px; }
+  #preview canvas { border-width: 2px; }
+  .workspace h2 { margin-bottom: 3px; }
+  .caption { margin-top: 3px; }
+  #count { display: none; }
+}

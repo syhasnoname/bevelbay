@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#008080">
+  <title>Photo Desk · Teal98</title>
+  <link rel="stylesheet" href="../themes/teal98/theme.css">
+  <link rel="stylesheet" href="../themes/teal98/tools.css">
+  <link rel="stylesheet" href="../themes/teal98/menubar.css">
+  <link rel="stylesheet" href="../themes/teal98/toolbar.css">
+  <link rel="stylesheet" href="../themes/teal98/collections.css">
+  <link rel="stylesheet" href="commands.css">
+  <script defer src="../themes/teal98/icons.js"></script>
+  <script defer src="../locales/language.js"></script>
+  <script defer src="../components/menubar.js"></script>
+  <script defer src="../components/toolbar.js"></script>
+  <script defer src="../components/list.js"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="commands.js"></script>
+</head>
+<body class="rui98">
+  <main class="rui-panel desk">
+    <header class="rui-tool-title">
+      <h1><span data-copy="title"></span></h1>
+      <button type="button" class="rui-btn" id="language"></button>
+    </header>
+    <div class="rui-menubar" aria-label="Photo menu">
+      <div class="rui-menu-group">
+        <button type="button" data-copy="file"></button>
+        <div class="rui-menu" hidden>
+          <button type="button" data-command="open" data-copy="open"></button>
+          <button type="button" data-command="info" data-copy="info"></button>
+        </div>
+      </div>
+      <div class="rui-menu-group">
+        <button type="button" data-copy="view"></button>
+        <div class="rui-menu" hidden>
+          <button type="button" data-command="prev" data-copy="prev"></button>
+          <button type="button" data-command="next" data-copy="next"></button>
+        </div>
+      </div>
+      <div class="rui-menu-group">
+        <button type="button" data-copy="help"></button>
+        <div class="rui-menu" hidden>
+          <button type="button" data-command="keys" data-copy="keys"></button>
+        </div>
+      </div>
+    </div>
+    <div class="rui-toolbar" aria-label="Photo tools">
+      <button type="button" class="rui-btn" data-command="prev"><span data-copy="prev"></span></button>
+      <button type="button" class="rui-btn" data-command="next"><span data-copy="next"></span></button>
+      <button type="button" class="rui-btn" data-command="open"><span data-copy="open"></span></button>
+    </div>
+    <div class="panes">
+      <section>
+        <h2 id="folder"><span data-copy="folder"></span></h2>
+        <div id="photos" aria-labelledby="folder"></div>
+      </section>
+      <figure>
+        <figcaption id="filename"></figcaption>
+        <div class="rui-well print" id="preview"></div>
+      </figure>
+    </div>
+    <footer class="rui-statusbar">
+      <output id="position" class="rui-status-cell"></output>
+      <span class="rui-status-cell" data-copy="tip"></span>
+      <span class="rui-status-cell">320 × 154</span>
+    </footer>
+  </main>
+  <dialog class="rui-panel" aria-labelledby="heading">
+    <div class="rui-tool-title">
+      <h2 id="heading"></h2>
+      <button type="button" class="rui-btn" id="close" autofocus>×</button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>

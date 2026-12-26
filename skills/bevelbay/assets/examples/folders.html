@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#008080">
+  <title>Album Folders · Teal98</title>
+  <link rel="stylesheet" href="../themes/teal98/theme.css">
+  <link rel="stylesheet" href="../themes/teal98/tools.css">
+  <link rel="stylesheet" href="../themes/teal98/tree.css">
+  <link rel="stylesheet" href="folders.css">
+  <script defer src="../locales/language.js"></script>
+  <script defer src="../themes/teal98/icons.js"></script>
+  <script defer src="../components/tree.js"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="folders.js"></script>
+</head>
+<body class="rui98">
+  <main class="rui-panel albums">
+    <header class="rui-tool-title">
+      <h1><span data-copy="title"></span></h1>
+      <button class="rui-btn" type="button" id="language"></button>
+    </header>
+    <div class="rui-action-row">
+      <span id="address" data-copy="address"></span>
+      <div class="rui-well location">
+        <output id="path" aria-labelledby="address"></output>
+      </div>
+      <button class="rui-btn" type="button" id="locate" data-copy="locate"></button>
+    </div>
+    <div class="workspace">
+      <section>
+        <h2 id="folder-title" data-copy="folders"></h2>
+        <div id="folders" aria-labelledby="folder-title" aria-describedby="tip"></div>
+      </section>
+      <section>
+        <h2 id="preview-title" data-copy="preview"></h2>
+        <div id="preview" class="rui-well" aria-labelledby="preview-title"></div>
+        <div class="caption">
+          <span id="filename"></span>
+          <button class="rui-btn" type="button" id="open" data-copy="open" disabled></button>
+        </div>
+      </section>
+    </div>
+    <footer class="rui-statusbar">
+      <span class="rui-status-cell" data-copy="tip" id="tip"></span>
+      <span class="rui-status-cell" id="count"></span>
+    </footer>
+  </main>
+  <dialog class="rui-panel" aria-labelledby="name">
+    <div class="rui-tool-title">
+      <h2 id="name"></h2>
+      <button class="rui-btn" type="button" id="close" autofocus>×</button>
+    </div>
+    <div id="print"></div>
+  </dialog>
+</body>
+</html>

@@ -22,7 +22,7 @@
 .rui98 .rui-guide nav { display: flex; flex: none; flex-wrap: wrap; gap: 1px; }
 .rui98 .rui-guide nav button {
   min-width: max-content;
-  padding: 0 10px;
+  padding: 0 7px;
   height: 30px;
   font-size: 13px;
 }
@@ -65,6 +65,14 @@
 .rui-guide .rui-sample .rui-group label { gap: 1px; flex-wrap: nowrap; }
 .rui-guide .rui-sample a { font: 13px/20px var(--rui-font); color: #000080; }
 .rui-guide .rui-sample .rui-list { width: 100%; }
+.rui-guide .rui-sample .rui-tree { width: 100%; height: 136px; }
+@media (max-height: 620px) {
+  .rui-guide .rui-sample .rui-tree { height: 94px; }
+}
+.rui-guide .rui-sample .rui98:has(.rui-toolbar) { width: 100%; }
+.rui-guide .rui-sample .rui-toolbar { flex: 1; }
+.rui-guide .rui-sample #zoom { width: 5ch; text-align: right; }
+.rui-guide .rui-sample .rui-toolbar button { padding-inline: 9px; }
 .rui98 .rui-guide textarea {
   display: block;
   resize: none;
