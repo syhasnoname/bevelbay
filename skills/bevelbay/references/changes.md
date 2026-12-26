@@ -2,13 +2,14 @@
 
 [简体中文](changes.zh-CN.md)
 
-Reread the current files before each change. Compare the result with the files as you found them this time, including the user's manual edits.
+Reread the current files before each change, including manual edits. Keep a separate diff for each request, including any new files.
 
 ## Choose the scope
 
 - **Wording only.** Locate the control and locale in the template or message catalog. Check which controls share the string. Replace only the requested literal, preserving keys, IDs, other languages, markup and surrounding whitespace. Check the text after a redraw and verify the exact diff. Stop here.
-- **New page.** Combine only the components needed for the requested interactions. Use the [file manager example](files.md) for the full in-memory browsing and preview flow. A standalone page needs no desktop.
+- **New page.** Start with the user's data and actions. For continuous reading, combine a [list and reading pane](reading.md). Add a tree only for expandable groups. Use the [file manager example](files.md) for browsing and previewing files. A standalone page needs no desktop.
 - **Existing page.** Find the target instance, its renderer, mount point, data source and handlers. Connect the requested component through the host's existing slots and callbacks. Preserve layout, filters, selection and translations. Reuse loaded resources. Add only missing local files for this change. Leave the rest of the example out.
+- **Undo one request.** Compare that request's diff with the current files. Reverse only its effects, down to individual fields or calls on a shared line. Preserve later edits and files still in use. If the same value was edited again and the intended result is unclear, clarify just that conflict. Compare with the version before that request to verify what remains.
 
 ## Connect to the host
 
