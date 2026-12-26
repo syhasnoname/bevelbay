@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.7.0-alpha.4 · Internal evaluation
+
+- [Try a selective undo](docs/releases/0.7.0-alpha.4.md#english) after editing a dialog and its translations. This checkpoint uses the same Skill and runtime files as alpha.3.
+
 ### 0.7.0-alpha.3 · Internal preview
 
 - [Restyle one bookmark manager on a shared page](docs/releases/0.7.0-alpha.3.md#english). The Skill explains how to identify its dialog, protect nearby controls and undo the theme change after a manual edit. The source archive includes a two-instance test page.
@@ -177,6 +181,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.7.0-alpha.4 · 内部评测
+
+- 修改确认框和译文后，试试[只撤回其中一步](docs/releases/0.7.0-alpha.4.md#简体中文)。本轮沿用 alpha.3 的 Skill 和运行文件。
 
 ### 0.7.0-alpha.3 · 内部预览
 
