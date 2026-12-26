@@ -1,0 +1,14 @@
+/* The panel frames the two bars. Only the content needs an inset. */
+#album-settings { padding: 0; }
+#album-settings .rui-tool-title { margin: 0; gap: 6px; }
+#album-settings .tool-body:where(:not([hidden])) {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 16px 16px 12px;
+}
+#album-settings .actions { justify-self: end; max-width: 100%; }
+
+@media (pointer: coarse), (max-width: 480px) {
+  #album-settings .tool-body { padding: 12px; }
+}

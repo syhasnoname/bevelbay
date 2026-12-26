@@ -1,0 +1,62 @@
+/* CobaltXP · optional title and status bar. Load after theme.css. */
+.rui-theme-cobaltxp :is(.rui-tool-title, .rui-statusbar):where(:not([hidden])) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rui-theme-cobaltxp .rui-tool-title {
+  margin: 0;
+  gap: 6px;
+  padding: 2px 6px 2px 8px;
+  min-height: 34px;
+  color: white;
+  font: bold 14px/20px var(--rui-font);
+  text-shadow: 1px 1px #003183;
+  background: linear-gradient(#0054d5, #075fd8, #0048bf);
+  border-bottom: 1px solid #003897;
+}
+.rui-theme-cobaltxp .rui-tool-title > h1 {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+.rui-theme-cobaltxp .rui-tool-title > :is(svg, img, button) { flex: none; }
+.rui-theme-cobaltxp .rui-tool-title > button { text-shadow: none; }
+
+.rui-theme-cobaltxp .rui-statusbar {
+  flex-wrap: wrap;
+  min-height: 24px;
+  background: var(--rui-face);
+  color: var(--rui-text);
+  border-top: 1px solid #b6b29e;
+  box-shadow: inset 0 1px #fff;
+  font: 400 13px/18px var(--rui-font);
+}
+.rui-theme-cobaltxp .rui-statusbar > .rui-status-cell {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 3px 7px 2px;
+}
+.rui-theme-cobaltxp .rui-statusbar > .rui-status-cell:not([hidden]) ~ .rui-status-cell {
+  border-inline-start: 1px solid #b6b29e;
+}
+
+@media (pointer: coarse), (max-width: 480px) {
+  .rui-theme-cobaltxp .rui-tool-title { min-height: 50px; }
+}
+@media (forced-colors: active) {
+  .rui-theme-cobaltxp .rui-tool-title {
+    color: CanvasText;
+    background: Canvas;
+    text-shadow: none;
+    border-color: CanvasText;
+  }
+  .rui-theme-cobaltxp .rui-statusbar { border-color: CanvasText; }
+}

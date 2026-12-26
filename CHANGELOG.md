@@ -4,6 +4,11 @@
 
 ## English
 
+### 0.6.0-alpha.2
+
+- [Try two themes on one page](docs/releases/0.6.0-alpha.2.md#english). Switch the personal album between CobaltXP and Teal98 while you edit. The shared album stays in Teal98 and keeps its own saved settings.
+- The standalone CobaltXP tool adds a title bar and a status bar. The smaller form still works without either.
+
 ### 0.6.0-alpha.1
 
 - [Try CobaltXP](docs/releases/0.6.0-alpha.1.md#english) on a standalone album settings form. Its panel, text input, buttons, feedback and native checkbox work without desktop scripts. Existing Teal98 pages keep their styles.
@@ -142,6 +147,11 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.6.0-alpha.2
+
+- [在同一页体验两款主题](docs/releases/0.6.0-alpha.2.md#简体中文)。编辑个人相册时，可以在 CobaltXP 和 Teal98 之间切换。共享相册保持 Teal98 外观，单独保存和还原。
+- CobaltXP 相册小工具新增标题栏和状态栏。只需要表单时，仍可单独使用基础控件。
 
 ### 0.6.0-alpha.1
 

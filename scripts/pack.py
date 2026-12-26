@@ -51,7 +51,9 @@ def skill_files():
         if name not in files:
             raise FileNotFoundError(name)
     for name in ["themes/teal98/theme.css", "themes/teal98/forms.css", "themes/teal98/icons.js",
-                 "themes/cobaltxp/theme.css", "themes/cobaltxp/forms.css",
+                 "themes/cobaltxp/theme.css", "themes/cobaltxp/forms.css", "themes/cobaltxp/tools.css",
+                 "examples/album-tool.html", "examples/album-tool.css",
+                 "examples/album-pair.html", "examples/album-pair.css", "examples/album-pair.js",
                  "examples/album-settings.html", "examples/album-settings.js",
                  "examples/album-settings.css", "examples/album-meadow.js",
                  "themes/teal98/tools.css", "themes/teal98/collections.css",

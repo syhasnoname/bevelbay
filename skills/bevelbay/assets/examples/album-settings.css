@@ -8,7 +8,7 @@ canvas[data-meadow] {
   object-fit: cover;
   pointer-events: none;
 }
-main {
+main:where(:not([hidden])) {
   position: relative;
   display: flex;
   box-sizing: border-box;
@@ -29,7 +29,7 @@ main {
   margin: auto;
   overflow-wrap: anywhere;
 }
-#album-settings header {
+#album-settings header:where(:not([hidden])) {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -54,7 +54,8 @@ main {
   min-height: 32px;
   margin-block: 8px 12px;
 }
-#album-settings footer, #album-settings .actions {
+#album-settings footer:where(:not([hidden])),
+#album-settings .actions:where(:not([hidden])) {
   display: flex;
   align-items: center;
   justify-content: flex-end;
