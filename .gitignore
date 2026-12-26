@@ -81,3 +81,11 @@ test-results/
 !/evals/benchmark/test_holdout.py
 !/evals/benchmark/holdout.md
 !/evals/benchmark/holdout.zh-CN.md
+!/evals/benchmark/layout.cjs
+!/evals/benchmark/test_layout.cjs
+!/evals/benchmark/layout.md
+!/evals/benchmark/layout.zh-CN.md
+!/evals/benchmark/paired.py
+!/evals/benchmark/test_paired.py
+!/evals/benchmark/paired.md
+!/evals/benchmark/paired.zh-CN.md

@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.5.0-alpha.5
+
+- [Check neighboring controls](docs/releases/0.5.0-alpha.5.md#english) when editing an existing page. The source ZIP includes tools to compare bounds and review paired first drafts.
+
 ### 0.5.0-alpha.4
 
 - [Run a holdout evaluation](evals/benchmark/holdout.md) with tasks your assistant hasn’t seen. Check the recorded attempts against a plan and export counts by task without names, prompts or file paths. The Skill and demo still match 0.4.0.
@@ -123,6 +127,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.5.0-alpha.5
+
+- [局部修改指引](docs/releases/0.5.0-alpha.5.md#简体中文)增加了周边布局检查。源码包提供位置和尺寸对照工具，还能逐题比较新旧版首稿。
 
 ### 0.5.0-alpha.4
 

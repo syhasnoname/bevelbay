@@ -53,8 +53,15 @@ async function main() {
     for (const file of ['SKILL.md', ...fs.readdirSync(path.join(root,'references')).map(f => 'references/' + f)]) {
       const source = fs.readFileSync(path.join(root, file), 'utf8');
       for (const link of source.matchAll(/\]\(([^)]+)\)/g)) {
-        const dest = path.resolve(root, path.dirname(file), link[1]);
+        const [name, fragment] = link[1].split('#', 2);
+        const dest = name ? path.resolve(root, path.dirname(file), decodeURIComponent(name)) : path.join(root, file);
         assert(dest.startsWith(root + path.sep) && fs.statSync(dest).isFile(), link[1]);
+        if (fragment && dest.endsWith('.md')) {
+          const page = fs.readFileSync(dest, 'utf8');
+          const headings = Array.from(page.matchAll(/^#+ (.+)$/gm), ([, title]) =>
+            title.toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu, '').replaceAll(' ', '-'));
+          assert(headings.includes(decodeURIComponent(fragment)), link[1]);
+        }
       }
     }
     const browser = await launch();

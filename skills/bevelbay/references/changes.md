@@ -11,6 +11,14 @@ Reread the current files before each change, including manual edits. Keep a sepa
 - **Existing page.** Find the target instance, its renderer, mount point, data source and handlers. Connect the requested component through the host's existing slots and callbacks. Preserve layout, filters, selection and translations. Reuse loaded resources. Add only missing local files for this change. Leave the rest of the example out.
 - **Undo one request.** Compare that request's diff with the current files. Reverse only its effects, down to individual fields or calls on a shared line. Preserve later edits and files still in use. If the same value was edited again and the intended result is unclear, clarify just that conflict. Compare with the version before that request to verify what remains.
 
+## Keep neighbors in place
+
+1. **Before editing**, identify what must keep its position and size, including the next row. Once fonts and styles load, record `x`, `y`, `width` and `height` from `getBoundingClientRect()` for those elements and the target. Note how much space the host allows in each state.
+2. **Fit the target.** Trace the winning host and component rules. Check `box-sizing`, minimum sizes, line height and alignment. A border box includes padding and borders. Account separately for margins and gaps. Adjust spacing only on this instance. Keep touch targets and focus indicators intact.
+3. **Compare like states** before and after in the same browser, at matching viewport and container widths, language, data and pointer type. Try long labels, selection and disabled states. Check for extra lines, clipped content, new scrollbars and movement of the recorded elements.
+
+Without a browser, use the active CSS rules to estimate both dimensions. For a single flex row, subtract the other items' outer widths and gaps from the container's content width. If the target wraps, include the extra lines in the height estimate. Report assumptions, any space conflict and which checks remain untested.
+
 ## Connect to the host
 
 1. Keep one source of state per instance. [Tree](tree.md) navigation moves the cursor. Change the displayed records only after the host accepts the request. Keep the [list](collections.md) selection by stable ID across reordering or translation. Refresh dependent text and actions even when that ID stays the same.

@@ -78,4 +78,6 @@ python3 evals/benchmark/test_score.py -v
 
 用[港口取件台](harbor.zh-CN.md)检查一次局部改造能否经受 Vite 构建、反复开关面板和两次单独撤回。
 
+只改一个控件时，试试[对照周边布局](layout.zh-CN.md)。也可以给两个版本相同的请求，[逐对查看首稿](paired.zh-CN.md)。
+
 熟悉固定题后，可以[留一组新题](holdout.zh-CN.md)，先核对试次是否符合计划，再分享各题的统计结果。

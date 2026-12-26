@@ -15,7 +15,9 @@ Reread the current source on every request, including manual edits since the las
 
 ## Choose the smallest change
 
-When combining components, extending a page or undoing one change, start with [Building and updating a page](references/changes.md) or [新建与续改页面](references/changes.zh-CN.md). Track each request's diff separately so later edits survive a partial undo.
+For local UI changes, first mark which elements beside and below the target must stay put. Record their bounds and the target's available width and height. Check the host and component box models, including minimum sizes, padding, gaps and wrapping. Adjust only that instance. Preserve manual edits, focus, disabled behavior and touch targets. Compare bounds and overflow under the same conditions, widths and states. Without a browser, estimate from the CSS and report what remains untested.
+
+For layout checks, component combinations and selective undo, see [Building and updating a page](references/changes.md) or [新建与续改页面](references/changes.zh-CN.md). Track each request's diff separately so later edits survive a partial undo.
 
 | Task | English | 简体中文 |
 | --- | --- | --- |

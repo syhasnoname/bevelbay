@@ -78,4 +78,6 @@ The scorer verifies paths and the package digest. Reviewers must verify the evid
 
 Try [Harbor pickup](harbor.md) to see how a change holds up in a Vite build, after repeated mounts and through two selective undos.
 
+Changing one control? [Check that its neighbors stay put](layout.md). To compare two Skills, [review the same edit in pairs](paired.md).
+
 Already using the fixed tasks? [Set aside a fresh task](holdout.md) and compare the results with your plan before you share any counts.

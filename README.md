@@ -79,6 +79,8 @@ Will your assistant keep your edits when it undoes an earlier change? Try the [m
 
 Try [Harbor pickup](evals/benchmark/harbor.md) to see how a change holds up in a Vite build, after repeated mounts and through two selective undos.
 
+Changing one control? [Check that its neighbors stay put](evals/benchmark/layout.md). To compare two Skills, [review the same edit in pairs](evals/benchmark/paired.md).
+
 Already using the fixed tasks? [Set aside a fresh task](evals/benchmark/holdout.md) and compare the results with your plan before you share any counts.
 
 The [0.4.0 release notes](docs/releases/0.4.0.md) cover offline examples, installation and upgrading a customized 0.3.0 site. For the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).

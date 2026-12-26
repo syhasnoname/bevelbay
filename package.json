@@ -1,12 +1,12 @@
 {
   "name": "bevelbay",
-  "version": "0.5.0-alpha.4",
+  "version": "0.5.0-alpha.5",
   "private": true,
   "license": "MIT",
   "description": "Retro UI design system for AI coding assistants, featuring the Teal98 theme",
   "scripts": {
     "test": "python3 scripts/pack.py --candidate && python3 scripts/check_candidate.py",
-    "test:benchmark": "python3 -B evals/benchmark/test_score.py && python3 -B evals/benchmark/test_mail.py && python3 -B evals/benchmark/test_generation.py && python3 -B evals/benchmark/test_record_apps.py && python3 -B evals/benchmark/test_harbor_rules.py && python3 -B evals/benchmark/test_harbor.py && python3 -B evals/benchmark/test_holdout.py",
+    "test:benchmark": "python3 -B evals/benchmark/test_score.py && python3 -B evals/benchmark/test_mail.py && python3 -B evals/benchmark/test_generation.py && python3 -B evals/benchmark/test_record_apps.py && python3 -B evals/benchmark/test_harbor_rules.py && python3 -B evals/benchmark/test_harbor.py && python3 -B evals/benchmark/test_holdout.py && python3 -B evals/benchmark/test_paired.py && node evals/benchmark/test_layout.cjs",
     "browsers": "playwright-core install chromium firefox webkit"
   },
   "engines": {

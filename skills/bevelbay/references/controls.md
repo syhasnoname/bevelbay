@@ -35,7 +35,7 @@ function favoriteClasses(base, viewId, photoId, target) {
 
 Update the same node when possible. If the host replaces it, preserve the host's focus handling. Remember the focused record ID and action before rendering. Restore focus only if it was lost and the matching control remains available. Leave focus alone if the user moved it.
 
-If positions must stay fixed, compare the control's and its neighbors' bounds before and after at the same width and state. Preserve the host's sizing and spacing locally. Allow long text to wrap without clipping.
+[Check the available space](changes.md#keep-neighbors-in-place) before styling. A button's font, line height, icon gap and baseline can move other controls even when their styles stay the same. Teal98's inset shadows take no layout space. Check actual borders and padding, including in forced colors. Preserve the host's sizing locally and let long text wrap without clipping.
 
 ## Resolve a style conflict locally
 
