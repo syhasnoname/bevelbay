@@ -31,13 +31,13 @@ ENGINE=webkit npm test
 
 `npm test` 先打包并比对文件，再把 Skill 解压到临时项目中测试接口、桌面和表单。脚本还会从源码打开展示页，验证代码复制和窄屏布局。测试页面离线运行。默认使用 Chromium，横滑手势也由该引擎验证。请注明触摸测试使用了模拟环境还是真机。
 
-项目提供了 [GitHub Actions 测试模板](.github/test.yml.example)。如果想在自己的 Fork 上自动运行测试，可将模板移到 `.github/workflows/test.yml`。
+项目提供了 [GitHub Actions 测试模板](.github/test.yml.example)。如果想在自己的 Fork 上自动运行测试，可将模板复制到 `.github/workflows/test.yml`。
 
 ## 生成分发文件
 
 ```sh
 python3 scripts/pack.py --source
-python3 scripts/check_candidate.py --release --files-only
+python3 scripts/verify_release.py --files-only
 ```
 
 第一条命令在 `dist/` 生成三份 ZIP。第二条命令逐一比对压缩包与当前项目文件，并核验发布附件。
@@ -48,7 +48,9 @@ python3 scripts/check_candidate.py --release --files-only
 
 发布附件在 `dist/release/v<version>/`，包含 Skill 包、源码包和 `SHA256SUMS`。在 Linux 上可进入该目录运行 `sha256sum -c SHA256SUMS`。静态站点包单独用于部署。
 
-安装浏览器后运行 `python3 scripts/check_candidate.py --release`，脚本会启动临时本地服务器，在 `/` 和 `/bevelbay/` 两个路径下测试打包后的站点。组件和源码展示页请另行运行 `npm test` 验证。
+安装浏览器后，运行 `python3 scripts/verify_release.py --build` 完成整套发布检查。脚本为每个引擎分别解压源码，验证组件和展示页，再从 `/` 和 `/bevelbay/` 两个路径访问打包后的站点。检查还包括双语文档、许可、本地链接和版本号，以及重建归档与附件的逐字节比对。
+
+检查已有发行包时请省略 `--build`，以免覆盖原件。加 `--files-only` 仅检查文件和重建结果，`--engine firefox` 指定单个浏览器引擎，`--offline` 使用 npm 本地缓存。JSON 报告写入 `dist/checks/`，失败时返回非零退出码。以上命令均不会对外发布。
 
 新增文件时请检查[打包清单](scripts/pack.py)。避免将本机路径、私有配置或旧测试输出放进分发文件。
 

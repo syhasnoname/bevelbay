@@ -31,13 +31,13 @@ The first install downloads dependencies and browsers. For a locally installed P
 
 `npm test` builds and checks the Skill archive, extracts it into a temporary project and tests the APIs, desktop and forms. It also checks the source showcase, including code copying and narrow layouts. Pages run offline. Chromium is the default engine and handles the swipe test. Note whether you used simulated touch or a real device.
 
-The [GitHub Actions workflow](.github/test.yml.example) ships as a template. To run these tests on GitHub in your own fork, move the template to `.github/workflows/test.yml`.
+The [GitHub Actions workflow](.github/test.yml.example) ships as a template. To run these tests on GitHub in your own fork, copy the template to `.github/workflows/test.yml`.
 
 ## Build the archives
 
 ```sh
 python3 scripts/pack.py --source
-python3 scripts/check_candidate.py --release --files-only
+python3 scripts/verify_release.py --files-only
 ```
 
 The first command builds three ZIPs in `dist/`. The second checks their contents against the working tree and verifies the release attachments.
@@ -48,7 +48,9 @@ The first command builds three ZIPs in `dist/`. The second checks their contents
 
 For a release, use the two ZIPs and `SHA256SUMS` in `dist/release/v<version>/`. Run `sha256sum -c SHA256SUMS` from that directory on Linux. Keep the site ZIP separate.
 
-After installing the browsers, run `python3 scripts/check_candidate.py --release` to test the packaged site at both `/` and `/bevelbay/` on a temporary local server. Run `npm test` separately for the components and source showcase.
+For the full release check, install the browsers and run `python3 scripts/verify_release.py --build`. Each engine runs the component and showcase tests from a clean source archive and checks the packaged site at both `/` and `/bevelbay/`. The command also checks the bilingual docs, license, local links and version, then compares the rebuilt archives and attachments byte for byte.
+
+Omit `--build` to check an existing release without replacing it. Use `--files-only` to rebuild and compare without browser tests, `--engine firefox` for one engine, or `--offline` for a cached npm install. Results go to `dist/checks/` as JSON. A failed check exits with a nonzero status. These commands never publish a release.
 
 When adding files, check the [packaging file list](scripts/pack.py). Keep local paths, private configuration and old test output out of distributed files.
 

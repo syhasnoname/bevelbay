@@ -73,16 +73,16 @@ def skill_files():
 
 def public_files(skill):
     # Keep old captures and private coordination files out of the public source archive.
-    workflow = ".github/workflows/test.yml"
-    if not (project / workflow).is_file():
-        workflow = ".github/test.yml.example"
+    workflows = [".github/test.yml.example"]
+    if (project / ".github/workflows/test.yml").is_file():
+        workflows.append(".github/workflows/test.yml")
     files = collect(project, [
         ".gitignore", "LICENSE", "README.md", "README.zh-CN.md", "CONTRIBUTING.md", "CONTRIBUTING.zh-CN.md", "CHANGELOG.md",
         "package.json", "package-lock.json", ".github/ISSUE_TEMPLATE/*.md",
-        ".github/PULL_REQUEST_TEMPLATE.md", workflow,
+        ".github/PULL_REQUEST_TEMPLATE.md", *workflows,
         "docs/teal98.md", "docs/teal98.zh-CN.md", "docs/previews/*.png", "docs/releases/*.md",
         "showcase/*.html", "showcase/*.js",
-        "showcase/*.css", "tests/*.cjs", "scripts/pack.py", "scripts/check_candidate.py",
+        "showcase/*.css", "tests/*.cjs", "scripts/pack.py", "scripts/check_candidate.py", "scripts/verify_release.py",
         "evals/check-delivery.cjs", "evals/fixtures/delivery/index.html",
         "evals/selection/delivery.html.txt",
     ])
