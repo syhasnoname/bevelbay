@@ -23,7 +23,7 @@ BevelBay 是一套复古网页设计系统。它的第一款主题 **Teal98** �
 切回中文，点桌面上的灯塔「组件示例」，选「按钮」。按住「确定」，看看边框怎么凹下去。点「复制代码」获取 HTML。如果浏览器不允许访问剪贴板，手动复制选中的代码即可。配上 [theme.css](skills/bevelbay/assets/themes/teal98/theme.css) 就能在自己的网页里用。
 
 - 在[个人主页的 HTML 文件](skills/bevelbay/assets/examples/index.html)里找到 `BevelBay.createHome`，修改 `name`、`bio` 和 `message`，就能换上你的名字、简介和留言。
-- 试试 [LunaXP 表单](skills/bevelbay/assets/examples/album-settings.html?lang=zh-CN)。给相册改名并保存，再改一次，点「还原」回到刚保存的设置。[样式指南](skills/bevelbay/references/lunaxp.zh-CN.md)介绍了如何单独使用这些控件。
+- 试试 [CobaltXP 表单](skills/bevelbay/assets/examples/album-settings.html?lang=zh-CN)。给相册改名并保存，再改一次，点「还原」回到刚保存的设置。[样式指南](skills/bevelbay/references/cobaltxp.zh-CN.md)介绍了如何单独使用这些控件。
 - 打开[Teal98 相册设置](skills/bevelbay/assets/examples/preferences.html)，选「倒序播放」，再点「开始预览」。设置只保存在当前页，刷新后恢复默认值。
 - 在[照片说明编辑页](skills/bevelbay/assets/examples/states.html)里，只有编辑区用了 Teal98，页面其余部分保留原来的样式。想在自己的网页上试试，可以从[局部换肤指南](skills/bevelbay/references/controls.zh-CN.md)开始。
 - 在[独立书签管理器](skills/bevelbay/assets/examples/bookmarks.html)里搜「字体」，会找到两条同名书签。选中一条，按 **Delete**，确认前可以核对网址。[独立工具与操作确认](skills/bevelbay/references/collections.zh-CN.md)介绍了怎样把这组控件用到自己的应用里。

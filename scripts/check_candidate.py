@@ -26,7 +26,7 @@ def verify(folder, files_only):
                  "test_harbor_rules.py", "test_harbor.py", "test_holdout.py", "test_paired.py"]:
         subprocess.run([sys.executable, "-B", project / "evals/benchmark" / test], check=True)
     for script in ["evals/benchmark/test_layout.cjs", "tests/brand.cjs", "tests/portable.cjs", "tests/locales.cjs", "tests/forms.cjs", "tests/preferences.cjs",
-                   "tests/lunaxp.cjs", "tests/states.cjs", "tests/scope.cjs", "tests/collections.cjs", "tests/tools.cjs", "tests/bookmarks.cjs",
+                   "tests/cobaltxp.cjs", "tests/states.cjs", "tests/scope.cjs", "tests/collections.cjs", "tests/tools.cjs", "tests/bookmarks.cjs",
                    "tests/commands.cjs", "tests/photo-desk.cjs", "tests/tree.cjs", "tests/folders.cjs",
                    "tests/files.cjs", "tests/file-manager.cjs", "tests/mail-search.cjs", "tests/inbox.cjs", "tests/inbox-desktop.cjs",
                    "evals/check-delivery.cjs"]:

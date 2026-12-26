@@ -1,4 +1,4 @@
-// node tests/lunaxp.cjs [path to the extracted bevelbay directory]
+// node tests/cobaltxp.cjs [path to the extracted bevelbay directory]
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const path = require('node:path');
@@ -9,7 +9,7 @@ const root = path.resolve(process.argv[2] || path.join(__dirname, '../skills/bev
 const asset = file => path.join(root, 'assets', file);
 const url = file => pathToFileURL(asset(file)).href;
 const entry = url('examples/album-settings.html');
-const css = ['themes/lunaxp/theme.css', 'themes/lunaxp/forms.css', 'examples/album-settings.css'];
+const css = ['themes/cobaltxp/theme.css', 'themes/cobaltxp/forms.css', 'examples/album-settings.css'];
 const scripts = ['locales/language.js', 'examples/album-settings.js', 'examples/album-meadow.js'];
 const allowed = new Set([entry, ...css.map(url), ...scripts.map(url)]);
 const style = (control, property) => control.evaluate((el, key) => getComputedStyle(el)[key], property);
@@ -33,7 +33,7 @@ async function exercise(browser, lang, width) {
   await page.goto(entry + '?lang=' + lang);
   assert.deepEqual(await page.evaluate(() => [...document.styleSheets].map(s => s.href)), css.map(url));
   assert.deepEqual(await page.evaluate(() => [...document.scripts].map(s => s.src)), scripts.map(url));
-  assert.equal(await page.locator('form.rui-theme-lunaxp.rui-panel').count(), 1);
+  assert.equal(await page.locator('form.rui-theme-cobaltxp.rui-panel').count(), 1);
   assert.equal(await page.locator('.rui98').count(), 0);
   const field = page.locator('#album-name');
   const automatic = page.locator('#automatic');
@@ -127,13 +127,13 @@ async function exercise(browser, lang, width) {
   assert(await automatic.isChecked() && await restore.isDisabled());
   assert.deepEqual(errors, []);
   await page.close();
-  console.log('PASS LunaXP', engine, lang, width);
+  console.log('PASS CobaltXP', engine, lang, width);
 }
 
 async function controls(browser, forced) {
   const page = await browser.newPage({...viewport(1080, 800), forcedColors: forced ? 'active' : 'none'});
   await page.setContent(`<!doctype html><button class="rui-btn" id="outside">Outside</button>
-    <div class="rui-theme-lunaxp"><form class="rui-panel" style="width:320px">
+    <div class="rui-theme-cobaltxp"><form class="rui-panel" style="width:320px">
     <input name="id" class="rui-field" readonly value="A" aria-invalid="true">
     <fieldset disabled><input type="checkbox" checked class="rui-check" name="flag">
     <button class="rui-btn rui-primary">Disabled</button></fieldset>
