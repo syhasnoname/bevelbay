@@ -4,6 +4,12 @@
 
 ## English
 
+### 0.3.0
+
+- Use a menu bar, toolbar or folder tree on its own, or try them together in [File Manager](skills/bevelbay/assets/examples/files.html). Switch languages or move between folders without losing your selection.
+- The Skill includes a [guide to follow-up edits](skills/bevelbay/references/changes.md). Ask for a new control, edit a label by hand, then check that the next change keeps your edit.
+- The Skill and demo are identical to 0.3.0-rc.1. See the [upgrade notes](docs/releases/0.3.0.md).
+
 ### 0.3.0-rc.1 · Release candidate
 
 - Try the menu bar, toolbar and folder tree together in [File Manager](skills/bevelbay/assets/examples/files.html), or add just one to your own page. The [release notes](docs/releases/0.3.0-rc.1.md) cover upgrading from 0.2.0 and asking a coding assistant for a follow-up edit.
@@ -89,6 +95,12 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.3.0
+
+- 菜单栏、工具栏和目录树可以各自使用，也可以在[文件管理器](skills/bevelbay/assets/examples/files.html)里一起试用。切换语言或换个目录再回来，仍能找到上次选中的文件。
+- Skill 增加了[连续修改指南](skills/bevelbay/references/changes.zh-CN.md)。让编程助手加入一个控件，自己改一处文案，再检查下一轮修改有没有保留它。
+- Skill 和演示站与 0.3.0-rc.1 完全相同。详见[升级说明](docs/releases/0.3.0.md#简体中文)。
 
 ### 0.3.0-rc.1 · 候选版
 

@@ -72,8 +72,8 @@ For checkboxes, radio buttons, select menus, progress bars, and fieldsets, load 
 
 ## Version and license
 
-The [live demo](https://syhasnoname.github.io/bevelbay/?lang=en&app=files) runs [0.3.0-rc.1](https://github.com/syhasnoname/bevelbay/releases/tag/v0.3.0-rc.1). See the [release candidate notes](docs/releases/0.3.0-rc.1.md) to try it offline or upgrade from 0.2.0.
+Try [File Manager online](https://syhasnoname.github.io/bevelbay/?lang=en&app=files) or [download BevelBay](https://github.com/syhasnoname/bevelbay/releases). The [0.3.0 release notes](docs/releases/0.3.0.md) explain which archive to use and how to upgrade from 0.2.0.
 
-The latest stable release is [0.2.0](https://github.com/syhasnoname/bevelbay/releases/tag/v0.2.0). See the [0.2.0 release notes](docs/releases/0.2.0.md) for installation instructions. For the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
+If you already use 0.3.0-rc.1, you can keep your Skill and site files. For the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
 
 The [MIT license](LICENSE) covers the code, documentation, and original artwork. Copyright (c) 2026 BevelBay contributors.

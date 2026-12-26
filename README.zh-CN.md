@@ -72,8 +72,8 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 
 ## 版本与许可
 
-[在线演示](https://syhasnoname.github.io/bevelbay/?lang=zh-CN&app=files)使用 [0.3.0-rc.1 候选版](https://github.com/syhasnoname/bevelbay/releases/tag/v0.3.0-rc.1)。离线试用和从 0.2.0 升级的步骤见[候选版说明](docs/releases/0.3.0-rc.1.md#简体中文)。
+[在线试用文件管理器](https://syhasnoname.github.io/bevelbay/?lang=zh-CN&app=files)，或[下载 BevelBay](https://github.com/syhasnoname/bevelbay/releases)。[0.3.0 发布说明](docs/releases/0.3.0.md#简体中文)介绍了如何选择安装包、从 0.2.0 升级。
 
-最新正式版仍是 [0.2.0](https://github.com/syhasnoname/bevelbay/releases/tag/v0.2.0)，安装步骤见[正式版说明](docs/releases/0.2.0.md#简体中文)。用过早期 Retro UI 预览版的用户可以参考[迁移说明](docs/teal98.zh-CN.md#从早期预览迁移)。
+已使用 0.3.0-rc.1 的项目可以保留原来的 Skill 和站点文件。用过早期 Retro UI 预览版的用户可以参考[迁移说明](docs/teal98.zh-CN.md#从早期预览迁移)。
 
 代码、文档和项目原创素材采用 [MIT 许可](LICENSE)。Copyright (c) 2026 BevelBay contributors.
