@@ -10,14 +10,14 @@ import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from time import monotonic
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
-import check_candidate
-import pack
-
-ROOT = pack.project
+ROOT = Path(__file__).resolve().parents[1]
 ENGINES = ("chromium", "firefox", "webkit")
+# Pin the approved MIT terms independently of both distributed license files.
+MIT_TERMS = "fe2a9817987f862eaced948f0468c7f51d2fedfc48c5c505b246a49a3870e9a5"
 
 
 def require(condition, message):
@@ -25,31 +25,36 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def check_docs(public):
+def check_docs(public, version):
     """Check paired guides and the inline links used by the distributed Markdown."""
-    license_text = public["LICENSE"].decode()
-    require(license_text.startswith("MIT License\n") and "BevelBay contributors" in license_text
-            and "Permission is hereby granted" in license_text, "Check the MIT license and attribution")
+    license_text = public["LICENSE"].decode().replace("\r\n", "\n")
+    header = re.match(r"MIT License\s+Copyright \(c\) \d{4} BevelBay contributors\s+", license_text)
+    require(header, "Check the MIT license and attribution")
+    terms = " ".join(license_text[header.end():].split()).encode()
+    require(sha256(terms).hexdigest() == MIT_TERMS, "Incomplete or altered MIT license terms")
     require(json.loads(public["package.json"])["license"] == "MIT", "Unexpected package license")
-    notes = public[f"docs/releases/{pack.version}.md"].decode()
-    require(notes.splitlines()[0] == f"# BevelBay {pack.version}", "Wrong release heading")
-    for name in (f"docs/releases/{pack.version}.md", "CHANGELOG.md"):
+    notes = public[f"docs/releases/{version}.md"].decode()
+    require(notes.splitlines()[:1] == [f"# BevelBay {version}"], "Wrong release heading")
+    for name in (f"docs/releases/{version}.md", "CHANGELOG.md"):
         text = public[name].decode()
         for heading in ("English", "简体中文"):
             start = f"\n## {heading}\n"
             section = text.partition(start)[2].split("\n## ", 1)[0].strip()
             require(section, f"Missing {heading} section in {name}")
             if name == "CHANGELOG.md":
-                require(section.splitlines()[0].split(" · ")[0] == "### " + pack.version,
+                require(section.splitlines()[0].split(" · ")[0] == "### " + version,
                         f"Changelog is out of date in {heading}")
     refs = 0
     for name, data in public.items():
         if not name.endswith(".md"):
             continue
+        text = data.decode()
+        require(text.strip(), f"Empty document: {name}")
         if name.startswith("skills/bevelbay/references/") or name in ("README.md", "CONTRIBUTING.md", "docs/teal98.md"):
             stem = name[:-3].removesuffix(".zh-CN")
             require(stem + ".md" in public and stem + ".zh-CN.md" in public, f"Unpaired guide: {name}")
-        text = data.decode()
+            require(any(line.strip() and not line.startswith("#") for line in text.splitlines()),
+                    f"Empty guide: {name}")
         for raw in re.findall(r'\]\(([^)]+)\)|<img [^>]*?src="([^"]+)"', text):
             href = urlsplit(raw[0] or raw[1])
             if href.scheme or href.netloc:
@@ -68,6 +73,9 @@ def check_docs(public):
 
 
 def validate():
+    import check_candidate
+    import pack
+
     with TemporaryDirectory(prefix="bevelbay-layout-") as folder:
         check_candidate.verify(Path(folder), True)
         check_candidate.verify_release(Path(folder), True)
@@ -77,16 +85,20 @@ def validate():
             ["git", "ls-files", "-co", "--exclude-standard", "-z"], cwd=ROOT
         ).decode().strip("\0").split("\0")
         require(set(paths) == set(public), f"Review the source manifest: {sorted(set(paths) ^ set(public))}")
-    return {"public_files": len(public), "local_links": check_docs(public)}
+    return {"public_files": len(public), "local_links": check_docs(public, pack.version)}
 
 
 def hashes(root):
+    import pack
+
     files = [pack.candidate, pack.source_archive, pack.site_archive, *sorted(pack.release_dir.iterdir())]
     return {str(f.relative_to(ROOT)): sha256((root / f.relative_to(ROOT)).read_bytes()).hexdigest()
             for f in files}
 
 
 def rebuild(temp, approved, engine=None, offline=False):
+    import pack
+
     with ZipFile(pack.source_archive) as archive:
         archive.extractall(temp)
     cwd = temp / pack.stem
@@ -116,12 +128,16 @@ def main():
     parser.add_argument("--offline", action="store_true", help="Use npm's local cache for clean installs")
     args = parser.parse_args()
     scope = "files" if args.files_only else args.engine or "all"
-    report = ROOT / "dist" / "checks" / f"{pack.stem}-{scope}.json"
-    report.parent.mkdir(parents=True, exist_ok=True)
-    results = {"version": pack.version, "scope": scope, "passed": False, "checks": {},
+    started = monotonic()
+    results = {"version": None, "scope": scope, "passed": False, "checks": {},
                "started": datetime.now(timezone.utc).isoformat()}
-    stage = "build"
+    stage = "package version"
     try:
+        version = json.loads((ROOT / "package.json").read_text(encoding="utf8")).get("version")
+        require(isinstance(version, str) and re.fullmatch(r"\d+\.\d+\.\d+(?:-[\w.-]+)?", version),
+                "Missing or invalid version in package.json")
+        results["version"] = version
+        stage = "build"
         if args.build:
             subprocess.run([sys.executable, ROOT / "scripts/pack.py", "--source"], cwd=ROOT, check=True)
         stage = "archives and documentation"
@@ -140,6 +156,9 @@ def main():
         results["failure"] = {"stage": stage, "error": str(exc)}
         print(f"FAIL {stage}: {exc}", file=sys.stderr)
     finally:
+        report = ROOT / "dist" / "checks" / f"bevelbay-{results['version'] or 'unknown'}-{scope}.json"
+        report.parent.mkdir(parents=True, exist_ok=True)
+        results["elapsed_seconds"] = round(monotonic() - started, 3)
         results["finished"] = datetime.now(timezone.utc).isoformat()
         report.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
     print(f"{'PASS' if results['passed'] else 'FAIL'} {scope}: {report}")
