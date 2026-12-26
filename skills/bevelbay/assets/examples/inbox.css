@@ -1,0 +1,186 @@
+html.bb-inbox-host { height: 100%; }
+body.bb-inbox-page {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  margin: 0;
+  height: 100%;
+  min-height: 236px;
+  background: var(--rui-desk);
+}
+.bb-inbox-page .bb-inbox-window {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  width: min(976px, 100% - 16px);
+  height: clamp(220px, 100% - 16px, 448px);
+  padding: 4px;
+  box-shadow: var(--rui-raised), 3px 3px #0004;
+}
+.bb-inbox-page .rui-tool-title { padding: 4px 5px; min-height: 33px; }
+.bb-inbox-page .rui-tool-title h1 { flex-basis: 120px; }
+.bb-inbox-icon { flex: none; width: 24px; height: 20px; }
+.bb-inbox-page #language { min-width: 36px; padding-block: 3px; }
+.bb-inbox-page #inbox { min-width: 0; min-height: 0; }
+
+.rui98 .bb-inbox {
+  container: bb-inbox / size;
+  width: 100%;
+  height: 100%;
+  background: var(--rui-face);
+  color: var(--rui-text);
+  font: 13px/18px var(--rui-font);
+  overflow-wrap: anywhere;
+}
+.bb-inbox .bb-inbox-view {
+  --columns: minmax(0, 1fr);
+  display: grid;
+  grid-template: auto minmax(100px, 1fr) auto / minmax(0, 1fr);
+  box-sizing: border-box;
+  height: 100%;
+  overflow: auto;
+}
+/* Keep the letter measurable while a resize is waiting for the next pane layout. */
+.bb-inbox[data-columns="3"] .bb-inbox-view {
+  --columns: min(184px, 21cqw) min(32cqw, clamp(256px, 23cqw + 53px, 320px)) minmax(0, 1fr);
+}
+.bb-inbox[data-columns="2"] .bb-inbox-view {
+  --columns: min(44cqw, clamp(256px, 35cqw, 320px)) minmax(0, 1fr);
+}
+.bb-inbox .rui-action-row { padding: 6px 4px 5px; }
+.bb-inbox [data-action] { min-width: 78px; min-height: 30px; }
+.bb-inbox [data-action="folders"] { min-width: 92px; }
+.bb-inbox [data-action="read"] { min-width: 84px; }
+.bb-inbox [data-action="prev"] { position: relative; margin-left: 12px; }
+.bb-inbox [data-action="prev"]::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px -10px;
+  border-left: 1px solid var(--rui-shadow);
+  border-right: 1px solid var(--rui-white);
+}
+.bb-inbox [data-action="folders"]::before {
+  content: "";
+  width: 14px;
+  height: 9px;
+  border: 1px solid;
+  background: linear-gradient(#fff7c6 1px, #ffda54 1px);
+  box-shadow: -4px -3px 0 -2px #ffda54, -4px -3px 0 -1px var(--rui-text);
+}
+.bb-inbox [data-action="read"]::before {
+  content: "";
+  width: 13px;
+  height: 12px;
+  border: 1px solid #17254a;
+  background: linear-gradient(#fff 30%, #416693 30% 40%, #fff 40% 70%, #ffdb59 70%);
+}
+.bb-inbox .bb-where { flex: 1; text-align: right; padding-right: 3px; }
+.bb-inbox .bb-inbox-panes, .bb-inbox .rui-statusbar {
+  display: grid;
+  grid-template-columns: var(--columns);
+  gap: 6px;
+  min-width: 0;
+}
+.bb-inbox .bb-inbox-panes { margin: 4px 4px 0; grid-template-rows: minmax(0, 1fr); }
+.bb-inbox section:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.bb-inbox h2:not([hidden]) {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  padding: 0 2px;
+  font: 700 14px/22px var(--rui-font);
+}
+.bb-inbox h2 small { flex: none; font: 13px/18px var(--rui-font); color: #333; }
+.bb-inbox :is(.bb-where, .bb-folder-name, .rui-status-cell, .bb-sender) {
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.bb-inbox :is(.rui-tree, .rui-list, article) {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow: auto;
+  overflow-anchor: none;
+}
+.bb-inbox .rui-tree .rui-tree-row { font-size: 14px; }
+.bb-inbox .rui-tree:empty::after { content: attr(data-empty); display: block; padding: 12px 6px; }
+.bb-inbox .rui-list { container-type: inline-size; }
+.bb-inbox .rui-list > .rui-option {
+  min-height: 50px;
+  padding: 5px 9px 5px 32px;
+  position: relative;
+}
+.bb-inbox .rui-option::before {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+}
+.bb-inbox .rui-option-label { font: bold 14px/19px var(--rui-font); }
+.bb-inbox .rui-option .rui-option-description {
+  font-size: 13px;
+  white-space: pre-wrap;
+  /* The text-only list uses a tab stop for the time, leaving room for both gutters. */
+  tab-size: max(4em, 100cqi - 80px);
+  line-height: 18px;
+}
+
+.bb-inbox article.rui-well {
+  position: relative;
+  padding: 15px 18px;
+  font: 15px/1.5 var(--rui-font);
+}
+.bb-inbox article:focus-visible { outline: 1px dotted var(--rui-selection); outline-offset: 0; }
+.bb-inbox .bb-letter { max-width: 44em; margin-inline: auto; }
+.bb-inbox .bb-letter header {
+  display: flow-root;
+  border-bottom: 1px solid #b5b5b5;
+  padding-bottom: 8px;
+  font-size: 14px;
+}
+.bb-inbox .bb-inbox-stamp { float: right; width: 56px; height: 44px; margin: 0 0 4px 10px; }
+.bb-inbox h3 {
+  margin: 0 0 4px;
+  color: var(--rui-selection);
+  font-size: 18px;
+  line-height: 1.3;
+}
+.bb-inbox .bb-letter time { display: block; margin-top: 2px; font-size: 13px; color: #333; }
+.bb-inbox .bb-letter p { margin: 12px 0 0; white-space: pre-wrap; }
+.bb-inbox .rui-statusbar { margin: 6px 4px 4px; }
+.bb-inbox .rui-status-cell { font-size: 12px; }
+.bb-inbox .bb-info { display: flex; gap: 8px; justify-content: space-between; }
+.bb-inbox .bb-info > :last-child { flex: none; }
+.bb-inbox[data-columns="1"] .rui-statusbar { grid-template-columns: 1.2fr 1fr; gap: 4px; }
+.bb-inbox[data-columns="1"] .bb-info { gap: 3px; }
+
+@media (pointer: coarse), (max-width: 480px) {
+  .bb-inbox-page #language { min-width: 44px; min-height: 44px; }
+  .bb-inbox [data-action] { min-height: 44px; }
+  .bb-inbox .rui-list > .rui-option { min-height: 54px; }
+}
+@container bb-inbox (max-width: 480px) {
+  .bb-inbox [data-action] { min-width: min(104px, 45%); min-height: 44px; }
+  .bb-inbox .bb-inbox-panes { margin-top: 2px; }
+  .bb-inbox .rui-list > .rui-option { min-height: 54px; }
+  .bb-inbox h2 { justify-content: space-between; }
+  .bb-inbox article.rui-well { padding: 14px 12px; }
+}
+@container bb-inbox (max-width: 279px) {
+  .bb-inbox .bb-inbox-stamp { display: none; }
+}
+@container bb-inbox (max-height: 245px) {
+  .bb-inbox .rui-statusbar { display: none; }
+}
+@media (forced-colors: active) {
+  .bb-inbox article:focus-visible { outline: 2px solid Highlight; }
+  .bb-inbox [data-action]::before { display: none; }
+}

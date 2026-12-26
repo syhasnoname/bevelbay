@@ -41,7 +41,8 @@ def skill_files():
                             "assets/examples/*.html"])
     if files["LICENSE"] != (project / "LICENSE").read_bytes():
         raise ValueError("Skill and project licenses differ")
-    for name in ["references/reading.md", "references/reading.zh-CN.md",
+    for name in ["references/inbox.md", "references/inbox.zh-CN.md",
+                 "references/reading.md", "references/reading.zh-CN.md",
                  "references/commands.md", "references/commands.zh-CN.md",
                  "references/tree.md", "references/tree.zh-CN.md",
                  "references/files.md", "references/files.zh-CN.md",
@@ -57,6 +58,8 @@ def skill_files():
                  "examples/files.html", "examples/files.css", "examples/files-data.js", "examples/files.js",
                  "examples/commands.html", "examples/commands.css", "examples/commands.js",
                  "components/list.js", "components/confirm.js",
+                 "examples/inbox.html", "examples/inbox.css", "examples/inbox-art.css",
+                 "examples/inbox-data.js", "examples/inbox.js",
                  "examples/mail-search.html", "examples/mail-search.css", "examples/mail-search.js",
                  "examples/bookmarks.html", "examples/bookmarks.css", "examples/bookmarks.js",
                  "examples/states.html", "examples/states.css", "examples/states.js",
