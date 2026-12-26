@@ -1,0 +1,88 @@
+/* Standalone sample. The queue owns the header, paper icons and sizing. */
+body {
+  margin: 0;
+  background: linear-gradient(160deg, #4d86ce, #285fae 68%, #21529d) fixed;
+}
+#print-queue {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 8px;
+  max-width: 100%;
+  margin: auto;
+  container-type: inline-size;
+}
+#print-queue:where(:not([hidden])) { display: flex; }
+#print-queue main {
+  width: 452px;
+  margin: auto;
+  padding: 0;
+}
+#print-queue header:where(:not([hidden])) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px 4px 8px;
+  color: white;
+  background: linear-gradient(#0054d5, #075fd8, #0048bf);
+}
+#print-queue main:has(+ dialog[open]) header { background: linear-gradient(#5f8aca, #4774ae); }
+#print-queue h1 {
+  min-width: 0;
+  margin: 0;
+  flex: 1;
+  font: bold 16px/21px var(--rui-font);
+  text-shadow: 1px 1px #003183;
+}
+#print-queue header svg { flex: none; }
+#print-queue #language { min-width: 44px; }
+.queue-body { padding: 12px 14px 14px; }
+#notice { margin: 0 0 9px; }
+#print-queue .rui-list { height: clamp(116px, 44svh, 268px); }
+#print-queue .rui-option { padding-inline-start: 36px; position: relative; }
+#print-queue .rui-option-label { font-weight: bold; }
+#print-queue .rui-option::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: calc(50% - 10px);
+  width: 14px;
+  height: 18px;
+  border: 1px solid #406495;
+  background:
+    linear-gradient(45deg, #8db6e6 50%, #e7f1fc 50%) right top / 5px 5px no-repeat,
+    repeating-linear-gradient(#719bca 0 1px, transparent 1px 3px) center 7px / 9px 8px no-repeat,
+    linear-gradient(#fff, #e4f2ff);
+}
+.queue-status:where(:not([hidden])), #print-queue footer:where(:not([hidden])) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.queue-status {
+  justify-content: space-between;
+  border-bottom: 1px solid #b6b29e;
+  box-shadow: 0 1px white;
+  padding: 8px 1px 9px;
+  margin-bottom: 12px;
+}
+#count { color: #4d5055; }
+#print-queue footer { justify-content: flex-end; }
+#print-queue #remove { min-width: 94px; }
+#target { display: block; margin-top: 6px; }
+
+@container (max-width: 365px) {
+  .queue-body { padding: 10px; }
+  #print-queue footer .rui-btn { flex: 1 1 108px; }
+}
+@media (pointer: coarse), (max-width: 480px) {
+  /* Five typical rows plus the frame. Longer names can still wrap. */
+  #print-queue .rui-list { max-height: 254px; }
+}
+@media (forced-colors: active) {
+  #print-queue header { border-bottom: 1px solid CanvasText; }
+  #print-queue h1 { text-shadow: none; }
+  #print-queue .rui-option { padding-inline-start: 8px; }
+  #print-queue .rui-option::before { content: none; }
+}

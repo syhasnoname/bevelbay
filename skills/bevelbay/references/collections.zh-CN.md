@@ -2,21 +2,26 @@
 
 [English](collections.md)
 
-把工具放在 `.rui98` 容器内，加载一次 [theme.css](../assets/themes/teal98/theme.css)，再按需选择下表中的文件。独立工具无需桌面资源。
+单用列表、单用确认框或组合两者，均选一个主题根，按顺序加载该主题的两份样式。
 
-| 需求 | 在基础主题后加载 | 所需脚本 |
+| 主题 | 容器 | 样式加载顺序 |
 | --- | --- | --- |
-| 标题、操作行或状态栏 | [tools.css](../assets/themes/teal98/tools.css) | 无 |
-| 单选列表 | [collections.css](../assets/themes/teal98/collections.css) | [list.js](../assets/components/list.js) |
-| 确认弹窗 | `collections.css` | [confirm.js](../assets/components/confirm.js) |
+| Teal98 | `.rui98` | [theme.css](../assets/themes/teal98/theme.css) → [collections.css](../assets/themes/teal98/collections.css) |
+| [CobaltXP](cobaltxp.zh-CN.md) | `.rui-theme-cobaltxp` | [theme.css](../assets/themes/cobaltxp/theme.css) → [collections.css](../assets/themes/cobaltxp/collections.css) |
 
-三项都用时，依次加载 `theme.css`、`tools.css`、`collections.css` 和应用样式，两个组件脚本都放在应用脚本之前。只用列表或确认框时无需 `tools.css`。复制文件时保留[许可](../LICENSE)。普通下拉菜单可直接用[原生 select](controls.zh-CN.md)。
+单选列表用 [list.js](../assets/components/list.js)，原生确认框用 [confirm.js](../assets/components/confirm.js)，组合时两者都用。各加载一次，放在应用脚本之前。下面的代码在标记和所需脚本就绪后执行。应用样式放在最后，复制文件时保留[许可](../LICENSE)。这两个组件都无需 `tools.css`、`forms.css` 或桌面资源。
+
+先核对实际安装文件。旧包即使有两个脚本，也可能缺少 CobaltXP 的 `collections.css`。缺件时保留原页并说明缺口，只有明确获准才能替代。
+
+## 确定换肤范围
+
+从触发控件追踪所属弹窗。只改主区时不要顺带改同级弹窗。两者都获授权时，优先复用已有的独立共同容器。不要叠加或嵌套主题根、按页面顺序猜弹窗归属，或移动已打开的弹窗。归属不清或隔离需要调整结构时先确认范围。保留原节点、事件绑定、状态和手改。换肤无需新增监听或切换器。
 
 ## 调整已有工具的布局
 
 在原有元素上添加类名，保留 ID、标签、事件绑定、路由、数据来源和用户的手动修改。沿用已有列表，保留搜索词、排序和选中项的 ID。只移除新样式已覆盖的重复布局规则。
 
-下面的布局只需 `theme.css` 和 `tools.css`，搜索、刷新和计数仍由应用处理。
+此处的 Teal98 布局只需 `theme.css` 和 [tools.css](../assets/themes/teal98/tools.css)。若还需列表或弹窗，再接着加载 `collections.css`。搜索、刷新和计数由应用处理。普通下拉菜单用[原生 select](controls.zh-CN.md)。
 
 ```html
 <section class="rui98 rui-panel">
@@ -41,7 +46,7 @@
 
 ## 把列表接入现有数据
 
-给列表留一个有可访问名称的空容器。每条记录使用唯一、非空、稳定的字符串 ID，筛选、编辑、翻译时保留该 ID。标题、网址和位置都可能变化或重复。用第二行文字帮助读者区分同名项。链接和操作按钮放在列表外。嵌入桌面时在窗口的 `mount` 中创建列表，销毁时调用 `list.destroy()`。
+给列表留一个有可访问名称的空容器。每条记录使用唯一、非空、稳定的字符串 ID，筛选、编辑、翻译时保留该 ID。标题、网址和位置都可能变化或重复。用第二行文字帮助读者区分同名项。链接和操作按钮放在列表外。嵌入 Teal98 桌面时在窗口的 `mount` 中创建列表，销毁时调用 `list.destroy()`。
 
 ```html
 <section class="rui98">
@@ -70,11 +75,38 @@ show(rows.find(row => row.id === list.selectedId));
 
 ## 确认操作
 
-在容器中放置原生 dialog，给它关联标题和说明，使用 `<form method="dialog">`。确认按钮设置 `value="confirm"`，取消按钮设置 `value="cancel" autofocus`。对应类名为 `rui-confirm`、`rui-confirm-title`、`rui-confirm-body`、`rui-confirm-actions` 和 `rui-btn`。参考[弹窗结构](../assets/examples/bookmarks.html)和[交互示例](../assets/examples/bookmarks.js)。
+这个 CobaltXP 例子只需确认脚本。要把列表或确认示例换成另一主题，替换容器的主题类和两份样式路径即可。
+
+```html
+<section class="rui-theme-cobaltxp">
+  <label>草稿 <input class="rui-field" id="draft" value="你好"></label>
+  <button class="rui-btn" id="clear-draft" type="button" aria-haspopup="dialog">清空</button>
+  <dialog class="rui-confirm" id="clear-dialog" aria-labelledby="clear-title" aria-describedby="clear-note">
+    <h2 class="rui-confirm-title" id="clear-title">清空草稿？</h2>
+    <div class="rui-confirm-body"><span id="clear-note">草稿内容将丢失。</span></div>
+    <form class="rui-confirm-actions" method="dialog">
+      <button class="rui-btn" value="confirm">清空</button>
+      <button class="rui-btn" value="cancel" autofocus>取消</button>
+    </form>
+  </dialog>
+</section>
+<script>
+  const trigger = document.getElementById('clear-draft');
+  const dialog = document.getElementById('clear-dialog');
+  trigger.addEventListener('click', async () => {
+    if (dialog.open) return;
+    if (await BevelBay.confirmAction(dialog, {trigger})) document.getElementById('draft').value = '';
+  });
+</script>
+```
+
+## 组合列表与确认框
 
 1. 打开前记住选中 ID。用 `textContent` 显示名称和能区分重名项的细节。
 2. 调用 `await BevelBay.confirmAction(dialog, {trigger, fallback})`，传入触发元素，按需提供备用焦点元素 `fallback`。弹窗返回值是 `confirm` 时才得到 true。取消或 Esc 返回 false。只在 `dialog.open` 为真时拦截重复打开，让 `confirmAction` 处理取消后立即重开的请求和前一次确认的结果。等到 `close` 回调才清除的忙碌标记可能会拦住下一次操作。
 3. 取消时保留选中项、检索词和数据。若用户已将焦点移到其他控件，就让焦点留在那里。不要在 `await` 后无条件调用 `focus()`。仅当触发元素已无法接收焦点且焦点确实丢失时，才将焦点移到列表或搜索框。
-4. 确认后，由应用按打开弹窗时记住的 ID 修改记录，重新筛选。
+4. 确认后，由应用按打开弹窗时记住的 ID 修改记录，刷新可见列表。
 
-准备两条同名但 ID 不同的记录，选中第二条，点击应用的删除按钮。在书签示例中，应用还为列表绑定了 Delete 快捷键，列表聚焦时可用。按 Esc 取消，再次打开弹窗并确认，检查只有第二条发生变化。再检查触摸操作和无结果时的行为。
+离线打开 [CobaltXP 打印队列](../assets/examples/print-queue.html)。它只模拟任务，不会实际打印。示例另用 [language.js](../assets/locales/language.js) 切换语言。选中任务 102，切换语言，在移除确认框中核对任务号。按 Esc 取消，重新打开并确认，同名的任务 101 应保留。焦点回到列表，移除最后一项后回到「恢复示例」。刷新页面可复原。
+
+[打印队列](../assets/examples/print-queue.js)和 [Teal98 书签管理器](../assets/examples/bookmarks.html)的 Delete 快捷键都由应用绑定，列表本身不提供删除快捷键。对照[书签脚本](../assets/examples/bookmarks.js)核对筛选后的操作目标。两个示例都是独立页面。嵌入前先核对弹窗归属和 ID 唯一性。

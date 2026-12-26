@@ -1,12 +1,14 @@
-# CobaltXP forms and album tool
+# CobaltXP forms, lists and confirmations
 
 [简体中文](cobaltxp.zh-CN.md) · [Album settings](../assets/examples/album-settings.html)
 
 Choose CobaltXP when requested by name or for a Windows XP look. A request for blue alone doesn't authorize a theme change. With no theme specified, preserve the target's current appearance. New BevelBay pages default to [Teal98](controls.md).
 
-Check the installed `assets/themes/cobaltxp/` before editing. An older package may lack a required stylesheet. CobaltXP covers panels, labels, text fields, hints, errors, buttons, checkboxes and optional title and status bars. It doesn't style selects, menus, toolbars or a full desktop. If coverage or files are missing, name the gap and leave the page intact. Use an available fallback only with explicit permission and say what you used.
+Check the installed `assets/themes/cobaltxp/` before editing. CobaltXP doesn't style selects, menus, toolbars or a full desktop. If coverage or files are missing, name the gap and leave the page intact. Use an available fallback only with explicit permission and say what you used.
 
-Open the example offline. Add `?lang=en` to the URL to start in English. Rename the album, save, uncheck automatic playback, then select **Restore**. The saved name stays in place and the box is checked again. Reloading resets both fields. Try saving an empty name to see an error and the keyboard focus ring together.
+For a [single-selection list or confirmation](collections.md), add [collections.css](../assets/themes/cobaltxp/collections.css) after the base theme. Older packages may have the scripts but lack this stylesheet. The [simulated print queue](../assets/examples/print-queue.html) uses both components. The bookmark manager remains a Teal98 example.
+
+Open Album Settings offline. Add `?lang=en` to the URL to start in English. Rename the album, save, uncheck automatic playback, then select **Restore**. The saved name stays in place and the box is checked again. Reloading resets both fields. Try saving an empty name to see an error and the keyboard focus ring together.
 
 ## Style a form
 

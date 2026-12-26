@@ -2,21 +2,26 @@
 
 [简体中文](collections.zh-CN.md)
 
-Scope the tool to a `.rui98` container. Load [theme.css](../assets/themes/teal98/theme.css) once and choose only the features you need. A standalone tool needs no desktop files.
+Choose one root and load both stylesheets from that theme for a list, a confirmation or both.
 
-| Feature | Add to the base theme | Script |
+| Theme | Container | Load in order |
 | --- | --- | --- |
-| Title, action row or status bar | [tools.css](../assets/themes/teal98/tools.css) | None |
-| Single-selection list | [collections.css](../assets/themes/teal98/collections.css) | [list.js](../assets/components/list.js) |
-| Confirmation dialog | `collections.css` | [confirm.js](../assets/components/confirm.js) |
+| Teal98 | `.rui98` | [theme.css](../assets/themes/teal98/theme.css) → [collections.css](../assets/themes/teal98/collections.css) |
+| [CobaltXP](cobaltxp.md) | `.rui-theme-cobaltxp` | [theme.css](../assets/themes/cobaltxp/theme.css) → [collections.css](../assets/themes/cobaltxp/collections.css) |
 
-For all three, load `theme.css`, `tools.css`, `collections.css` and your app's CSS in that order. Load both scripts before your app code. A list or confirmation works without `tools.css`. Keep the [license](../LICENSE) with copied files. For a simple dropdown use a [native select](controls.md).
+Use [list.js](../assets/components/list.js) for a single-selection list, [confirm.js](../assets/components/confirm.js) for a native confirmation, or both when combining them. Load each once before app code. Run snippets after the markup and required script. Keep app CSS last and include the [license](../LICENSE). Neither component needs `tools.css`, `forms.css` or desktop files.
+
+Check installed files first. An older package may have both scripts but lack CobaltXP's `collections.css`. If required files are missing, leave the page intact, explain the gap and substitute only with permission.
+
+## Scope a restyle
+
+Trace the trigger to its own dialog. A request limited to the main area excludes a sibling dialog. When both are in scope, use one independent container around them. Never stack or nest roots, pick the first dialog on the page or move an open dialog. If ownership is unclear or isolation requires restructuring, clarify the scope first. Preserve nodes, bindings, state and hand edits. A restyle needs no new listeners or theme switch.
 
 ## Adjust an existing tool
 
 Add classes to the elements you already have. Preserve IDs, labels, handlers, routing, data sources and manual edits. Reuse any existing list and keep the app's query, sort order and selected ID intact. Remove only the layout rules the new classes replace.
 
-This layout uses just `theme.css` and `tools.css`. The app handles search, refresh and the count.
+This Teal98 layout uses just `theme.css` and [tools.css](../assets/themes/teal98/tools.css). If adding a list or dialog, load `collections.css` next. The app handles search, refresh and the count. For a simple dropdown use a [native select](controls.md).
 
 ```html
 <section class="rui98 rui-panel">
@@ -41,7 +46,7 @@ Try long English words and Chinese labels in a 320 px container. Check that text
 
 ## Connect a list to existing records
 
-Give the empty list container an accessible name. Keep a unique, nonempty string ID for each record across edits, filters and translations. Titles, URLs and row positions can change or repeat. Show a second line to distinguish similar items. Keep links and action buttons outside the listbox. In a desktop window, create the list in `mount` and call `list.destroy()` on teardown.
+Give the empty list container an accessible name. Keep a unique, nonempty string ID for each record across edits, filters and translations. Titles, URLs and row positions can change or repeat. Show a second line to distinguish similar items. Keep links and action buttons outside the listbox. In a Teal98 desktop window, create the list in `mount` and call `list.destroy()` on teardown.
 
 ```html
 <section class="rui98">
@@ -70,11 +75,38 @@ show(rows.find(row => row.id === list.selectedId));
 
 ## Confirm an action
 
-Put a native dialog inside the wrapper with a labelled heading, a description and `<form method="dialog">`. Include a submit button with `value="confirm"` and a second with `value="cancel" autofocus`. Use classes `rui-confirm`, `rui-confirm-title`, `rui-confirm-body`, `rui-confirm-actions` and `rui-btn`. See the [markup](../assets/examples/bookmarks.html) and [working example](../assets/examples/bookmarks.js).
+This CobaltXP example needs only the confirmation script. To use either the list or confirmation example with the other theme, change the container class and both stylesheet paths.
+
+```html
+<section class="rui-theme-cobaltxp">
+  <label>Draft <input class="rui-field" id="draft" value="Hello"></label>
+  <button class="rui-btn" id="clear-draft" type="button" aria-haspopup="dialog">Clear</button>
+  <dialog class="rui-confirm" id="clear-dialog" aria-labelledby="clear-title" aria-describedby="clear-note">
+    <h2 class="rui-confirm-title" id="clear-title">Clear draft?</h2>
+    <div class="rui-confirm-body"><span id="clear-note">Your text will be lost.</span></div>
+    <form class="rui-confirm-actions" method="dialog">
+      <button class="rui-btn" value="confirm">Clear</button>
+      <button class="rui-btn" value="cancel" autofocus>Cancel</button>
+    </form>
+  </dialog>
+</section>
+<script>
+  const trigger = document.getElementById('clear-draft');
+  const dialog = document.getElementById('clear-dialog');
+  trigger.addEventListener('click', async () => {
+    if (dialog.open) return;
+    if (await BevelBay.confirmAction(dialog, {trigger})) document.getElementById('draft').value = '';
+  });
+</script>
+```
+
+## Combine selection and confirmation
 
 1. Capture the selected ID. Show the target's name and a distinguishing detail using `textContent`.
 2. Await `BevelBay.confirmAction(dialog, {trigger, fallback})` with the opening element and an optional focus fallback. Only a return value of `confirm` resolves to true. Cancel and Esc resolve to false. Block repeat opens only while `dialog.open` is true and let `confirmAction` handle immediate retries after cancellation and any pending confirmation. A busy flag cleared only in the `close` callback can block the next action.
 3. On cancellation, preserve the selection, query and data. If the user has already moved focus to another control, leave it there. Avoid unconditional `focus()` calls after `await`. Fall back to the list or search field only if the trigger can no longer receive focus and focus has been lost.
 4. On confirmation, have the app update the record by the captured ID and refresh the visible rows.
 
-Test with duplicate titles and different IDs. Select the second record and use the app's delete button. In the bookmark example, the app also binds the Delete key when the list has focus. Press Esc to cancel, then reopen the dialog and confirm. Check that only the second record changed. Try the same flow by touch and with no matches.
+Open the offline [CobaltXP print queue](../assets/examples/print-queue.html). It simulates jobs and never prints. It adds [language.js](../assets/locales/language.js) for language switching. Select job 102, switch languages and check its number in the removal dialog. Cancel with Esc, reopen and confirm. Job 101 has the same name and should remain. Focus returns to the list or, after the last removal, to **Restore samples**. Reload to reset.
+
+The [queue](../assets/examples/print-queue.js) and [Teal98 bookmark manager](../assets/examples/bookmarks.html) bind Delete in application code. The list adds no deletion shortcut by itself. In the [bookmark script](../assets/examples/bookmarks.js), check that filtering preserves the intended target. Both demos are standalone pages. Check dialog ownership and unique IDs before embedding them.

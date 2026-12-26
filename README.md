@@ -26,6 +26,7 @@ Switch back with **EN** and click the **Components** lighthouse. Choose **Button
 
 - To make the [personal homepage](skills/bevelbay/assets/examples/index.html) your own, find `BevelBay.createHome` in the HTML and edit `name`, `bio`, and `message`.
 - Try [two themes side by side](skills/bevelbay/assets/examples/album-pair.html?lang=en). Start editing the personal album, then switch its theme. The shared album stays in Teal98. Open the [CobaltXP tool](skills/bevelbay/assets/examples/album-tool.html?lang=en) to see its title and status bars, or [use just the form controls](skills/bevelbay/references/cobaltxp.md).
+- In the [CobaltXP print queue](skills/bevelbay/assets/examples/print-queue.html?lang=en), select job **102** and press **Delete**. Check the job number, then cancel or remove it. Job **101** has the same filename. The demo never sends anything to a printer.
 - In [Teal98 album settings](skills/bevelbay/assets/examples/preferences.html), choose **Reverse**, then **Start preview**. Saved settings last until you reload the page.
 - Open the [photo caption editor](skills/bevelbay/assets/examples/states.html) to see Teal98 on just one form. The rest of the page keeps its own styles. See [Styling existing controls](skills/bevelbay/references/controls.md) to try it on your site.
 - In the [standalone bookmark manager](skills/bevelbay/assets/examples/bookmarks.html), search for `fonts`. Both results have the same name. Pick one and press **Delete** to check the address before you confirm. [Lists and actions](skills/bevelbay/references/collections.md) explains how to use the same controls in your own app.
@@ -95,6 +96,8 @@ Changing one control? [Check that its neighbors stay put](evals/benchmark/layout
 Already using the fixed tasks? [Set aside a fresh task](evals/benchmark/holdout.md) and compare the results with your plan before you share any counts.
 
 ## Version and license
+
+This checkout includes the [0.7.0-alpha.1 internal preview](docs/releases/0.7.0-alpha.1.md#english) of CobaltXP lists and confirmation dialogs.
 
 [BevelBay 0.6.0](docs/releases/0.6.0.md#english) adds CobaltXP for forms and small tools. Existing Teal98 pages need no changes. If you customized your Skill, follow the upgrade steps in the release notes to keep your edits.
 

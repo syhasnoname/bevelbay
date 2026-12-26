@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.7.0-alpha.1 · Internal preview
+
+- [Try a simulated print queue](docs/releases/0.7.0-alpha.1.md#english). CobaltXP now styles single-selection lists and confirmation dialogs. Use either control on its own or combine both with the same scripts as Teal98.
+
 ### 0.6.0
 
 - [Use CobaltXP on a form or a small tool](docs/releases/0.6.0.md#english). Try switching one album between themes while the other stays in Teal98. Each keeps its own draft, errors and saved settings.
@@ -164,6 +168,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.7.0-alpha.1 · 内部预览
+
+- [试用模拟打印队列](docs/releases/0.7.0-alpha.1.md#简体中文)。CobaltXP 新增单选列表和确认对话框样式。两个组件可以独立使用，也可以组合使用，与 Teal98 共用交互脚本。
 
 ### 0.6.0
 

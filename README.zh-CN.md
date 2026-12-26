@@ -26,6 +26,7 @@ BevelBay 是一套复古网页设计系统。它的第一款主题 **Teal98** �
 
 - 在[个人主页的 HTML 文件](skills/bevelbay/assets/examples/index.html)里找到 `BevelBay.createHome`，修改 `name`、`bio` 和 `message`，就能换上你的名字、简介和留言。
 - [在同一页试用两款主题](skills/bevelbay/assets/examples/album-pair.html?lang=zh-CN)。给个人相册改个名字，先别保存，切换主题看看。共享相册仍然使用 Teal98。还可以打开带标题栏和状态栏的 [CobaltXP 小工具](skills/bevelbay/assets/examples/album-tool.html?lang=zh-CN)，或[单独使用表单控件](skills/bevelbay/references/cobaltxp.zh-CN.md)。
+- 打开 [CobaltXP 打印队列](skills/bevelbay/assets/examples/print-queue.html?lang=zh-CN)，选中任务 **102**，按 **Delete**。核对任务号，再决定取消还是移除。任务 **101** 的文件名和它一样。示例不会实际打印。
 - 打开[Teal98 相册设置](skills/bevelbay/assets/examples/preferences.html)，选「倒序播放」，再点「开始预览」。设置只保存在当前页，刷新后恢复默认值。
 - 在[照片说明编辑页](skills/bevelbay/assets/examples/states.html)里，只有编辑区用了 Teal98，页面其余部分保留原来的样式。想在自己的网页上试试，可以从[局部换肤指南](skills/bevelbay/references/controls.zh-CN.md)开始。
 - 在[独立书签管理器](skills/bevelbay/assets/examples/bookmarks.html)里搜「字体」，会找到两条同名书签。选中一条，按 **Delete**，确认前可以核对网址。[独立工具与操作确认](skills/bevelbay/references/collections.zh-CN.md)介绍了怎样把这组控件用到自己的应用里。
@@ -95,6 +96,8 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 熟悉固定题后，可以[留一组新题](evals/benchmark/holdout.zh-CN.md)，先核对试次是否符合计划，再分享各题的统计结果。
 
 ## 版本与许可
+
+当前源码含 [0.7.0-alpha.1 内部预览](docs/releases/0.7.0-alpha.1.md#简体中文)，可试用 CobaltXP 列表和确认对话框。
 
 [BevelBay 0.6.0](docs/releases/0.6.0.md#简体中文) 新增 CobaltXP，适合表单和小工具。已有的 Teal98 页面无需改动。如果改过 Skill，请按发行说明中的升级步骤保留手改。
 

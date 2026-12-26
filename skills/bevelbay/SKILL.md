@@ -1,6 +1,6 @@
 ---
 name: bevelbay
-description: "Build or extend BevelBay web UIs. Use Teal98 for Windows 98 desktops, app windows, standalone tools, inboxes, file managers, trees, menus, toolbars, searchable lists, reading panes, confirmations and forms. Use CobaltXP for Windows XP-style form controls and optional title and status bars. Restyle a single control or independent region. 适用于 Win98 网页桌面、独立工具、收件箱、文件管理器、目录树、菜单栏、工具栏、列表与阅读区、操作确认、XP 风格表单、单控件或独立区域换肤和已有页面续改。Skip unrelated copy edits, OS troubleshooting, image generation and unrelated retro styles."
+description: "Build or extend BevelBay web UIs. Use Teal98 for Windows 98 desktops, app windows, standalone tools, inboxes, file managers, trees, menus, toolbars, searchable lists, reading panes, confirmations and forms. Use CobaltXP for Windows XP-style forms, single-selection lists, confirmation dialogs and optional title and status bars. Restyle a single control or independent region. 适用于 Win98 网页桌面、独立工具、收件箱、文件管理器、目录树、菜单栏、工具栏、列表与阅读区、XP 风格表单、单选列表、操作确认、单控件或独立区域换肤和已有页面续改。Skip unrelated copy edits, OS troubleshooting, image generation and unrelated retro styles."
 ---
 
 # BevelBay
@@ -12,7 +12,7 @@ For wording only, trace the target instance through initialization and redraw. I
 ## Choose a theme for the target
 
 - Follow an explicit theme request. Otherwise keep the existing region's theme or native styling. New BevelBay pages default to Teal98 (Windows 98). Color and language alone never select a theme.
-- For CobaltXP or Windows XP forms, see [CobaltXP](references/cobaltxp.md) or [XP 表单与工具](references/cobaltxp.zh-CN.md). Use `.rui-theme-cobaltxp` and `assets/themes/cobaltxp/theme.css` for panels, labels, text fields, hints, errors and buttons. Add that directory's `forms.css` for styled checkboxes and `tools.css` only for a requested title or status bar. Desktops, menus and toolbars are Teal98 only (`.rui98`, `assets/themes/teal98/`).
+- For Windows XP styling, see [CobaltXP](references/cobaltxp.md) or [XP 表单与工具](references/cobaltxp.zh-CN.md). Use `.rui-theme-cobaltxp` and `assets/themes/cobaltxp/theme.css` for panels, labels, text fields, hints, errors and buttons. Add that directory's `forms.css` for styled checkboxes and `tools.css` only for a requested tool title or status bar. Desktops, menus and toolbars are Teal98 only (`.rui98`, `assets/themes/teal98/`).
 - Check installed files and coverage first. Explain missing files or unsupported features. Clarify conflicting requirements. Substitute only an explicitly authorized alternative. Keep one root per independent region. Never stack or nest roots.
 
 ## Choose the page language
@@ -28,6 +28,10 @@ For follow-ups and selective undo, see [Building and updating a page](references
 
 Reuse local resources. Copy only missing files with the [MIT license and credit](LICENSE). Preserve the host's framework, build, routing and events. Use `BevelBay` for new code.
 
+## Lists and confirmations in either theme
+
+For [lists and confirmations](references/collections.md) or [列表与操作确认](references/collections.zh-CN.md), load the chosen theme's `theme.css` then its own `collections.css` once. Older packages may lack the CobaltXP sheet. Use `assets/components/list.js` for `BevelBay.createList`, `confirm.js` for `BevelBay.confirmAction` or both for the [simulated print queue](assets/examples/print-queue.html). Capture the record ID before opening. Verify the dialog belongs to the target and is in scope. Never move an open dialog.
+
 ## Teal98 components
 
 | Task | English | 简体中文 |
@@ -35,7 +39,7 @@ Reuse local resources. Copy only missing files with the [MIT license and credit]
 | Style one button, input, hint, error message or form, or adapt the [settings example](assets/examples/preferences.html) | [Controls](references/controls.md) | [局部换肤](references/controls.zh-CN.md) |
 | Browse your own records with a list and reading pane, or add a pane to existing results without new dependencies | [Lists and reading panes](references/reading.md) | [列表与阅读区](references/reading.zh-CN.md) |
 | Build a read-only inbox with folders, messages and a reading pane, standalone or in an existing desktop | [Bay Mail](references/inbox.md) | [海湾信箱](references/inbox.zh-CN.md) |
-| Build or restyle a standalone tool, add a single-selection list, or confirm an action | [Tool layouts, lists and confirmations](references/collections.md) | [工具布局、列表与操作确认](references/collections.zh-CN.md) |
+| Build or restyle a standalone tool | [Tool layouts](references/collections.md) | [工具布局](references/collections.zh-CN.md) |
 | Browse nested folders or categories and enter one on request | [Folder tree](references/tree.md) | [单选目录树](references/tree.zh-CN.md) |
 | Add a menu bar, a toolbar with arrow-key navigation or both to a new or existing app | [Menu bars and toolbars](references/commands.md) | [菜单栏与工具栏](references/commands.zh-CN.md) |
 | Browse folders, select a file and preview it in a standalone page or desktop window | [File manager example](references/files.md) | [文件管理器示例](references/files.zh-CN.md) |
@@ -47,8 +51,6 @@ For buttons, text inputs, hints and errors, load `theme.css` once. Match the ins
 For a tool title, ordinary action row or status bar, load `theme.css` and `tools.css`. Add classes to the existing elements and preserve their Tab order. A layout change needs no new JavaScript. For a drop-down choice in a form, use a native `select` and add `forms.css` for styling.
 
 For grouped commands in drop-down menus, add `menubar.css` and `menubar.js` to the base theme. For a toolbar with one Tab stop and arrow-key navigation, add `toolbar.css` and `toolbar.js`. Each works alone. Share command IDs and one handler across entry points. Check that each activation runs once.
-
-To add a new flat single-selection list or confirmation, load `collections.css` after the base theme and optional `tools.css`. Add only the script for the requested behavior (`list.js` for `BevelBay.createList`, `confirm.js` for `BevelBay.confirmAction`). Pick records by stable ID, even when labels repeat. A standalone tool needs no desktop. An app inside a desktop can mount the same components in its window.
 
 For expandable hierarchies, add only `tree.css` and `tree.js` to the base theme. With `BevelBay.createTree`, browsing moves `activeId`. Keep the host's current folder, list selection and details intact until the app accepts an activation and calls `tree.setCurrent(id)`.
 

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Print Queue · CobaltXP</title>
+  <link rel="stylesheet" href="../themes/cobaltxp/theme.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/collections.css">
+  <link rel="stylesheet" href="print-queue.css">
+  <script defer src="../locales/language.js"></script>
+  <script defer src="../components/list.js"></script>
+  <script defer src="../components/confirm.js"></script>
+  <script defer src="print-queue.js"></script>
+</head>
+<body>
+  <div id="print-queue" class="rui-theme-cobaltxp">
+    <main class="rui-panel">
+      <header>
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+          <defs>
+            <linearGradient id="shell" x2="0" y2="1">
+              <stop stop-color="white"/><stop offset=".48" stop-color="#bbd0e8"/><stop offset="1" stop-color="#778ca7"/>
+            </linearGradient>
+          </defs>
+          <path fill="#fff" stroke="#16325a" d="M7.5 1.5h13v11h-13z"/>
+          <path stroke="#7697c1" d="M10 4.5h8m-8 2h6"/>
+          <path fill="url(#shell)" stroke="#142c55" d="M2.5 12.5l3-4h17l3 4v8h-23z"/>
+          <path stroke="#f8ffff" d="M3 12.5h22"/>
+          <rect x="5" y="16" width="18" height="4" fill="#283d5a"/>
+          <circle cx="21" cy="14.5" r="1.4" fill="#56fa3f" stroke="#187328"/>
+          <path fill="white" stroke="#153460" d="M8 17.5h12l1.5 8h-15z"/>
+          <path stroke="#5180b4" d="M10 20.5h8m-8 2h7"/>
+        </svg>
+        <h1 id="queue-title">Print Queue</h1>
+        <button class="rui-btn" id="language" hidden></button>
+      </header>
+      <div class="queue-body">
+        <p id="notice">Sample jobs only. Nothing will be printed.</p>
+        <div id="list" aria-labelledby="queue-title" aria-describedby="notice"></div>
+        <div class="queue-status">
+          <output id="selection"></output>
+          <span id="count"></span>
+        </div>
+        <footer>
+          <button class="rui-btn" id="reset" disabled>Restore samples</button>
+          <button class="rui-btn" id="remove" aria-haspopup="dialog" disabled>Remove…</button>
+        </footer>
+        <noscript>Enable JavaScript to try the queue.</noscript>
+      </div>
+    </main>
+    <dialog class="rui-confirm" id="confirm" aria-labelledby="confirm-title" aria-describedby="question target">
+      <h2 class="rui-confirm-title" id="confirm-title">Remove print job</h2>
+      <div class="rui-confirm-body">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="#fff" stroke="#172e63" d="M10 2.5h12a9 9 0 0 1 9 9v5a9 9 0 0 1-9 9h-7l-7 5v-5.2a9 9 0 0 1-7-8.8v-5a9 9 0 0 1 9-9Z"/>
+          <path fill="none" stroke="#095ac6" stroke-width="3.5" d="M12 11c0-5 8-5 8 0 0 3-4 3-4 6m0 2v3"/>
+        </svg>
+        <div><span id="question"></span><strong id="target"></strong></div>
+      </div>
+      <form method="dialog" class="rui-confirm-actions">
+        <button class="rui-btn" value="confirm">Remove</button>
+        <button class="rui-btn rui-primary" value="cancel" autofocus>Cancel</button>
+      </form>
+    </dialog>
+  </div>
+</body>
+</html>
