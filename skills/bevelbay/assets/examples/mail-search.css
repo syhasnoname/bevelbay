@@ -1,0 +1,160 @@
+body.rui98 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--rui-desk);
+}
+.rui98 .mail-search {
+  container: mail-search / inline-size;
+  width: min(680px, 100% - 16px);
+  margin: 8px auto;
+  padding: 4px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.mail-search .rui-tool-title {
+  min-height: var(--rui-title-height);
+  padding: 4px 5px 4px 7px;
+  gap: 4px;
+}
+.mail-search .rui-tool-title > h1 { flex-basis: 108px; }
+.mail-search .rui-tool-title > .rui-btn { padding-block: 3px; }
+.mail-search #language { min-width: 36px; }
+.mail-search #refresh { min-width: 60px; }
+.mail-workspace { margin: 10px 4px 4px; }
+.mail-results { min-width: 0; }
+.mail-search h2, .mail-filter label {
+  display: block;
+  margin: 0;
+  padding-inline: 2px;
+  font: bold 14px/20px var(--rui-font);
+}
+.mail-filter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 60px;
+  gap: 4px 6px;
+}
+.mail-filter label { grid-column: 1 / -1; }
+.mail-filter #query { width: 100%; min-height: 30px; }
+.mail-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 10px 0 2px;
+}
+.mail-search #count { margin-right: 2px; font-size: 13px; color: #333; }
+.mail-search .rui-list { height: 274px; }
+.mail-search .rui-list > .rui-option {
+  position: relative;
+  min-height: 54px;
+  padding: 6px 8px 6px 32px;
+}
+.mail-search .rui-option-label { font-size: 14px; font-weight: bold; line-height: 20px; }
+.mail-search .rui-option .rui-option-description { margin-top: 2px; font-size: 13px; }
+.mail-search .rui-option::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  width: 14px;
+  height: 10px;
+  border: 1px solid #0d1b35;
+  background:
+    linear-gradient(26deg, transparent 46%, #25366d 47% 54%, transparent 55%) left top / 50% 65% no-repeat,
+    linear-gradient(-26deg, transparent 46%, #25366d 47% 54%, transparent 55%) right top / 50% 65% no-repeat,
+    linear-gradient(white 35%, #fff5bf 35% 90%, #c08836 90%);
+}
+.mail-search .rui-option[aria-selected="true"]::before {
+  border-top: 0;
+  background: linear-gradient(white 55%, #ffd052 55%);
+  box-shadow: 0 -3px #25366d, inset 0 2px white, inset 0 3px #166cc2;
+}
+.mail-search .rui-statusbar { margin-top: 6px; }
+.mail-search #selection { flex: 1; }
+
+/* Pier 07 keeps its own stamp and keyboard hint on every search page. */
+.mail-search #footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 8px 4px 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rui-shadow);
+  box-shadow: inset 0 1px var(--rui-white);
+  font-size: 12px;
+}
+.mail-search #footer strong {
+  padding: 0 5px;
+  background: #005554;
+  color: white;
+  font: bold 11px/18px monospace;
+  letter-spacing: 1px;
+}
+.mail-search #shortcut { margin-right: auto; }
+.mail-search #confirmed { font-weight: bold; color: var(--rui-selection); }
+@media (pointer: coarse), (max-width: 480px) {
+  .mail-search #language { min-width: 44px; }
+}
+@media (forced-colors: active) {
+  .mail-search .rui-option::before { display: none; }
+  .mail-search .rui-list > .rui-option { padding-inline-start: 8px; }
+}
+
+/* The host list keeps its original width when both columns fit. */
+.mail-search .mail-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px 6px;
+}
+.mail-search .mail-reader {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 4px;
+  min-width: 0;
+}
+.mail-search #reading {
+  contain: size;
+  min-height: clamp(240px, 60svh, 368px);
+  padding: 16px 18px;
+  overflow: auto;
+  font: 15px/1.5 var(--rui-font);
+}
+.mail-search #reading:focus-visible {
+  outline: 1px dotted var(--rui-selection);
+  outline-offset: -5px;
+}
+.mail-search #reading header {
+  display: flow-root;
+  border-bottom: 1px solid #b5b5b5;
+  padding-bottom: 9px;
+  font-size: 14px;
+}
+.mail-search #reading svg { float: right; margin: 0 0 4px 10px; }
+.mail-search #reading h3 {
+  margin: 0 0 4px;
+  color: var(--rui-selection);
+  font-size: 18px;
+  line-height: 1.3;
+}
+.mail-search #reading time {
+  display: block;
+  margin-top: 2px;
+  color: #333;
+  font-size: 13px;
+}
+.mail-search #reading p { margin: 12px 0 0; white-space: pre-wrap; }
+@container mail-search (min-width: 600px) {
+  .mail-search .mail-workspace { grid-template-columns: 256px minmax(0, 1fr); }
+  .mail-search #reading { min-height: 0; }
+}
+@container mail-search (max-width: 359px) {
+  .mail-search #reading { padding-inline: 12px; }
+  .mail-search #reading svg { display: none; }
+}
+@media (forced-colors: active) {
+  .mail-search #reading:focus-visible { outline: 2px solid Highlight; }
+}

@@ -1,6 +1,6 @@
 ---
 name: bevelbay
-description: "Build or extend Windows 98-style web desktops, standalone tools, file manager demos, folder trees, menu bars, toolbars, searchable lists, confirmation dialogs and native forms with BevelBay's Teal98 theme. Use for a Win98 app, a new window or a scoped restyle of a single button, input or form. 适用于复古网页桌面、独立工具、文件管理器示例、目录树、菜单栏、工具栏、列表详情、操作确认、已有页面增量修改和单个控件或表单换肤。Skip unrelated copy edits, OS troubleshooting, image generation and unrelated retro styles."
+description: "Build or extend Windows 98-style web desktops, standalone tools, file manager demos, folder trees, menu bars, toolbars, searchable lists, reading panes, confirmation dialogs and native forms with BevelBay's Teal98 theme. Use for a Win98 app, a new window or a scoped restyle of a single button, input or form. 适用于复古网页桌面、独立工具、文件管理器示例、目录树、菜单栏、工具栏、列表详情、给已有搜索页加阅读区、操作确认、已有页面增量修改和单个控件或表单换肤。Skip unrelated copy edits, OS troubleshooting, image generation and unrelated retro styles."
 ---
 
 # BevelBay
@@ -20,6 +20,7 @@ When combining components or extending a page, start with [Building and updating
 | Task | English | 简体中文 |
 | --- | --- | --- |
 | Style one button, input, hint, error message or form, or adapt the [settings example](assets/examples/preferences.html) | [Controls](references/controls.md) | [局部换肤](references/controls.zh-CN.md) |
+| Add, update or remove a reading pane for an existing list without adding dependencies | [Reading pane](references/reading.md) | [列表阅读区](references/reading.zh-CN.md) |
 | Build or restyle a standalone tool, add a list with details, or confirm an action | [Tool layouts, lists and confirmations](references/collections.md) | [工具布局、列表与操作确认](references/collections.zh-CN.md) |
 | Browse nested folders or categories and enter one on request | [Folder tree](references/tree.md) | [单选目录树](references/tree.zh-CN.md) |
 | Add a menu bar, a toolbar with arrow-key navigation or both to a new or existing app | [Menu bars and toolbars](references/commands.md) | [菜单栏与工具栏](references/commands.zh-CN.md) |
@@ -33,7 +34,7 @@ For a tool title, ordinary action row or status bar, load `theme.css` and `tools
 
 For grouped commands in drop-down menus, add `menubar.css` and `menubar.js` to the base theme. For a toolbar with one Tab stop and arrow-key navigation, add `toolbar.css` and `toolbar.js`. Each works alone. Share command IDs and one handler across entry points. Check that each activation runs once.
 
-For a flat single-selection list or confirmation, load `collections.css` after the base theme and optional `tools.css`. Add only the script for the requested behavior (`list.js` for `BevelBay.createList`, `confirm.js` for `BevelBay.confirmAction`). Pick records by stable ID, even when labels repeat. A standalone tool needs no desktop. An app inside a desktop can mount the same components in its window.
+To add a new flat single-selection list or confirmation, load `collections.css` after the base theme and optional `tools.css`. Add only the script for the requested behavior (`list.js` for `BevelBay.createList`, `confirm.js` for `BevelBay.confirmAction`). Pick records by stable ID, even when labels repeat. A standalone tool needs no desktop. An app inside a desktop can mount the same components in its window.
 
 For expandable hierarchies, add only `tree.css` and `tree.js` to the base theme. With `BevelBay.createTree`, browsing moves `activeId`. Keep the host's current folder, list selection and details intact until the app accepts an activation and calls `tree.setCurrent(id)`.
 
