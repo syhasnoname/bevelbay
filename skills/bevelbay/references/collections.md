@@ -30,7 +30,7 @@ For example, both themes are loaded and a review queue and its confirmation are 
 +<section id="reviews" class="queue rui-theme-cobaltxp compact">
 ```
 
-Switch languages with a duplicate name selected. Match `aria-activedescendant` to the option's DOM ID and its `data-id` to the record. Check that instance's details, confirmation and remaining IDs. Rerun host initialization in a test copy. Each action must run once. At wide and 320 px widths, including a narrow container, compare the host and other tools' text, drafts, dialogs, focus, appearance and bounds at matching scroll positions and states. For [wording and selective undo](changes.md), track translations separately from the theme class.
+Switch languages with a duplicate name selected. Match `aria-activedescendant` to the option's DOM ID and its `data-id` to the record. Check that instance's details, confirmation and remaining IDs. Rerun host initialization in a test copy. Each action must run once. At wide and 320 px widths, including a narrow container, compare the host and other tools' text, drafts, dialogs, focus, appearance and [bounds in normal and forced colors](changes.md#keep-neighbors-in-place) at matching scroll positions and states. For [wording and selective undo](changes.md), track translations separately from the theme class.
 
 ## Adjust an existing tool
 
@@ -121,6 +121,8 @@ This CobaltXP example needs only the confirmation script. To use either the list
 2. Await `BevelBay.confirmAction(dialog, {trigger, fallback})` with the opening element and an optional focus fallback. Only a return value of `confirm` resolves to true. Cancel and Esc resolve to false. Block repeat opens only while `dialog.open` is true and let `confirmAction` handle immediate retries after cancellation and any pending confirmation. A busy flag cleared only in the `close` callback can block the next action.
 3. On cancellation, preserve the selection, query and data. If the user has already moved focus to another control, leave it there. Avoid unconditional `focus()` calls after `await`. Fall back to the list or search field only if the trigger can no longer receive focus and focus has been lost.
 4. On confirmation, have the app update the record by the captured ID and refresh the visible rows.
+
+For new interactions, [guard against held Enter](changes.md#one-action-per-keypress) throughout the focus path. Checking `dialog.open` alone cannot prevent a repeat from clicking Cancel or the next focused button after confirmation.
 
 Open the offline [CobaltXP print queue](../assets/examples/print-queue.html). It simulates jobs and never prints. It adds [language.js](../assets/locales/language.js) for language switching. Select job 102, switch languages and check its number in the removal dialog. Cancel with Esc, reopen and confirm. Job 101 has the same name and should remain. Focus returns to the list or, after the last removal, to **Restore samples**. Reload to reset.
 

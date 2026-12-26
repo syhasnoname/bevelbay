@@ -22,9 +22,11 @@ For wording only, trace the target instance through initialization and redraw. I
 
 ## Choose the smallest change
 
-Record the target's available space and protected bounds beside and below it. For restyling, including an authorized fallback, compare native and themed inputs' outer sizes, including browser defaults, padding, borders, margins and minimum sizes. Later layout permission applies only to the named area. Fit it to actual host dimensions without clipping, shrinking touch targets or moving protected elements. Preserve focus and disabled behavior. Compare wrapping, bounds and overflow at matching widths and states. Without a browser, estimate from CSS and report untested conditions.
+Record available space and protected bounds beside and below the target. For restyling, including an authorized fallback, compare native and themed inputs' outer sizes, including browser defaults, padding, borders, margins and minimum sizes. Compare panel edges, wrapping and neighbors before and after in both normal and forced colors at matching widths and states. Without a browser, estimate from CSS and name what remains unverified.
 
-For follow-ups and selective undo, see [Building and updating a page](references/changes.md) or [新建与续改页面](references/changes.zh-CN.md). Track text and styling separately, including new files. Undo only the requested part. Preserve manual and later edits even on the same line. Remove only unused resources added solely for that part. Verify paths and bytes. Flag any layout conflict the undo may bring back.
+For [new pages and follow-ups](references/changes.md) or [新建与续改页面](references/changes.zh-CN.md), keep layout changes within explicit permission. A class-only request excludes CSS. Preserve focus, disabled states and touch targets. Never clip content or move protected elements to make room. Report conflicts and pre-existing issues separately. Track theme, layout and text by request. Undo just the requested step, preserving manual and later edits even on the same line. Remove only unused resources added solely for that step. Verify paths and bytes. Flag returning issues.
+
+When building or changing interactions, [guard held Enter](references/changes.md#one-action-per-keypress) ([长按与回焦](references/changes.zh-CN.md#一次按键只执行一次)). Cover the trigger, dialog buttons and every destination after close, including a new target. Prevent repeated Enter from clicking a newly focused button. Test holding through focus changes, then releasing and pressing again. Preserve Tab, arrows, Space and IME input.
 
 Reuse local resources. Copy only missing files with the [MIT license and credit](LICENSE). Preserve the host's framework, build, routing and events. Use `BevelBay` for new code.
 

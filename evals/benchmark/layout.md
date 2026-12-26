@@ -4,37 +4,42 @@
 
 Choose visible controls that should stay put when a nearby region changes. Capture them in the same state before and after the edit. Pair each browser, display mode and state separately. An empty difference array passes that pair. Treat a thrown error or rejected capture as a failed check.
 
-## Run a matched pair
+## Check normal and forced colors together
 
-With Node.js 18 or later, run `node test_layout.cjs` beside `layout.cjs` for offline checks using only Node built-ins. The following browser example also needs locally available `playwright-core` and Chromium. Set `BROWSER_PATH` if the executable is outside the Playwright cache. Save as `pair.cjs` beside the helper and run `node pair.cjs`.
+Run `node test_layout.cjs` beside `layout.cjs` with Node.js 18 or later. Those tests use only Node built-ins. The browser example below needs local `playwright-core` and Chromium. Set `BROWSER_PATH` if the executable is outside the Playwright cache. Save the code as `pair.cjs` beside the helper and run `node pair.cjs`.
 
-Here the edit is inside an expanded details panel. Protect the total and the Next button below it.
+A checkout adds a frame around the shipping message. The old panel already had a border in forced colors. Protect the total and Next button below it.
 
 ```js
 const { chromium } = require('playwright-core');
-const { capture, compare } = require('./layout.cjs');
+const { compareModes } = require('./layout.cjs');
+
+function show(css) {
+  return page => page.setContent(`<!doctype html><html lang="en">
+    <style>
+      section { line-height: 20px; padding: 6px }
+      @media (forced-colors: active) { section { border: 1px solid } }
+      ${css}
+    </style>
+    <section>Shipping included</section>
+    <output id="total">$12</output> <button id="next">Next</button>
+  </html>`);
+}
 
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.BROWSER_PATH });
   try {
-    const page = await browser.newPage({ viewport: { width: 320, height: 480 }, offline: true });
-    const context = 'chromium ' + browser.version() + ' | narrow | details open';
-    const anchors = ['#total', '#next'];
-    async function measure(css) {
-      await page.setContent(`
-        <style>${css}</style>
-        <details><summary>Details</summary><div id="details">Shipping included</div></details>
-        <output id="total">$12</output> <button id="next">Next</button>
-      `);
-      await page.locator('summary').click();
-      await page.locator('#details').waitFor({ state: 'visible' });
-      return capture(page, anchors, context);
-    }
-    const before = await measure('');
-    const after = await measure('#details { color: teal }');
-    const changes = compare(before, after);
-    console.log(changes);
-    if (changes.length) process.exitCode = 1;
+    const frame = 'section { border: 1px solid; padding: 5px }';
+    const fit = '@media (forced-colors: active) { section { padding: 6px } }';
+    const result = await compareModes(browser, {
+      selectors: ['#total', '#next'],
+      context: 'chromium ' + browser.version() + ' | en | shipping shown',
+      pageOptions: { viewport: { width: 320, height: 480 }, offline: true },
+      before: show(''),
+      after: show(frame + fit)
+    });
+    console.log(result.differences);
+    if (result.differences.length) process.exitCode = 1;
   } finally {
     await browser.close();
   }
@@ -43,9 +48,15 @@ async function run() {
 run().catch(error => { console.error(error); process.exitCode = 1; });
 ```
 
-Expect `[]`. Replace `color: teal` with `padding-bottom: 1px` to see both anchors move down one CSS pixel and the process exit with code 1.
+Expect `[]`. Change the last callback to `after: show(frame)`. Normal mode still matches, but both anchors now move up 2 CSS pixels in forced colors. Expect two changes with `mode: 'active'`, `field: 'y'`, `delta: -2` and exit code 1. The extra padding in `fit` restores the previous footprint. A geometry fix requires permission to change that layout.
 
-For your own pages, replace `setContent` with navigation to each local version. Use the same data, interactions and scroll position. Wait for the app, images and transitions to settle. Keep the browser build, viewport height, device scale, zoom, input mode, locale and fonts identical. Record engine, mode and state in the context string. Use separate pairs for closed and open panels, or for narrow and wide layouts. If scrolling is necessary, capture one visible group at a time.
+### Matching rules
+
+- `await compareModes(browser, {selectors, context, pageOptions, before, after})` opens four independent Playwright pages. It awaits `before(page)` and `after(page)` in `none`, then repeats both in `active`. It closes each page, including on failure. Only `pageOptions` is optional. Use one selector list and one nonblank state label for the entire run. The helper sets `forcedColors` itself. It rejects overrides and any `tolerance`.
+- For a real app, navigate to each version in its callback. Reproduce the same data, language, focus, hover, input mode, scroll positions and open controls on each fresh page. Wait for images, transitions and app updates. Keep fonts, browser build and zoom fixed. Run separate calls for different states and widths. The helper cannot verify business state or detect an anchor you left out of the list.
+- Each stable sample must match the requested mode through both `matchMedia` queries. All four pages must agree on the CSS viewport, device pixel ratio, visual viewport, document language and window scroll. The helper also compares nonzero scroll offsets on each anchor and its ancestors, recording the depth of each offset relative to the anchor. If supplied, `pageOptions.viewport` must match the measured CSS width and height. Include a mobile viewport meta tag when emulating a phone. Capture does not scroll. Group anchors by visible area if needed.
+- The result is `{none, active, differences}`. Each mode contains `{before, after}` snapshots in the existing format. Their context ends in ` | forced-colors: none` or ` | forced-colors: active`. Only snapshots within the same mode are compared. Each difference includes `mode` and the original difference fields. Keep the four snapshots together for review.
+- Only a completed run with `differences.length === 0` passes. Subpixels count. Mismatched conditions, unsupported emulation and hidden, clipped-out, missing, ambiguous or unstable anchors reject the run. Record the failure and investigate before retrying.
 
 ## Compare saved measurements
 

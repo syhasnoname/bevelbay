@@ -30,7 +30,7 @@
 +<section id="reviews" class="queue rui-theme-cobaltxp compact">
 ```
 
-选中同名项后切换语言，核对 `aria-activedescendant` 指向选项的 DOM ID，再用选项的 `data-id` 核对记录。检查本实例的详情、确认目标和剩余 ID。在测试副本重复执行宿主初始化，每次操作应只执行一次。在宽屏、320 像素窄屏和宽页内的窄容器中，按相同滚动位置和状态对照宿主及其他工具的文字、草稿、弹窗、焦点、外观、位置和尺寸。[改字或单独撤回](changes.zh-CN.md)时，分开追踪译文和主题类。
+选中同名项后切换语言，核对 `aria-activedescendant` 指向选项的 DOM ID，再用选项的 `data-id` 核对记录。检查本实例的详情、确认目标和剩余 ID。在测试副本重复执行宿主初始化，每次操作应只执行一次。在宽屏、320 像素窄屏和宽页内的窄容器中，按相同滚动位置和状态对照宿主及其他工具的文字、草稿、弹窗、焦点、外观及[常规与强制颜色下的位置和尺寸](changes.zh-CN.md#保持周边布局)。[改字或单独撤回](changes.zh-CN.md)时，分开追踪译文和主题类。
 
 ## 调整已有工具的布局
 
@@ -121,6 +121,8 @@ show(rows.find(row => row.id === list.selectedId));
 2. 调用 `await BevelBay.confirmAction(dialog, {trigger, fallback})`，传入触发元素，按需提供备用焦点元素 `fallback`。弹窗返回值是 `confirm` 时才得到 true。取消或 Esc 返回 false。只在 `dialog.open` 为真时拦截重复打开，让 `confirmAction` 处理取消后立即重开的请求和前一次确认的结果。等到 `close` 回调才清除的忙碌标记可能会拦住下一次操作。
 3. 取消时保留选中项、检索词和数据。若用户已将焦点移到其他控件，就让焦点留在那里。不要在 `await` 后无条件调用 `focus()`。仅当触发元素已无法接收焦点且焦点确实丢失时，才将焦点移到列表或搜索框。
 4. 确认后，由应用按打开弹窗时记住的 ID 修改记录，刷新可见列表。
+
+新增交互时，沿焦点路径[防止长按回车误触](changes.zh-CN.md#一次按键只执行一次)。仅检查 `dialog.open` 挡不住重复回车触发「取消」或确认后新获焦的按钮。
 
 离线打开 [CobaltXP 打印队列](../assets/examples/print-queue.html)。它只模拟任务，不会实际打印。示例另用 [language.js](../assets/locales/language.js) 切换语言。选中任务 102，切换语言，在移除确认框中核对任务号。按 Esc 取消，重新打开并确认，同名的任务 101 应保留。焦点回到列表，移除最后一项后回到「恢复示例」。刷新页面可复原。
 

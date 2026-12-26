@@ -4,37 +4,42 @@
 
 选出改造时应保持原位的可见控件。在改动前后分别进入相同状态，采集这些控件的位置和尺寸。按浏览器、显示模式和页面状态逐组配对。差异数组为空表示该组通过，抛出异常或采集失败均按检查失败处理。
 
-## 跑一次前后对照
+## 同时检查普通颜色和强制颜色
 
 使用 Node.js 18 或更高版本，在 `layout.cjs` 所在目录运行 `node test_layout.cjs`，仅凭 Node 内置模块即可离线自测。以下浏览器示例还需要本机已有的 `playwright-core` 和 Chromium。如果浏览器可执行文件在 Playwright 缓存之外，用 `BROWSER_PATH` 指定路径。将代码保存为同目录下的 `pair.cjs`，运行 `node pair.cjs`。
 
-示例改动展开后的详情区，保护它下方的合计金额和 Next 按钮。
+示例在结账页的配送说明外加一圈边框。原面板在强制颜色下已有边框，需要保护它下方的合计金额和 Next 按钮。
 
 ```js
 const { chromium } = require('playwright-core');
-const { capture, compare } = require('./layout.cjs');
+const { compareModes } = require('./layout.cjs');
+
+function show(css) {
+  return page => page.setContent(`<!doctype html><html lang="en">
+    <style>
+      section { line-height: 20px; padding: 6px }
+      @media (forced-colors: active) { section { border: 1px solid } }
+      ${css}
+    </style>
+    <section>Shipping included</section>
+    <output id="total">$12</output> <button id="next">Next</button>
+  </html>`);
+}
 
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.BROWSER_PATH });
   try {
-    const page = await browser.newPage({ viewport: { width: 320, height: 480 }, offline: true });
-    const context = 'chromium ' + browser.version() + ' | narrow | details open';
-    const anchors = ['#total', '#next'];
-    async function measure(css) {
-      await page.setContent(`
-        <style>${css}</style>
-        <details><summary>Details</summary><div id="details">Shipping included</div></details>
-        <output id="total">$12</output> <button id="next">Next</button>
-      `);
-      await page.locator('summary').click();
-      await page.locator('#details').waitFor({ state: 'visible' });
-      return capture(page, anchors, context);
-    }
-    const before = await measure('');
-    const after = await measure('#details { color: teal }');
-    const changes = compare(before, after);
-    console.log(changes);
-    if (changes.length) process.exitCode = 1;
+    const frame = 'section { border: 1px solid; padding: 5px }';
+    const fit = '@media (forced-colors: active) { section { padding: 6px } }';
+    const result = await compareModes(browser, {
+      selectors: ['#total', '#next'],
+      context: 'chromium ' + browser.version() + ' | en | shipping shown',
+      pageOptions: { viewport: { width: 320, height: 480 }, offline: true },
+      before: show(''),
+      after: show(frame + fit)
+    });
+    console.log(result.differences);
+    if (result.differences.length) process.exitCode = 1;
   } finally {
     await browser.close();
   }
@@ -43,9 +48,15 @@ async function run() {
 run().catch(error => { console.error(error); process.exitCode = 1; });
 ```
 
-预期输出为 `[]`。把 `color: teal` 换成 `padding-bottom: 1px`，即可看到两个控件都下移了一个 CSS 像素，进程退出码为 1。
+预期输出为 `[]`。将最后一个回调改为 `after: show(frame)`，普通颜色下仍然一致，强制颜色下两个锚点都会上移 2 个 CSS 像素。两条差异的 `mode` 为 `active`，`field` 为 `y`，`delta` 为 `-2`，进程退出码为 1。`fit` 增加的内距恢复了原有占位。实际修正前要确认有权改动相应布局。
 
-用于自己的页面时，把 `setContent` 换成分别打开两个本地版本的导航操作。保持数据、操作和滚动位置相同，等应用、图片和过渡动画就绪。两次使用相同的浏览器版本、视口高度、设备像素比、缩放、输入模式、语言和字体。在上下文字符串中写明引擎、模式和状态。折叠与展开、窄屏与宽屏分别配对。需要滚动时，按可见范围分组采集。
+### 配对规则
+
+- `await compareModes(browser, {selectors, context, pageOptions, before, after})` 创建四个独立的 Playwright 页面。在 `none` 下依次等待 `before(page)` 和 `after(page)` 完成，再在 `active` 下重复这两步。每页用后关闭，失败时也会关闭。只有 `pageOptions` 可省略。四页共用同一份锚点清单和同一个非空白状态标签。函数自行设置 `forcedColors`，拒绝覆盖该选项或传入任何 `tolerance`。
+- 用于实际应用时，在两个回调中分别打开对应版本。每个新页面都要重现相同的数据、语言、焦点、悬停、输入方式、滚动位置和展开状态。等待图片、过渡动画与应用更新完成。保持字体、浏览器版本和缩放一致。不同状态和宽度分别调用。函数无法判断业务状态，也无法发现未列入清单的控件。
+- 每次稳定采样都通过两条 `matchMedia` 查询核实请求的模式。四页实际 CSS 视口、设备像素比、可视视口、文档语言及窗口滚动位置须一致。函数还会核对各锚点自身和祖先的非零滚动偏移及其相对锚点的层级。传入 `pageOptions.viewport` 时，实测 CSS 视口宽高也须与之相符。模拟手机时记得设置移动端 viewport 元标签。采集不会主动滚动，必要时按可见区域分组。
+- 返回值为 `{none, active, differences}`。两种模式各含一组沿用原格式的 `{before, after}` 快照，上下文末尾自动附加 ` | forced-colors: none` 或 ` | forced-colors: active`。只在同一模式内对照，每条差异在原字段外增加 `mode`。复核时建议一起保留四份快照。
+- 只有成功返回且 `differences.length === 0` 才算通过，亚像素位移也会报告。条件不符、模拟不受支持，或锚点隐藏、完全被裁切、缺失、重复匹配、不稳定，都会导致本轮失败。先记录并查明原因再重试。
 
 ## 对照存档
 

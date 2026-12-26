@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.7.0-alpha.5 · Internal evaluation
+
+- [Hold Enter as focus moves](docs/releases/0.7.0-alpha.5.md#english) from a list to a confirmation dialog. The Skill explains how to prevent a second action and when to ask before adjusting a layout. The source archive adds a layout comparison for normal and forced colors.
+
 ### 0.7.0-alpha.4 · Internal evaluation
 
 - [Try a selective undo](docs/releases/0.7.0-alpha.4.md#english) after editing a dialog and its translations. This checkpoint uses the same Skill and runtime files as alpha.3.
@@ -181,6 +185,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.7.0-alpha.5 · 内部评测
+
+- 试试[从列表打开确认框时按住回车](docs/releases/0.7.0-alpha.5.md#简体中文)。新版指引说明如何避免焦点转移后误触，以及何时需要先征得布局调整许可。源码包新增普通颜色和强制颜色两种模式下的布局对照。
 
 ### 0.7.0-alpha.4 · 内部评测
 

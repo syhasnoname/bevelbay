@@ -2,7 +2,7 @@
 
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {capture, compare, snapshot} = require('./layout.cjs');
+const {capture, compare, snapshot, compareModes} = require('./layout.cjs');
 
 const context = 'chromium | narrow | results';
 const box = [-2, 8.5, 80, 24];
@@ -100,4 +100,98 @@ test('capture preserves selector order and validates the returned browser data',
     const broken = {evaluate: async () => ({width: 320, rows})};
     await assert.rejects(capture(broken, names, context), TypeError);
   }
+});
+
+// Test orchestration without requiring a browser. Actual media checks run in Playwright.
+function setup() {
+  const pages = [];
+  const browser = {
+    async newPage(options) {
+      const page = {
+        options, closed:false, rows:[box.slice()],
+        conditions:{
+          mode:options.forcedColors, width:320, height:480, devicePixelRatio:1,
+          visual:[320,480,1,0,0], scrollX:0, scrollY:12, nestedScroll:[[]], language:'en'
+        },
+        async evaluate(fn, {mode, names}) {
+          assert.equal(typeof fn, 'function');
+          assert.deepEqual(names, ['#next']);
+          assert.equal(mode, this.options.forcedColors);
+          return {width:320, rows:this.rows, conditions:this.conditions};
+        },
+        async close() { this.closed = true; }
+      };
+      pages.push(page);
+      return page;
+    }
+  };
+  const spec = {
+    selectors:['#next'], context, pageOptions:{viewport:{width:320, height:480}, offline:true},
+    before(page) { page.stage = 'before'; },
+    after(page) { page.stage = 'after'; }
+  };
+  return {browser, spec, pages};
+}
+
+test('compareModes owns four fresh pages and preserves the legacy archive format', async () => {
+  const {browser, spec, pages} = setup();
+  const result = await compareModes(browser, spec);
+  assert.deepEqual(result.differences, []);
+  assert.deepEqual(pages.map(p => [p.options.forcedColors,p.stage]), [
+    ['none','before'],['none','after'],['active','before'],['active','after']
+  ]);
+  assert(pages.every(p => p.closed && p.options.offline));
+  assert(!Object.hasOwn(spec.pageOptions, 'forcedColors'));
+  for (const mode of ['none','active']) {
+    const data = snapshot(context + ' | forced-colors: ' + mode, 320, {'#next': box});
+    assert.deepEqual(result[mode], {before:data, after:data});
+    assert.deepEqual(compare(data, JSON.parse(JSON.stringify(result[mode].after))), []);
+  }
+  assert.equal(compare(result.none.before, result.active.after)[0].kind, 'context');
+});
+
+test('strict differences keep mode and sign, even if normal mode already failed', async () => {
+  const {browser, spec} = setup();
+  spec.after = page => { page.rows[0][1] += page.options.forcedColors === 'none' ? 1/1024 : -1; };
+  const {differences} = await compareModes(browser, spec);
+  assert.deepEqual(differences, [1/1024,-1].map((delta,i) => ({
+    mode:i ? 'active' : 'none', kind:'change', selector:'#next', field:'y',
+    before:8.5, after:8.5 + delta, delta
+  })));
+});
+
+test('invalid setup, forcedColors overrides and tolerance never run a partial check', async () => {
+  const {browser, spec, pages} = setup();
+  for (const invalid of [null, {}, {...spec, before:null}, {...spec, after:1},
+    {...spec, selectors:[]}, {...spec, selectors:['a',' a']}, {...spec, context:' '},
+    {...spec, tolerance:0}, {...spec, tolerance:1}, {...spec, unknown:true}, {...spec, pageOptions:null},
+    {...spec, pageOptions:{forcedColors:'active'}}, {...spec, pageOptions:{tolerance:2}}]) {
+    await assert.rejects(compareModes(browser, invalid), TypeError);
+  }
+  await assert.rejects(compareModes(browser, spec, {tolerance:2}), TypeError);
+  assert.equal(pages.length, 0);
+});
+
+test('an incomplete or mismatched last page rejects the whole run and closes all pages', async () => {
+  for (const damage of [
+    p => { p.conditions = undefined; }, p => { p.conditions.mode = 'none'; }, p => { p.rows = []; },
+    p => { p.conditions.width++; }, p => { p.conditions.height++; }, p => { p.conditions.scrollX++; },
+    p => { p.conditions.scrollY = NaN; }, p => { p.conditions.nestedScroll = [[[1,0,1]]]; },
+    p => { p.conditions.visual[2] = 2; }, p => { p.conditions.language = 'fr'; },
+    () => { throw new Error('unavailable data'); }
+  ]) {
+    const {browser, spec, pages} = setup();
+    spec.after = page => { if (page.options.forcedColors === 'active') damage(page); };
+    await assert.rejects(compareModes(browser, spec), /active after/);
+    assert.equal(pages.length, 4);
+    assert(pages.every(p => p.closed));
+  }
+});
+
+test('different conditions between modes or repeated page objects cannot pass', async () => {
+  const {browser, spec} = setup();
+  spec.before = spec.after = p => { if (p.options.forcedColors === 'active') p.conditions.scrollY++; };
+  await assert.rejects(compareModes(browser, spec), /active before.*scrollY/);
+  const reused = await browser.newPage({forcedColors:'none'});
+  await assert.rejects(compareModes({newPage:() => reused}, spec), /fresh page/);
 });

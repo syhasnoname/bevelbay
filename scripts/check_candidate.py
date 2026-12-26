@@ -25,7 +25,7 @@ def verify(folder, files_only):
     for test in ["test_score.py", "test_mail.py", "test_generation.py", "test_record_apps.py",
                  "test_harbor_rules.py", "test_harbor.py", "test_holdout.py", "test_paired.py"]:
         subprocess.run([sys.executable, "-B", project / "evals/benchmark" / test], check=True)
-    for script in ["evals/benchmark/test_layout.cjs", "tests/brand.cjs", "tests/portable.cjs", "tests/locales.cjs", "tests/forms.cjs", "tests/preferences.cjs",
+    for script in ["evals/benchmark/test_layout.cjs", "tests/layout-modes.cjs", "tests/brand.cjs", "tests/portable.cjs", "tests/locales.cjs", "tests/forms.cjs", "tests/preferences.cjs",
                    "tests/cobaltxp.cjs", "tests/album-pair.cjs",
                    "tests/states.cjs", "tests/scope.cjs", "tests/collections.cjs", "tests/cobalt-collections.cjs",
                    "tests/tools.cjs", "tests/bookmarks.cjs", "tests/dual-bookmarks.cjs",
