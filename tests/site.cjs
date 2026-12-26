@@ -31,6 +31,17 @@ function siteFiles(root) {
   return files;
 }
 
+async function checkMailTask(page, locale) {
+  const label = page.locator('.rui-task[data-app=inbox][aria-pressed=true] span');
+  assert.equal(await label.textContent(), locale === 'en' ? 'Bay Mail' : '海湾信箱');
+  const widths = await label.evaluate(el => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return {text: range.getBoundingClientRect().width, available: el.getBoundingClientRect().width};
+  });
+  assert(widths.text <= widths.available + 0.1, locale + ' mail task truncated: ' + JSON.stringify(widths));
+}
+
 async function check(browser, base, locale, size) {
   const context = await browser.newContext({ ...size, offline: false, locale, serviceWorkers: 'block' });
   context.setDefaultTimeout(5000);
@@ -175,6 +186,14 @@ async function check(browser, base, locale, size) {
     assert.match(await letter.innerText(), /M-06/);
     assert.equal(await inbox.locator('.bb-inbox').count(), 1);
     assert(await inbox.evaluate(el => el.contains(document.activeElement)));
+    if (size.hasTouch) {
+      await page.setViewportSize({width:320, height:504});
+      assert.equal(await page.locator('.rui-task').count(), 3);
+      await checkMailTask(page, locale);
+      await page.locator('.rui-language').click();
+      await checkMailTask(page, next);
+      await page.setViewportSize(size.viewport);
+    }
     await page.goto(base + 'skills/bevelbay/assets/examples/files.html?lang=' + locale);
     await page.getByRole('listbox').waitFor();
     assert.equal(await page.locator('.bb-files').getAttribute('lang'), locale);

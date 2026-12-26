@@ -125,7 +125,7 @@ body.rui98 {
 }
 .mail-search #reading:focus-visible {
   outline: 1px dotted var(--rui-selection);
-  outline-offset: -5px;
+  outline-offset: 0;
 }
 .mail-search #reading header {
   display: flow-root;

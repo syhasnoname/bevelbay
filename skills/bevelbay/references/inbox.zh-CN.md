@@ -36,6 +36,8 @@ const inbox = BevelBay.mountInbox(root, {data, locale, currentId: data.currentId
 
 沿用原[桌面](desktop.zh-CN.md)、任务栏、窗口标题栏和语言按钮，保留其他应用和用户手改。旧版项目按需合并 `icons.js` 的信箱图标，以及 `desktop.js` 和 `desktop.css` 的窗口缩放支持。每个文件只加载一次。
 
+如果项目沿用主页示例，请对照新版 [home.css](../assets/examples/home.css)，合并窄屏下活动任务按钮的样式，包括英文信箱名称的显示规则和中文按钮的最小宽度。保留自定义样式。独立信箱和自定义桌面无需引入 `home.css`。
+
 以下路径相对于[主页示例](../assets/examples/index.html)。在主题之后、应用覆盖样式之前补齐缺少的样式表。需要信封和邮票装饰时，在 `inbox.css` 后加载 `inbox-art.css`。
 
 ```html

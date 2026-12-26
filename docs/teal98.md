@@ -15,6 +15,8 @@ Paths below start in the [Skill’s assets directory](../skills/bevelbay/assets/
 | Single-level menu bar | Base theme, `themes/teal98/menubar.css` and `components/menubar.js` |
 | Toolbar with arrow-key navigation | Base theme, `themes/teal98/toolbar.css` and `components/toolbar.js` |
 | Single-selection folder tree | Base theme, `themes/teal98/tree.css` and `components/tree.js` |
+| Reading pane for an existing list | [Reuse your current selection handler](../skills/bevelbay/references/reading.md) |
+| Bay Mail, standalone or on a desktop | [Files, layout and window registration](../skills/bevelbay/references/inbox.md) |
 | File manager example | [Styles, scripts and setup](../skills/bevelbay/references/files.md) |
 | Single-selection list | Base theme, `themes/teal98/collections.css` and `components/list.js` |
 | Confirmation dialog | Base theme, `themes/teal98/collections.css` and `components/confirm.js` |
@@ -148,7 +150,7 @@ Existing projects can stay on their original files. To upgrade, back up local ed
 ## Artwork and license
 
 - The [lighthouse](../skills/bevelbay/assets/brand/bevelbay.svg) is an original SVG on a 32 × 32 grid shared by the showcase and Skill.
-- [Eight pixel icons](../skills/bevelbay/assets/themes/teal98/icons.js) use 17 hand-drawn grids rendered as SVG. Give icon controls visible text or an accessible name.
+- [Nine pixel icons](../skills/bevelbay/assets/themes/teal98/icons.js) use 21 hand-drawn grids rendered as SVG. Give icon controls visible text or an accessible name.
 - The [three seascapes](../skills/bevelbay/assets/examples/scenes.js) and [cat portrait](../skills/bevelbay/assets/examples/home.js) use Canvas. The [settings page](../skills/bevelbay/assets/examples/preferences.html) has three original SVG thumbnails.
 - The [theme](../skills/bevelbay/assets/themes/teal98/theme.css) uses system fonts. It ships no fonts, operating system assets or third-party icons.
 - The code, documentation and original artwork share the [MIT license](../LICENSE). Test tools and browsers are separate from the Skill.

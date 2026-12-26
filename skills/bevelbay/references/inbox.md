@@ -36,6 +36,8 @@ With your own `data` and language handling, omit `inbox-data.js`, `language.js` 
 
 Reuse the [desktop](desktop.md), its taskbar, title bar and language switch. Keep existing apps and manual edits. For older copies, merge the new inbox icon in `icons.js` and resizing support in `desktop.js` and `desktop.css`. Load each file once.
 
+If your project uses the homepage starter, compare your styles with the updated [home.css](../assets/examples/home.css). Merge the narrow-screen rules for the active taskbar button, including the English Bay Mail label and the minimum width for Chinese labels. Keep your custom styles. Standalone inboxes and custom desktops do not need `home.css`.
+
 Paths below are relative to the [homepage starter](../assets/examples/index.html). Add missing styles after the theme and before app overrides. For the envelope and stamp artwork, add `inbox-art.css` after `inbox.css`.
 
 ```html

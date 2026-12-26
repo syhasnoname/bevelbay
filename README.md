@@ -29,6 +29,7 @@ Switch back with **EN** and click the **Components** lighthouse. Choose **Button
 - Open [Photo Desk](skills/bevelbay/assets/examples/commands.html). Choose **View → Next**, then open the photo from the toolbar. [Menu bars and toolbars](skills/bevelbay/references/commands.md) shows how to wire both controls to the same action.
 - In [Album Folders](skills/bevelbay/assets/examples/folders.html), use the arrow keys to browse to Winter, then press **Enter**. The [folder tree guide](skills/bevelbay/references/tree.md) shows how your app decides when to switch folders.
 - Try [File Manager](skills/bevelbay/assets/examples/files.html) on its own or launch **Files** from the [local desktop](showcase/index.html). Open a photo, switch languages and go back to the same file. See [how the controls work together](skills/bevelbay/references/files.md).
+- Open [Bay Mail](skills/bevelbay/assets/examples/inbox.html?lang=en) and read part of M-06. Narrow the window and switch languages to keep reading. Try it [on the desktop](showcase/index.html?lang=en&app=inbox), or see how [Mail search](skills/bevelbay/assets/examples/mail-search.html?lang=en) adds just a reading pane to a list.
 
 The demos follow your browser’s language preferences and fall back to English. To override this, add `?lang=en` or `?lang=zh-CN` to the URL.
 
@@ -72,8 +73,6 @@ For checkboxes, radio buttons, select menus, progress bars, and fieldsets, load 
 
 ## Version and license
 
-Try [File Manager online](https://syhasnoname.github.io/bevelbay/?lang=en&app=files) or [download BevelBay](https://github.com/syhasnoname/bevelbay/releases). The [0.3.0 release notes](docs/releases/0.3.0.md) explain which archive to use and how to upgrade from 0.2.0.
-
-If you already use 0.3.0-rc.1, you can keep your Skill and site files. For the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
+The [0.4.0-rc.1 notes](docs/releases/0.4.0-rc.1.md) cover offline examples, installation and upgrading from 0.3.0. For a stable build, use [0.3.0](https://github.com/syhasnoname/bevelbay/releases/tag/v0.3.0). For the early Retro UI preview, see the [migration notes](docs/teal98.md#migration).
 
 The [MIT license](LICENSE) covers the code, documentation, and original artwork. Copyright (c) 2026 BevelBay contributors.

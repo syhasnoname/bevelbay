@@ -112,6 +112,23 @@
   const list = ui.createList(root, { onChange: showSelection, emptyText: () => t.empty });
 
   const reading = byId('reading');
+  // The article can keep its width when it moves below the list. Track its
+  // position within the host so moving or scrolling the host is respected.
+  let lastLayout;
+  new ResizeObserver(([entry]) => {
+    if (!entry.contentRect.width) return;
+    const hostTop = entry.target.getBoundingClientRect().top;
+    const {top, bottom} = reading.getBoundingClientRect();
+    const stacked = top >= root.getBoundingClientRect().bottom;
+    const before = lastLayout;
+    lastLayout = {stacked, top: top - hostTop, bottom: bottom - hostTop};
+    if (!stacked || !before || before.stacked || document.activeElement !== reading) return;
+    const wasVisible = hostTop + before.bottom > 0 && hostTop + before.top < innerHeight;
+    if (wasVisible && (top < 0 || bottom > innerHeight)) {
+      reading.scrollIntoView({block: 'center', inline: 'nearest'});
+    }
+  }).observe(reading.closest('.mail-search'));
+
   let previous;
   function showMessage(item) {
     const same = item && previous?.id === item.id && previous.body === item.body;

@@ -29,6 +29,7 @@ BevelBay 是一套复古网页设计系统。它的第一款主题 **Teal98** �
 - 在[照片工作台](skills/bevelbay/assets/examples/commands.html)里，选择**查看 → 下一张**，再从工具栏打开照片。[菜单栏与工具栏](skills/bevelbay/references/commands.zh-CN.md)介绍了如何让两个入口共用同一段操作逻辑。
 - 在[相册目录](skills/bevelbay/assets/examples/folders.html)里，按方向键浏览「冬日」，再按 **Enter** 进入。想让自己的应用决定何时切换目录，可以参考[目录树指南](skills/bevelbay/references/tree.zh-CN.md)。
 - 单独打开[文件管理器](skills/bevelbay/assets/examples/files.html)，或从[本地桌面](showcase/index.html)启动。预览照片时切换语言，返回后仍选中原文件。[接入指南](skills/bevelbay/references/files.zh-CN.md)介绍了这些控件如何配合。
+- 打开[海湾信箱](skills/bevelbay/assets/examples/inbox.html?lang=zh-CN)，读到 M-06 中段后，收窄窗口、切换语言，看看能否接着读。也可以在[桌面](showcase/index.html?lang=zh-CN&app=inbox)里试，或看看[邮件搜索](skills/bevelbay/assets/examples/mail-search.html?lang=zh-CN)怎样给已有列表加一个阅读区。
 
 示例会优先使用浏览器偏好的语言，默认用英文。在网址末尾加上 `?lang=zh-CN` 或 `?lang=en`，就能指定用简体中文或英文打开。
 
@@ -72,8 +73,6 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 
 ## 版本与许可
 
-[在线试用文件管理器](https://syhasnoname.github.io/bevelbay/?lang=zh-CN&app=files)，或[下载 BevelBay](https://github.com/syhasnoname/bevelbay/releases)。[0.3.0 发布说明](docs/releases/0.3.0.md#简体中文)介绍了如何选择安装包、从 0.2.0 升级。
-
-已使用 0.3.0-rc.1 的项目可以保留原来的 Skill 和站点文件。用过早期 Retro UI 预览版的用户可以参考[迁移说明](docs/teal98.zh-CN.md#从早期预览迁移)。
+[0.4.0-rc.1 候选版说明](docs/releases/0.4.0-rc.1.md#简体中文)介绍了离线示例、安装方法和从 0.3.0 升级的步骤。需要稳定版时，可以下载 [0.3.0](https://github.com/syhasnoname/bevelbay/releases/tag/v0.3.0)。用过早期 Retro UI 预览版的用户可以参考[迁移说明](docs/teal98.zh-CN.md#从早期预览迁移)。
 
 代码、文档和项目原创素材采用 [MIT 许可](LICENSE)。Copyright (c) 2026 BevelBay contributors.

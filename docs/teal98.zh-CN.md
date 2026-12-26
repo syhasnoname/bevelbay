@@ -15,6 +15,8 @@ Teal98 是 BevelBay 的首款主题，内置英文和简体中文。页面使用
 | 单层菜单栏 | 基础主题、`themes/teal98/menubar.css` 和 `components/menubar.js` |
 | 用方向键切换的工具栏 | 基础主题、`themes/teal98/toolbar.css` 和 `components/toolbar.js` |
 | 单选目录树 | 基础主题、`themes/teal98/tree.css` 和 `components/tree.js` |
+| 给已有列表加阅读区 | [沿用原来的选择处理](../skills/bevelbay/references/reading.zh-CN.md) |
+| 独立或桌面海湾信箱 | [所需文件、布局和窗口注册](../skills/bevelbay/references/inbox.zh-CN.md) |
 | 文件管理器示例 | [样式、脚本与接入步骤](../skills/bevelbay/references/files.zh-CN.md) |
 | 单选列表 | 基础主题、`themes/teal98/collections.css` 和 `components/list.js` |
 | 确认弹窗 | 基础主题、`themes/teal98/collections.css` 和 `components/confirm.js` |
@@ -148,7 +150,7 @@ desk.open('welcome');
 ## 素材与范围
 
 - [灯塔标志](../skills/bevelbay/assets/brand/bevelbay.svg)为 32 × 32 网格的项目原创 SVG。展示页与 Skill 共用。
-- [8 个像素图标](../skills/bevelbay/assets/themes/teal98/icons.js)共有 17 张手绘网格，使用 SVG 输出。装饰图标需配可见文字或可访问名称。
+- [9 个像素图标](../skills/bevelbay/assets/themes/teal98/icons.js)共有 21 张手绘网格，使用 SVG 输出。装饰图标需配可见文字或可访问名称。
 - [三幅海景](../skills/bevelbay/assets/examples/scenes.js)及[草帽白猫](../skills/bevelbay/assets/examples/home.js)使用 Canvas 绘制。[设置页](../skills/bevelbay/assets/examples/preferences.html)包含三幅原创 SVG 缩略图。
 - [基础主题](../skills/bevelbay/assets/themes/teal98/theme.css)使用系统字体回退，未分发字体、操作系统资源或第三方图标。Teal98 是独立设计的复古网页主题。
 - 上述项目原创素材、代码和文档适用同一份 [MIT 许可](../LICENSE)。测试工具与浏览器单独安装，不随 Skill 分发。

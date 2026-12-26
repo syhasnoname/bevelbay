@@ -26,6 +26,64 @@ async function layout(page, stacked) {
   assert.deepEqual(measured, {stacked, beside:!stacked, overflow:[]});
 }
 
+async function readingFocus(article) {
+  const edge = await article.evaluate(el => {
+    const css = getComputedStyle(el);
+    const forced = matchMedia('(forced-colors: active)').matches;
+    return {forced, width:parseFloat(css.outlineWidth), offset:parseFloat(css.outlineOffset)};
+  });
+  // Scrolling text can reach either edge of the article, even with padding.
+  assert(edge.width >= (edge.forced ? 2 : 1) && edge.offset >= 0,
+    'Reading focus must stay outside the text: ' + JSON.stringify(edge));
+}
+
+async function shortWindow(browser, height, embedded = false) {
+  const page = await browser.newPage(viewport(embedded ? 960 : 624, height));
+  const article = page.locator('#reading');
+  // At 672 and 410 the article is 402px wide in both layouts.
+  const [wide, narrow] = embedded ? [672, 410] : [600, 599];
+  const resize = async width => {
+    if (embedded) await page.locator('main').evaluate((el,w) => el.style.maxWidth = w + 'px', width + 8);
+    else await page.setViewportSize({width:width + 24, height});
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+  };
+  const state = () => article.evaluate(el => {
+    const box = el.getBoundingClientRect();
+    return {focused:document.activeElement === el, top:box.top, bottom:box.bottom,
+      width:box.width, scroll:el.scrollTop};
+  });
+  try {
+    await page.goto(entry + '?lang=en');
+    await resize(wide);
+    const query = embedded ? 'postcard' : 'pier';
+    await page.locator('#query').fill(query);
+    const move = embedded ? [] : ['ArrowDown','ArrowDown'];
+    for (const key of ['Tab','Tab',...move,'Enter','Tab']) await page.keyboard.press(key);
+    if (embedded) await article.evaluate(el => el.scrollTop = 42);
+    const before = await state();
+    assert(before.focused && before.bottom > 0 && before.top < height);
+    await resize(narrow);
+    const after = await state();
+    assert(after.focused && after.top >= 1 && after.bottom <= height - 1,
+      'Focused message moved out of view when stacking: ' + JSON.stringify(after));
+    if (embedded) {
+      assert.equal(after.width, before.width);
+      assert.equal(after.scroll, 42);
+    }
+    assert.equal(await page.locator('#query').inputValue(), query);
+    assert.equal(await page.locator('#confirmed').innerText(), '1');
+    assert.match(await article.innerText(), embedded ? /M-06/ : /M-03/);
+    await page.evaluate(() => scrollTo(0, 0));
+    await resize(narrow - 1);
+    assert.equal(await page.evaluate(() => scrollY), 0, 'Respect manual scrolling away from the message');
+    await page.locator('#query').focus();
+    await resize(wide);
+    await resize(narrow);
+    assert.equal(await page.evaluate(() => scrollY), 0, 'Do not scroll the focused search field away');
+    console.log(engine, embedded ? 'host' : 'viewport', height, 'mail-search short window passed');
+  } finally { await page.close(); }
+}
+
 async function run(browser, width, height, touch, lang) {
   const other = lang === 'en' ? 'zh-CN' : 'en';
   const page = await browser.newPage({...viewport(width,height,touch),locale:other});
@@ -98,6 +156,12 @@ async function run(browser, width, height, touch, lang) {
     await focus('list');
     await key('Tab');
     await focus('reading');
+    await readingFocus(article);
+    if (engine === 'chromium') {
+      await page.emulateMedia({forcedColors:'active'});
+      await readingFocus(article);
+      await page.emulateMedia({forcedColors:'none'});
+    }
     await key('Shift+Tab');
     await focus('list');
     await activate('refresh');
@@ -141,6 +205,9 @@ async function run(browser, width, height, touch, lang) {
 (async () => {
   const browser = await launch();
   try {
+    await shortWindow(browser, 480);
+    await shortWindow(browser, 340);
+    await shortWindow(browser, 340, true);
     await run(browser,1180,800,false,'en');
     await run(browser,320,568,true,'zh-CN');
     await run(browser,360,640,true,'en');

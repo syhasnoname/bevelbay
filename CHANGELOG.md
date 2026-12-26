@@ -4,6 +4,12 @@
 
 ## English
 
+### 0.4.0-rc.1 · Release candidate
+
+- Try [Bay Mail](skills/bevelbay/assets/examples/inbox.html) on its own or in a resizable desktop window. Return to the same message and passage after switching apps or closing and reopening the window.
+- In Mail search, keyboard focus stays visible when a narrow window moves the reading pane below the list. The focus outline sits outside the text.
+- Add [a reading pane](skills/bevelbay/references/reading.md) to a list you already have. The [editing guide](skills/bevelbay/references/changes.md) covers changing one translation and undoing one request while keeping later edits. See the [candidate notes](docs/releases/0.4.0-rc.1.md) for installation and upgrade steps.
+
 ### 0.3.0
 
 - Use a menu bar, toolbar or folder tree on its own, or try them together in [File Manager](skills/bevelbay/assets/examples/files.html). Switch languages or move between folders without losing your selection.
@@ -95,6 +101,12 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.4.0-rc.1 · 候选版
+
+- [海湾信箱](skills/bevelbay/assets/examples/inbox.html)可以独立打开，也可以放进能调节大小的桌面窗口。切换任务或关闭重开后，能回到同一封信继续读。
+- 在邮件搜索里用键盘阅读时，收窄窗口让正文移到列表下方，仍能看到正在阅读的区域。焦点框也移到了文字外侧。
+- 已有列表的页面可以只加[阅读区](skills/bevelbay/references/reading.zh-CN.md)。[续改指南](skills/bevelbay/references/changes.zh-CN.md)介绍怎样只改一种语言，以及怎样单独撤回一次请求并保留后来的修改。安装和升级步骤见[候选版说明](docs/releases/0.4.0-rc.1.md#简体中文)。
 
 ### 0.3.0
 
