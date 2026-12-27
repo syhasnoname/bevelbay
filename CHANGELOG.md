@@ -4,6 +4,12 @@
 
 ## English
 
+### 0.7.0
+
+- Open the [bookmark manager in Teal98 or CobaltXP](docs/releases/0.7.0.md#english). The two versions share one script. CobaltXP now supports single-selection lists and confirmation dialogs.
+- The Skill shows how to restyle one collection and its dialog, keep manual edits and return focus after a cancellation. The source includes a two-collection example and checks for layout shifts in forced colors.
+- Upgrading from 0.6.0? CobaltXP text fields now use 16px type when the viewport is 480px wide or narrower, or the primary pointer is coarse. The [upgrade guide](docs/releases/0.7.0.md#install-or-upgrade-from-060) covers existing sites and customized installations.
+
 ### 0.7.0-rc.1 · Internal release candidate
 
 - CobaltXP now styles single-selection lists and confirmation dialogs. [Try the bookmark manager in either theme](docs/releases/0.7.0-rc.1.md#english) or remove a simulated print job.
@@ -194,6 +200,12 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.7.0
+
+- [书签管理器](docs/releases/0.7.0.md#简体中文)有 Teal98 和 CobaltXP 两种主题，两版共用一份脚本。CobaltXP 新增单选列表和确认框。
+- Skill 说明了怎样只给一组书签和它的弹窗换肤、保留手改，以及取消操作后如何恢复焦点。源码包提供两组书签共存的示例和强制颜色下的布局对照检查。
+- 窄屏或主指针为粗指针时，CobaltXP 文本框改用 16px 字号。已有站点或定制过 Skill 的用户请查看[升级指南](docs/releases/0.7.0.md#安装或从-060-升级)。
 
 ### 0.7.0-rc.1 · 内部候选版
 

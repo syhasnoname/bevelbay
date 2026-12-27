@@ -97,9 +97,9 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 
 ## 版本与许可
 
-当前源码为 [0.7.0-rc.1 内部候选版](docs/releases/0.7.0-rc.1.md#简体中文)。打开 [Teal98](skills/bevelbay/assets/examples/bookmarks.html?lang=zh-CN) 或 [CobaltXP](skills/bevelbay/assets/examples/bookmarks-xp.html?lang=zh-CN) 书签管理器，也可以复制[两套书签共存的测试页](tests/fixtures/bookmark-host/index.html?lang=zh-CN)，让编程助手只给个人书签和它的删除确认框换肤。
+[BevelBay 0.7.0](docs/releases/0.7.0.md#简体中文) 为 CobaltXP 新增单选列表和确认框。打开 [Teal98](skills/bevelbay/assets/examples/bookmarks.html?lang=zh-CN) 或 [CobaltXP](skills/bevelbay/assets/examples/bookmarks-xp.html?lang=zh-CN) 书签管理器，也可以复制[两套书签共存的测试页](tests/fixtures/bookmark-host/index.html?lang=zh-CN)，让编程助手只给个人书签和它的删除确认框换肤。
 
-[BevelBay 0.6.0](docs/releases/0.6.0.md#简体中文) 新增 CobaltXP，适合表单和小工具。已有的 Teal98 页面无需改动。如果改过 Skill，请按发行说明中的升级步骤保留手改。
+[BevelBay 0.6.0](docs/releases/0.6.0.md#简体中文) 新增 CobaltXP，适合表单和小工具。已有的 Teal98 页面无需改动。如果改过 Skill，请按 [0.7.0 升级说明](docs/releases/0.7.0.md#安装或从-060-升级)保留手改。
 
 从 [BevelBay 0.5.0](docs/releases/0.5.0.md#简体中文) 起，源码 ZIP 中还提供了评测工具。
 

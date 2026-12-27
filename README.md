@@ -97,9 +97,9 @@ Already using the fixed tasks? [Set aside a fresh task](evals/benchmark/holdout.
 
 ## Version and license
 
-This checkout contains the [0.7.0-rc.1 internal release candidate](docs/releases/0.7.0-rc.1.md#english). Try the bookmark manager in [Teal98](skills/bevelbay/assets/examples/bookmarks.html?lang=en) or [CobaltXP](skills/bevelbay/assets/examples/bookmarks-xp.html?lang=en). In a copy of the [two-collection test page](tests/fixtures/bookmark-host/index.html?lang=en), ask your assistant to restyle only the personal bookmarks and their delete dialog.
+[BevelBay 0.7.0](docs/releases/0.7.0.md#english) brings lists and confirmation dialogs to CobaltXP. Try the bookmark manager in [Teal98](skills/bevelbay/assets/examples/bookmarks.html?lang=en) or [CobaltXP](skills/bevelbay/assets/examples/bookmarks-xp.html?lang=en). In a copy of the [two-collection test page](tests/fixtures/bookmark-host/index.html?lang=en), ask your assistant to restyle only the personal bookmarks and their delete dialog.
 
-[BevelBay 0.6.0](docs/releases/0.6.0.md#english) adds CobaltXP for forms and small tools. Existing Teal98 pages need no changes. If you customized your Skill, follow the upgrade steps in the release notes to keep your edits.
+[BevelBay 0.6.0](docs/releases/0.6.0.md#english) adds CobaltXP for forms and small tools. Existing Teal98 pages need no changes. For customized installations, see the [0.7.0 upgrade guide](docs/releases/0.7.0.md#install-or-upgrade-from-060).
 
 [BevelBay 0.5.0](docs/releases/0.5.0.md#english) introduced the benchmark tools in the source ZIP.
 
