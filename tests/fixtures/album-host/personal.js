@@ -110,15 +110,6 @@
         initial = null;
       }
     }, {signal});
-    for (const button of row.children) {
-      button.addEventListener('keydown', e => {
-        // Avoid treating a legacy IME signal as navigation. Keep its native default.
-        if (e.keyCode !== 229 || e.isComposing || e.defaultPrevented ||
-            e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-        if (['ArrowLeft','ArrowRight','Home','End'].includes(e.key) ||
-            (e.key === 'Enter' && e.repeat)) e.stopPropagation();
-      }, {signal});
-    }
     return () => { events.abort(); bar.destroy(); unmark(); };
   }
 

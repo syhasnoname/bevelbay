@@ -42,6 +42,33 @@ async function layout(page, compact) {
   }, compact);
 }
 
+// Each synthetic signal starts at the same button. The parent must see the
+// original event with its cancellation state intact, even on a held Enter.
+async function ignoredKeys(button) {
+  await button.evaluate(start => {
+    const flags = [{isComposing:true}, {keyCode:229}, {altKey:true}, {ctrlKey:true},
+      {metaKey:true}, {shiftKey:true}, {handled:true}];
+    const inputs = ['ArrowLeft','ArrowRight','Home','End',' ','Enter'].map(key => ({key}));
+    inputs.push({key:'Enter',repeat:true});
+    for (const init of flags) {
+      for (const input of inputs) {
+        start.focus();
+        const e = new KeyboardEvent('keydown',{bubbles:true,cancelable:true,...input,...init});
+        if (init.keyCode && e.keyCode !== init.keyCode) throw Error('Missing legacy key code');
+        if (init.isComposing && !e.isComposing) throw Error('Missing composition flag');
+        if (init.handled) e.preventDefault();
+        let seen;
+        document.addEventListener('keydown', event => { seen = event; }, {once:true});
+        start.dispatchEvent(e);
+        if (seen !== e || e.defaultPrevented !== !!init.handled ||
+            document.activeElement !== start || start.tabIndex !== 0) {
+          throw Error('Toolbar intercepted ' + JSON.stringify({input,init}));
+        }
+      }
+    }
+  });
+}
+
 async function demo(page, theme, lang, mode) {
   const xp = theme === 'cobaltxp';
   const touch = mode === 'tap';
@@ -108,15 +135,7 @@ async function demo(page, theme, lang, mode) {
     await key(input);
     assert.equal(await focus(), dest, input);
   }
-  // Controlled key signals, independent of the real keyboard paths.
-  await button('next').evaluate(n => {
-    for (const init of [{isComposing:true}, {keyCode:229}, {ctrlKey:true}, {handled:true}]) {
-      const e = new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true,...init});
-      if (init.handled) e.preventDefault();
-      n.dispatchEvent(e);
-      if (document.activeElement !== n) throw Error('Unexpected navigation');
-    }
-  });
+  await ignoredKeys(button('next'));
   await check(2,false);
   await key('End');
   const off = await style();
@@ -182,6 +201,7 @@ async function isolated(page) {
     await key('Tab');
     assert.equal(await active(),id);
   }
+  await ignoredKeys(page.locator('#two [data-command=prev]'));
   await key('ArrowRight');
   await key('Space');
   await key('Shift+Tab');
@@ -221,6 +241,7 @@ async function isolated(page) {
   await key('Tab');
   assert.equal(await active(),'one-next');
   await page.evaluate(() => BevelBay.createToolbar(document.querySelector('#one')).focus());
+  await ignoredKeys(page.locator('#one [data-command=next]'));
   await key('Enter');
   await page.evaluate(() => second.focus());
   assert.equal(await active(),'two-next');

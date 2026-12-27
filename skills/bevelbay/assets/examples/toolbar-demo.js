@@ -63,11 +63,6 @@
     render();
   }
 
-  // Some IMEs report 229 without setting isComposing. Only guard the demo's buttons.
-  row.addEventListener('keydown', event => {
-    if (!event.isComposing && event.keyCode === 229 &&
-        ['ArrowLeft','ArrowRight','Home','End','Enter',' '].includes(event.key)) event.preventDefault();
-  });
   const toolbar = ui.createToolbar(row, {onCommand});
   ui.bindLanguage(find('#language'), lang => {
     locale = lang;

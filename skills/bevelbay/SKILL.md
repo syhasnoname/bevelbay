@@ -46,6 +46,8 @@ Keep ordinary buttons individually tabbable for styling alone. Add a [toolbar](r
 
 For [one existing row](references/commands.md#bay-photo-club) ([局部接入](references/commands.zh-CN.md#海湾摄影社)), check instance ownership, parent shortcuts, space and loaded resources. If Tab requirements conflict or imports are duplicated, stop before editing or copying files and explain what needs approval.
 
+For [IME input](references/commands.md#toolbars-and-input-methods) ([工具栏与输入法](references/commands.zh-CN.md#工具栏与输入法)), verify that the loaded `toolbar.js` and host shortcuts both ignore `keydown` when `event.isComposing || event.keyCode === 229`. Update existing scripts only with permission.
+
 For a standalone album with thumbnails, reordering, favorites and per-photo notes, use [Bay Album](references/commands.md#bay-album) ([海湾相册](references/commands.zh-CN.md#海湾相册)). For a toolbar alone, keep the host's data and actions. Use the [Teal98 desktop](assets/examples/index.html) for a slideshow window and [album settings](assets/examples/album-pair.html) for forms.
 
 ## Teal98 components

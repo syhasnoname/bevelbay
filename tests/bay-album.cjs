@@ -134,8 +134,10 @@ async function keyboard(page, lang) {
     for (const init of [{isComposing:true},{keyCode:229},{ctrlKey:true},{shiftKey:true},{handled:true}]) {
       const e = new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true,...init});
       if (init.handled) e.preventDefault();
+      let seen;
+      document.addEventListener('keydown', event => { seen = event; }, {once:true});
       n.dispatchEvent(e);
-      if (document.activeElement !== n || e.defaultPrevented !== !!init.handled) throw Error('Unexpected key handling');
+      if (seen !== e || document.activeElement !== n || e.defaultPrevented !== !!init.handled) throw Error('Unexpected key handling');
     }
   });
   const language = page.locator('#language');

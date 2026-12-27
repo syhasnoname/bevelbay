@@ -159,6 +159,12 @@ Choose **Next** once to reach page 2. Both commands should now be available. Adv
 - Arrow keys still bubble. Check ancestor listeners in both capture and bubble phases. Host shortcuts should skip toolbar and editable targets and handled events. If a protected listener needs changes, stop and explain the permission needed.
 - In [Photo Desk](../assets/examples/commands.html), the app also routes Enter on the [list](collections.md) to the same open action. Scope such shortcuts to the owning element. Skip repeated keydowns, composition, modified keys and handled events. Leave desktop Shift+Arrow and host shortcuts intact.
 
+## Toolbars and input methods
+
+- **Check the script.** Compare the installed `toolbar.js` with the copy the page loads. Older copies may check only `isComposing`. Explain any gap and update only with permission. Preserve local edits and recheck other toolbars sharing the file. Never load a second copy.
+- **Keep shortcuts local.** In both themes the toolbar’s `keydown` handler returns early when `event.isComposing || event.keyCode === 229`, before navigation or repeat suppression. Host shortcuts need the same check. Leave defaults and propagation intact. Skip extra Enter guards on toolbar buttons.
+- **Verify.** Open [Bay Album](commands.md#bay-album) and focus **Next**. Test each signal separately using bubbling, cancelable `keydown` events for `ArrowRight` and `Enter` (`repeat: true` for Enter). Check that both bubble past the toolbar, `defaultPrevented` and `document.activeElement` stay unchanged and no command runs. Press Right normally to focus **Favorite**. Hold Enter, release and press again. Expect one toggle per press. Type in **Photo note**. Report synthetic events and real IME tests separately.
+
 ## Bay Photo Club
 
 Try this offline in `tests/fixtures/album-host/` in the **source archive**. The Skill ZIP omits this host. Open `index.html` for the original and `demo.html` for the comparison. Append `?lang=en` or `?lang=zh-CN`. In the demo, write a personal note on P-02, then try the three modes below.

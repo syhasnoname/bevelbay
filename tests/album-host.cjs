@@ -139,8 +139,10 @@ async function interaction(page, site, mode) {
     for (const init of [{keyCode:229},{isComposing:true},{altKey:true},{handled:true}]) {
       const event = new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true,...init});
       if (init.handled) event.preventDefault();
+      let seen;
+      document.addEventListener('keydown', e => { seen = e; }, {once:true});
       button.dispatchEvent(event);
-      if (event.defaultPrevented !== !!init.handled || document.activeElement !== button) {
+      if (seen !== event || event.defaultPrevented !== !!init.handled || document.activeElement !== button) {
         throw Error('Unexpected handling of an IME, modified or consumed key');
       }
     }

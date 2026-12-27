@@ -159,6 +159,12 @@ const unmount = mountReader(document.querySelector('#reader'));
 - 方向键仍会冒泡。检查上层捕获和冒泡监听，宿主快捷键应跳过工具栏、可编辑目标和已处理的事件。必须修改受保护的监听时先停手，说明所需权限。
 - [照片工作台](../assets/examples/commands.html)中，应用把[列表](collections.zh-CN.md)上的回车也接到同一个打开操作。这类按键只在所属元素上处理，跳过长按产生的重复按键、输入法组合、带修饰键和已处理的事件。保留桌面的 Shift 加方向键移窗和宿主快捷键。
 
+## 工具栏与输入法
+
+- **核对脚本**。对照安装包里的 `toolbar.js` 和页面实际加载的副本。旧版可能只检查 `isComposing`。发现缺口先说明，获准后才更新。保留手改，复查共用该文件的其他工具栏。不要重复加载脚本。
+- **限定快捷键范围**。两种主题的工具栏在 `keydown` 中遇到 `event.isComposing || event.keyCode === 229` 就直接返回，跳过导航和长按回车保护。宿主快捷键也要自行判断并提前返回。保留默认行为和事件传播。工具栏按钮无需再加一层回车保护。
+- **验证**。打开[海湾相册](commands.zh-CN.md#海湾相册)，聚焦「下一张」。每次只带一种组合输入信号，派发可冒泡、可取消的 `keydown` 事件，分别测试 `ArrowRight` 和 `Enter`（回车设 `repeat: true`）。确认事件冒泡到工具栏外、`defaultPrevented` 和 `document.activeElement` 不变，且命令未执行。正常按右方向键应聚焦「收藏」。长按回车，松开后再按，两次按下各切换一次。再在「照片手记」中输入文字。合成事件与真实输入法测试分开报告。
+
 ## 海湾摄影社
 
 在**源码包**的 `tests/fixtures/album-host/` 里离线试用。Skill 压缩包不含这个宿主。打开 `index.html` 看原页，打开 `demo.html` 做对照。可在地址末尾加 `?lang=en` 或 `?lang=zh-CN`。在对照页给个人相册的 P-02 写下手记，再试下表三种模式。

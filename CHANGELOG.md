@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.8.0-alpha.5 · Internal preview
+
+- [Keep the toolbar out of the way while typing](docs/releases/0.8.0-alpha.5.md#english). Both themes now leave composition keystrokes to the input method, including events that report only key code 229. The guides cover shortcuts your app handles itself.
+
 ### 0.8.0-alpha.4 · Internal evaluation
 
 - [Check a toolbar change](docs/releases/0.8.0-alpha.4.md#english) before and after a teammate edits the same page. This checkpoint keeps the alpha.3 Skill and runtime files.
@@ -216,6 +220,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.8.0-alpha.5 · 内部预览
+
+- [工具栏与输入法](docs/releases/0.8.0-alpha.5.md#简体中文)。两套主题的工具栏现在都跳过组合输入按键，包括只报告键码 229 的事件。双语指引补充了应用自定义快捷键的处理方法。
 
 ### 0.8.0-alpha.4 · 内部评测
 

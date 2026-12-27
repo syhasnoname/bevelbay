@@ -151,14 +151,6 @@
   app.addEventListener('keydown', e => {
     if (e.target.matches('button') && e.key === 'Enter' && e.repeat && !ignore(e)) e.preventDefault();
   });
-  for (const button of row.children) {
-    button.addEventListener('keydown', e => {
-      // Keep legacy IME signals out of the toolbar without canceling the default action.
-      if (e.keyCode !== 229 || e.isComposing || e.defaultPrevented || modified(e)) return;
-      if (['ArrowLeft','ArrowRight','Home','End'].includes(e.key) ||
-          (e.key === 'Enter' && e.repeat)) e.stopPropagation();
-    });
-  }
   language.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' && e.button === 0 && app.contains(document.activeElement)) e.preventDefault();
   });
