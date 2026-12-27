@@ -42,8 +42,11 @@
   let records = samples;
   const query = byId('query');
   const root = byId('list');
-  const dialog = document.querySelector('dialog');
+  const app = root.closest('.bookmarks');
+  const dialog = document.querySelector('.bookmarks + dialog.rui-confirm');
   const remove = byId('remove');
+  const theme = document.body.classList.contains('rui-theme-cobaltxp') ? 'CobaltXP' : 'Teal98';
+  let confirming;
   let locale = ui.pageLocale();
   let t = text[locale];
   const list = ui.createList(root, {
@@ -88,20 +91,35 @@
   async function ask(trigger) {
     const target = current();
     if (!target || dialog.open) return;
+    confirming = target;
     byId('question').textContent = t.question(target[locale][0]);
     byId('target').textContent = target.url;
     if (!await ui.confirmAction(dialog, {trigger, fallback: query})) return;
     records = records.filter(row => row.id !== target.id);
     refresh();
+    // A Tab or click can move focus after native close but before the queued close event.
+    const active = document.activeElement;
+    if (active && active !== trigger && active !== document.body &&
+        !dialog.contains(active) && !active.matches(':disabled')) return;
     if (list.selectedId) list.focus();
     else query.focus();
   }
 
   byId('app-title').prepend(ui.icon('folder', 20));
   dialog.querySelector('.rui-confirm-body').prepend(ui.icon('help', 32));
+  const composing = event => event.isComposing || event.keyCode === 229;
+  const modified = event => event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
+  for (const section of [app, dialog]) {
+    section.addEventListener('keydown', event => {
+      // Older IMEs can send 229 without isComposing. Let the list skip that keystroke.
+      if (event.target === root && event.keyCode === 229) event.preventDefault();
+      if (event.target.matches('button') && ['Enter', ' '].includes(event.key) &&
+          (event.repeat || composing(event))) event.preventDefault();
+    }, {capture:true});
+  }
   query.addEventListener('input', () => refresh());
   query.addEventListener('keydown', event => {
-    if (event.isComposing) return;
+    if (event.defaultPrevented || composing(event) || modified(event) || event.repeat) return;
     if (event.key === 'Escape') clearSearch();
     if (list.selectedId && ['ArrowDown','Enter'].includes(event.key)) {
       event.preventDefault();
@@ -109,7 +127,8 @@
     }
   });
   root.addEventListener('keydown', event => {
-    if (event.key === 'Delete' && !event.repeat && !event.isComposing) {
+    if (event.key === 'Delete' && !event.defaultPrevented && !event.repeat &&
+        !composing(event) && !modified(event) && list.selectedId) {
       event.preventDefault();
       ask(root);
     }
@@ -125,8 +144,11 @@
   ui.bindLanguage(byId('language'), lang => {
     locale = lang;
     t = text[locale];
-    document.title = t.title + ' · Teal98';
-    for (const el of document.querySelectorAll('[data-copy]')) el.textContent = t[el.dataset.copy];
+    document.title = t.title + ' · ' + theme;
+    for (const section of [app, dialog]) {
+      for (const el of section.querySelectorAll('[data-copy]')) el.textContent = t[el.dataset.copy];
+    }
+    if (dialog.open && confirming) byId('question').textContent = t.question(confirming[locale][0]);
     query.placeholder = t.placeholder;
     refresh();
   });
