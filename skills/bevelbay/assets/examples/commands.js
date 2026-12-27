@@ -86,7 +86,7 @@
   tools.querySelector('[data-command=open]').prepend(ui.icon('folder', 16));
   // A held Enter follows focus into the dialog and back to its opener.
   function previewKey(event) {
-    if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing ||
+    if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
         event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
     if (event.repeat) {
       event.preventDefault();

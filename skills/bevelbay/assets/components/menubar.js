@@ -248,8 +248,8 @@
     }
 
     root.addEventListener('keydown', event => {
-      if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey ||
-          event.altKey || event.shiftKey) return;
+      if (event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
+          event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       const {key, target} = event;
       const entry = groups.find(g => g.trigger === target);
       if (!entry && !opened?.items.includes(target)) return;
