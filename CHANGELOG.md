@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.7.1
+
+- [Fix toolbar focus during text composition](docs/releases/0.7.1.md#english). In Photo Desk, choosing a character with the left arrow could move focus from Next to Previous.
+
 ### 0.7.0
 
 - Open the [bookmark manager in Teal98 or CobaltXP](docs/releases/0.7.0.md#english). The two versions share one script. CobaltXP now supports single-selection lists and confirmation dialogs.
@@ -200,6 +204,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.7.1
+
+- [修复选字时工具栏焦点移错的问题](docs/releases/0.7.1.md#简体中文)。在照片工作台中，按左方向键选字时，焦点可能从“下一张”跳到“上一张”。
 
 ### 0.7.0
 
