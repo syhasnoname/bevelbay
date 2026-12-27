@@ -4,6 +4,11 @@
 
 ## English
 
+### 0.8.0
+
+- Lists now ignore navigation keys marked with input method code 229. This keeps the next action on the selected record.
+- [Use a toolbar in either theme](docs/releases/0.8.0.md#english). Reorder photos in Bay Album, or try adding a CobaltXP toolbar to one part of an existing page. The guide explains how to keep the surrounding controls and shortcuts intact.
+
 ### 0.8.0-rc.1 · Internal release candidate
 
 - [Try one toolbar in two themes](docs/releases/0.8.0-rc.1.md#english). Rearrange photos in Bay Album, then add a toolbar to just one album in Bay Photo Club.
@@ -228,6 +233,11 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.8.0
+
+- 列表现在会放行输入法标记为 229 的导航键，下一步操作仍针对原先选中的记录。
+- [在两套主题中使用工具栏](docs/releases/0.8.0.md#简体中文)。试试在海湾相册中调整照片顺序，或只给现有页面的一处按钮接入 CobaltXP 工具栏。指南介绍了如何保留周围控件和快捷键的原有行为。
 
 ### 0.8.0-rc.1 · 内部候选版
 

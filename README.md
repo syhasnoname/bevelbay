@@ -97,7 +97,7 @@ Already using the fixed tasks? [Set aside a fresh task](evals/benchmark/holdout.
 
 ## Version and license
 
-[0.8.0-rc.1](docs/releases/0.8.0-rc.1.md#english) is an internal release candidate. Try Bay Album in [Teal98](skills/bevelbay/assets/examples/bay-album.html?lang=en) or [CobaltXP](skills/bevelbay/assets/examples/bay-album-xp.html?lang=en). In the [photo club demo](tests/fixtures/album-host/demo.html?lang=en), switch just the personal album from ordinary buttons to a toolbar and back again.
+[0.8.0](docs/releases/0.8.0.md#english) brings the same keyboard controls to both themes. Try Bay Album in [Teal98](skills/bevelbay/assets/examples/bay-album.html?lang=en) or [CobaltXP](skills/bevelbay/assets/examples/bay-album-xp.html?lang=en). In the [photo club demo](tests/fixtures/album-host/demo.html?lang=en), switch just the personal album from ordinary buttons to a toolbar and back again.
 
 [BevelBay 0.7.0](docs/releases/0.7.0.md#english) brings lists and confirmation dialogs to CobaltXP. Try the bookmark manager in [Teal98](skills/bevelbay/assets/examples/bookmarks.html?lang=en) or [CobaltXP](skills/bevelbay/assets/examples/bookmarks-xp.html?lang=en). In a copy of the [two-collection test page](tests/fixtures/bookmark-host/index.html?lang=en), ask your assistant to restyle only the personal bookmarks and their delete dialog.
 

@@ -119,6 +119,20 @@ async function queue(page, lang, touch, embedded = false) {
   if (!touch) {
     await key('Tab');
     assert(await focus(list));
+    // An IME can report 229 alone. Leave navigation and the next removal target untouched.
+    for (const name of ['ArrowUp', 'ArrowDown', 'Home', 'End']) {
+      const result = await list.evaluate((n, key) => {
+        const event = new KeyboardEvent('keydown', {key, keyCode:229, bubbles:true, cancelable:true});
+        const top = n.scrollTop;
+        let bubbled = false;
+        document.addEventListener('keydown', e => { bubbled = e === event; }, {once:true});
+        n.dispatchEvent(event);
+        return [event.keyCode, event.isComposing, event.defaultPrevented, bubbled,
+          n === document.activeElement, n.scrollTop === top, n.querySelector('[aria-selected=true]').dataset.id];
+      }, name);
+      assert.deepEqual(result, [229, false, false, true, true, true, '102'], 'IME navigation: ' + name);
+    }
+    await active('102');
     await list.evaluate(n => {
       for (const init of [{repeat:true}, {isComposing:true}, {ctrlKey:true}, {keyCode:229}]) {
         n.dispatchEvent(new KeyboardEvent('keydown', {key:'Delete', bubbles:true, ...init}));
