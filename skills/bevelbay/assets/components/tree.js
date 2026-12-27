@@ -214,7 +214,8 @@
       if (!toggle) onActivate?.(node.id);
     }, {signal});
     root.addEventListener('keydown', event => {
-      if (!active || event.target !== root || event.defaultPrevented || event.isComposing ||
+      if (!active || event.target !== root || event.defaultPrevented ||
+          event.isComposing || event.keyCode === 229 ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       const {key} = event;
       let next = active;

@@ -186,7 +186,8 @@
     search();
   });
   root.addEventListener('keydown', event => {
-    if (event.key !== 'Enter' || !list.selectedId || event.defaultPrevented || event.isComposing ||
+    if (event.key !== 'Enter' || !list.selectedId || event.defaultPrevented ||
+        event.isComposing || event.keyCode === 229 ||
         event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     if (!event.repeat) byId('confirmed').value = Number(byId('confirmed').value) + 1;

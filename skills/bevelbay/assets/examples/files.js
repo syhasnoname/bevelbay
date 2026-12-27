@@ -383,8 +383,8 @@
     }
     listRoot.addEventListener('scroll', remember, {signal});
     app.addEventListener('keydown', event => {
-      if (event.defaultPrevented || event.isComposing || event.shiftKey || event.altKey ||
-          event.ctrlKey || event.metaKey || app.hidden) return;
+      if (event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
+          event.shiftKey || event.altKey || event.ctrlKey || event.metaKey || app.hidden) return;
       if (preview && event.key === 'Escape') {
         event.preventDefault();
         returnToBrowser();

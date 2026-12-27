@@ -390,7 +390,7 @@
       }
     }, {signal});
     app.addEventListener('keydown', event => {
-      if (app.hidden || event.defaultPrevented || event.isComposing ||
+      if (app.hidden || event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (event.key === 'Escape' && (pane !== 'list' || browsing)) {
         event.preventDefault();

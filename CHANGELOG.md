@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.8.1
+
+- [Keep keyboard focus in place during text composition](docs/releases/0.8.1.md#english). Menus, folder trees and shortcuts in four example apps now ignore keys marked with input method code 229.
+
 ### 0.8.0
 
 - Lists now ignore navigation keys marked with input method code 229. This keeps the next action on the selected record.
@@ -233,6 +237,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.8.1
+
+- [输入法选字时保留操作目标](docs/releases/0.8.1.md#简体中文)。菜单、目录树和四个示例应用的快捷键现在会忽略标有键码 229 的按键。
 
 ### 0.8.0
 
