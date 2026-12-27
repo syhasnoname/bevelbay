@@ -130,6 +130,26 @@ async function check(browser, locale, touch) {
   await hit(modal.locator('#close'));
   await hit(list.getByRole('option').first());
   await selected(1);
+  // Some input methods report 229 alone. Keep Next focused and let the host see both events.
+  await hit(list.getByRole('option').nth(1));
+  await selected(2);
+  const signals = await tool('next').evaluate(button => ['Enter', 'ArrowLeft'].map(key => {
+    button.focus();
+    const event = new KeyboardEvent('keydown', {key, keyCode:229, repeat:key === 'Enter',
+      bubbles:true, cancelable:true});
+    let seen;
+    document.addEventListener('keydown', e => { seen = e; }, {once:true});
+    button.dispatchEvent(event);
+    return {key, code:event.keyCode, composing:event.isComposing, bubbled:seen === event,
+      prevented:event.defaultPrevented, focus:document.activeElement.dataset.command};
+  }));
+  assert.deepEqual(signals, ['Enter', 'ArrowLeft'].map(key => ({
+    key, code:229, composing:false, bubbled:true, prevented:false, focus:'next'
+  })));
+  await selected(2);
+  await press('Space');
+  await selected(3);
+  await focused(tool('open'));
   assert.deepEqual(errors, []);
   await page.close();
   console.log('PASS Photo Desk', engine, size.viewport.width, touch ? 'touch' : 'desktop', 'switched to', locale);

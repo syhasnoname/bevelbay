@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.8.0-rc.1 · Internal release candidate
+
+- [Try one toolbar in two themes](docs/releases/0.8.0-rc.1.md#english). Rearrange photos in Bay Album, then add a toolbar to just one album in Bay Photo Club.
+
 ### 0.8.0-alpha.5 · Internal preview
 
 - [Keep the toolbar out of the way while typing](docs/releases/0.8.0-alpha.5.md#english). Both themes now leave composition keystrokes to the input method, including events that report only key code 229. The guides cover shortcuts your app handles itself.
@@ -23,6 +27,10 @@
 ### 0.8.0-alpha.1 · Internal preview
 
 - [Try a standalone toolbar](docs/releases/0.8.0-alpha.1.md#english) in either theme. CobaltXP now shows pressed, focused and disabled commands. Both examples use the same keyboard controls.
+
+### 0.7.1
+
+- [Fix toolbar focus during text composition](docs/releases/0.7.1.md#english). In Photo Desk, choosing a character with the left arrow could move focus from Next to Previous.
 
 ### 0.7.0
 
@@ -221,6 +229,10 @@
 
 ## 简体中文
 
+### 0.8.0-rc.1 · 内部候选版
+
+- [试用两套主题共用的工具栏](docs/releases/0.8.0-rc.1.md#简体中文)。在海湾相册里调整照片顺序，再到海湾摄影社，试着只给个人相册接入工具栏。
+
 ### 0.8.0-alpha.5 · 内部预览
 
 - [工具栏与输入法](docs/releases/0.8.0-alpha.5.md#简体中文)。两套主题的工具栏现在都跳过组合输入按键，包括只报告键码 229 的事件。双语指引补充了应用自定义快捷键的处理方法。
@@ -240,6 +252,10 @@
 ### 0.8.0-alpha.1 · 内部预览
 
 - [独立工具栏](docs/releases/0.8.0-alpha.1.md#简体中文)支持两种主题。CobaltXP 新增按下、键盘焦点和禁用状态，两版示例共用同一套键盘操作。
+
+### 0.7.1
+
+- [修复选字时工具栏焦点移错的问题](docs/releases/0.7.1.md#简体中文)。在照片工作台中，按左方向键选字时，焦点可能从“下一张”跳到“上一张”。
 
 ### 0.7.0
 

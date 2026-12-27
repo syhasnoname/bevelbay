@@ -49,12 +49,13 @@
 
 实现交互时，从触发控件追到弹窗，再分别追踪取消和确认后的回焦位置，包括触发控件消失或禁用时的替代目标。即使发起操作的处理函数忽略重复按键，长按回车仍可能误触新获焦的原生按钮。
 
-沿用宿主的绑定和清理方式，给涉及的每个原生按钮绑定一次以下 `keydown` 监听，包括弹窗按钮和回焦目标。自定义回车快捷键遇到重复按键、输入法组合、带修饰键或已处理的事件时，也要跳过命令派发。
+沿用宿主的绑定和清理方式，给涉及的每个原生按钮绑定一次以下 `keydown` 监听，包括弹窗按钮和回焦目标。BevelBay 工具栏已处理长按回车，无需给栏内按钮再绑定此监听。自定义回车快捷键遇到重复按键、输入法组合、带修饰键或已处理的事件时，也要跳过命令派发。
 
 ```js
 function guardHeldEnter(event) {
   if (event.key !== 'Enter' || !event.repeat || event.defaultPrevented ||
-      event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.isComposing || event.keyCode === 229 ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
 }
 ```

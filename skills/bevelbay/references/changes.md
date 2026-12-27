@@ -49,12 +49,13 @@ Never make content fit by clipping it, shrinking touch targets or moving protect
 
 When implementing interactions, trace focus from the trigger to the dialog and back after cancel or confirm. Include the fallback when the trigger disappears or becomes disabled. A held Enter can click a newly focused native button even if the original handler ignores repeats.
 
-Bind this `keydown` listener once to each involved native button, including dialog and return targets. Use the host's binding lifecycle. For custom Enter shortcuts, also skip dispatch on repeats, composition, modified or handled events.
+Bind this `keydown` listener once to each involved native button, including dialog and return targets. BevelBay toolbars already handle held Enter. Skip this listener on their buttons. Use the host's binding lifecycle. For custom Enter shortcuts, also skip dispatch on repeats, composition, modified or handled events.
 
 ```js
 function guardHeldEnter(event) {
   if (event.key !== 'Enter' || !event.repeat || event.defaultPrevented ||
-      event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.isComposing || event.keyCode === 229 ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
 }
 ```
