@@ -139,7 +139,7 @@
       select(row.dataset.id);
     }, { signal });
     root.addEventListener('keydown', event => {
-      if (index < 0 || event.defaultPrevented || event.isComposing ||
+      if (index < 0 || event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       let next;
       switch (event.key) {
