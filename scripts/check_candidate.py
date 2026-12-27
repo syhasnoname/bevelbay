@@ -30,6 +30,7 @@ def verify(folder, files_only):
                    "tests/states.cjs", "tests/scope.cjs", "tests/collections.cjs", "tests/confirm-focus.cjs", "tests/cobalt-collections.cjs",
                    "tests/tools.cjs", "tests/bookmarks.cjs", "tests/dual-bookmarks.cjs",
                    "tests/bookmark-host.cjs", "tests/commands.cjs", "tests/toolbar.cjs", "tests/bay-album.cjs",
+                   "tests/album-host.cjs",
                    "tests/photo-desk.cjs", "tests/tree.cjs", "tests/folders.cjs",
                    "tests/files.cjs", "tests/file-manager.cjs", "tests/mail-search.cjs", "tests/inbox.cjs", "tests/inbox-desktop.cjs",
                    "evals/check-delivery.cjs"]:

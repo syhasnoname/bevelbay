@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.8.0-alpha.3 · Internal preview
+
+- [Bay Photo Club](docs/releases/0.8.0-alpha.3.md#english) shows how to style one set of buttons and, with permission, give it keyboard navigation. The source includes the original page so you can check exactly what changed.
+
 ### 0.8.0-alpha.2 · Internal preview
 
 - [Bay Album](docs/releases/0.8.0-alpha.2.md#english) uses one script for both themes. Reorder photos without mixing up notes or favorites. Switch languages mid-edit and keep your selection.
@@ -208,6 +212,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.8.0-alpha.3 · 内部预览
+
+- [海湾摄影社](docs/releases/0.8.0-alpha.3.md#简体中文)展示了如何只给一组按钮换肤，以及经授权后怎样接入工具栏键盘导航。源码包保留了原页，方便逐项对照。
 
 ### 0.8.0-alpha.2 · 内部预览
 

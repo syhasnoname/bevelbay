@@ -97,6 +97,8 @@ Already using the fixed tasks? [Set aside a fresh task](evals/benchmark/holdout.
 
 ## Version and license
 
+[Try the photo club demo](tests/fixtures/album-host/demo.html?lang=en) in the [0.8.0-alpha.3 preview](docs/releases/0.8.0-alpha.3.md#english). Give the personal album XP buttons, then switch to a toolbar. Press Tab in each album to hear or see which controls take focus. The shared album keeps its original shortcuts.
+
 Try [Bay Album](docs/releases/0.8.0-alpha.2.md#english) in [Teal98](skills/bevelbay/assets/examples/bay-album.html?lang=en) or [CobaltXP](skills/bevelbay/assets/examples/bay-album-xp.html?lang=en). Give the two photos named `Bay.bmp` different notes, then swap their order. Each note stays with its photo.
 
 In the [0.8.0-alpha.1 preview](docs/releases/0.8.0-alpha.1.md#english), try the standalone toolbar in [CobaltXP](skills/bevelbay/assets/examples/toolbar-xp.html?lang=en) or [Teal98](skills/bevelbay/assets/examples/toolbar.html?lang=en). Use the arrow keys to move between buttons, then press Space to mark a favorite.

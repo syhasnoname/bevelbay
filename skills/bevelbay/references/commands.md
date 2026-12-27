@@ -159,6 +159,28 @@ Choose **Next** once to reach page 2. Both commands should now be available. Adv
 - Arrow keys still bubble. Check ancestor listeners in both capture and bubble phases. Host shortcuts should skip toolbar and editable targets and handled events. If a protected listener needs changes, stop and explain the permission needed.
 - In [Photo Desk](../assets/examples/commands.html), the app also routes Enter on the [list](collections.md) to the same open action. Scope such shortcuts to the owning element. Skip repeated keydowns, composition, modified keys and handled events. Leave desktop Shift+Arrow and host shortcuts intact.
 
+## Bay Photo Club
+
+Try this offline in `tests/fixtures/album-host/` in the **source archive**. The Skill ZIP omits this host. Open `index.html` for the original and `demo.html` for the comparison. Append `?lang=en` or `?lang=zh-CN`. In the demo, write a personal note on P-02, then try the three modes below.
+
+To try the calls yourself, make a sibling copy of `index.html` and add `<script defer src="personal.js"></script>` after `host.js`. Open the copy and run one line at a time in the console. This adapter only fits this host. Loading it leaves the buttons alone.
+
+| Demo | Console | Check |
+| --- | --- | --- |
+| XP buttons | `await window.personalTools.apply('style')` | Add only CobaltXP `theme.css`. Tab visits each available button in the group. |
+| XP toolbar | `await window.personalTools.apply('toolbar')` | Also use CobaltXP `toolbar.css` and `components/toolbar.js`. Tab enters once. Arrows move focus without changing photos. |
+| Original | `await window.personalTools.remove()` | Restore the ordinary buttons. Keep the current photo, favorites and notes. Executed JS stays available for reuse. |
+
+**Example request for an AI assistant**
+
+> Turn just the personal album’s existing buttons into an XP toolbar with one Tab stop and arrow navigation. Keep the actions and focus. Leave the shared album and everything outside the personal action area unchanged.
+
+- Stop before writing or copying if individual Tab stops are also mandatory, protected shortcuts conflict, space is insufficient or required files are missing from the kit, ambiguous or duplicated. Explain the smallest change needed.
+- Verify resolved paths and readiness. Load only missing pieces and share pending loads. If `apply` rejects, report the cause and keep the last working mode. Removing during a load must prevent a late mount.
+- Scope `.rui-theme-cobaltxp` to `#personal .space` and `.rui-btn` to its buttons. Only toolbar mode adds `.rui-toolbar` to `#personal-row`. Keep the host’s click delegation. Call `BevelBay.createToolbar(row)` once and refresh synchronously on the personal section’s `albumchange`.
+- Apply twice. One press toggles Favorite once. Check notes by album and ID, even for identical filenames. Compare headings, help, viewers, notes, shared album and footer at matching widths and states in normal and forced colors.
+- Reread files before each edit. Limit translation changes to the requested instance and language. When [undoing source edits](changes.md#undo-one-request), reverse only the requested step. Keep later translations, hand edits on the same tag and shared imports. If edits overlap ambiguously, stop before writing and clarify ownership.
+
 ## Focus and updates
 
 - **Menu bar.** Tab enters once. Left and Right switch headings. Enter, Space or Down opens a menu. Up and Down browse items, including those with `aria-disabled="true"`. Esc returns focus to the heading. On activation the popup closes and focus returns to the heading before `onCommand` runs. If the command opens a dialog, use the visible heading as the return target. Tab, outside clicks, loss of focus and `menu.close()` dismiss without pulling focus back.

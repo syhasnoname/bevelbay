@@ -97,6 +97,8 @@ BevelBay Skill 里有刚才用过的组件源码，也有写给编程助手的�
 
 ## 版本与许可
 
+在 [0.8.0-alpha.3 内部预览](docs/releases/0.8.0-alpha.3.md#简体中文)里打开[海湾摄影社](tests/fixtures/album-host/demo.html?lang=zh-CN)，先给个人相册的按钮换个外观，再启用工具栏。用 Tab 分别走一遍两个相册，看看焦点停在哪里。共享相册的操作保持原样。
+
 试试[海湾相册](docs/releases/0.8.0-alpha.2.md#简体中文)的 [Teal98 版](skills/bevelbay/assets/examples/bay-album.html?lang=zh-CN)或 [CobaltXP 版](skills/bevelbay/assets/examples/bay-album-xp.html?lang=zh-CN)。给两张同名的 `Bay.bmp` 写下不同的手记，再交换照片顺序。手记会跟着各自的照片走。
 
 [0.8.0-alpha.1 内部预览](docs/releases/0.8.0-alpha.1.md#简体中文)提供 [CobaltXP](skills/bevelbay/assets/examples/toolbar-xp.html?lang=zh-CN) 和 [Teal98](skills/bevelbay/assets/examples/toolbar.html?lang=zh-CN) 两种独立工具栏。用左右键移到「收藏」，再按空格给照片加上星标。

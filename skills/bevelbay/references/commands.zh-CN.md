@@ -159,6 +159,28 @@ const unmount = mountReader(document.querySelector('#reader'));
 - 方向键仍会冒泡。检查上层捕获和冒泡监听，宿主快捷键应跳过工具栏、可编辑目标和已处理的事件。必须修改受保护的监听时先停手，说明所需权限。
 - [照片工作台](../assets/examples/commands.html)中，应用把[列表](collections.zh-CN.md)上的回车也接到同一个打开操作。这类按键只在所属元素上处理，跳过长按产生的重复按键、输入法组合、带修饰键和已处理的事件。保留桌面的 Shift 加方向键移窗和宿主快捷键。
 
+## 海湾摄影社
+
+在**源码包**的 `tests/fixtures/album-host/` 里离线试用。Skill 压缩包不含这个宿主。打开 `index.html` 看原页，打开 `demo.html` 做对照。可在地址末尾加 `?lang=en` 或 `?lang=zh-CN`。在对照页给个人相册的 P-02 写下手记，再试下表三种模式。
+
+要亲自调用，在同一目录复制一份 `index.html`，在副本的 `host.js` 引用后加 `<script defer src="personal.js"></script>`。打开副本，在控制台逐行执行。这个脚本只适用于此宿主，单独加载不会改变按钮。
+
+| 对照页 | 控制台 | 核对 |
+| --- | --- | --- |
+| 仅换外观 | `await window.personalTools.apply('style')` | 只加 CobaltXP 的 `theme.css`。Tab 仍逐个访问组内可用按钮。 |
+| 启用工具栏 | `await window.personalTools.apply('toolbar')` | 再用 CobaltXP 的 `toolbar.css` 和 `components/toolbar.js`。Tab 只进入一次，方向键只移焦点，不翻图。 |
+| 原有按钮 | `await window.personalTools.remove()` | 恢复普通按钮，保留当前照片、收藏和手记。已执行的 JS 留在页面中供复用。 |
+
+**给 AI 的请求示例**
+
+> 只把个人相册的现有按钮接成 XP 工具栏，Tab 进入一次，方向键移动焦点。保留原操作和焦点。共享相册及个人操作区以外的内容和位置保持不变。
+
+- 若又要求逐个 Tab、受保护的快捷键冲突、空间不足、安装包缺件、依赖来源不明或已重复引用，先停手，连资源也不复制，说明最小调整方案。
+- 核对解析后的路径和加载状态，只补缺项。并发时共用加载请求。若 `apply` 失败，说明原因并保留上次有效状态。加载中途撤除后不能再挂载。
+- 只在 `#personal .space` 加 `.rui-theme-cobaltxp`，给其中的按钮加 `.rui-btn`。仅工具栏模式给 `#personal-row` 加 `.rui-toolbar`。沿用宿主点击委托，调用一次 `BevelBay.createToolbar(row)`，在个人相册派发 `albumchange` 时同步刷新。
+- 重复接入两次，按一次收藏只切换一次。同名照片也按相册和 ID 核对手记。在相同宽度和状态下，分别用普通色和强制颜色对照标题、帮助、查看区、手记、共享相册和页脚。
+- 每轮先重读文件。改译文只动指定实例的对应语言。[撤回源码改动](changes.zh-CN.md#只撤回某一轮)时只撤指定步骤，保留后续译文、同一标签上的手改和共享引用。改动交叠且归属不清时，先停手确认再写入。
+
 ## 焦点与更新
 
 - **菜单栏**。Tab 进入一次，左右键切换入口，回车、空格或下方向键展开。上下键浏览菜单项，设置了 `aria-disabled="true"` 的项仍可聚焦。Esc 收起并把焦点还给入口。执行命令时先收起弹层、聚焦入口，再调用 `onCommand`。若命令打开弹窗，关闭后可将焦点还给可见的菜单入口。Tab 离开、点击外部、失焦或调用 `menu.close()` 时收起，不抢回焦点。

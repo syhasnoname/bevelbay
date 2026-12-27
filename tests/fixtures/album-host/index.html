@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bay Photo Club</title>
+  <link rel="stylesheet" href="../../../skills/bevelbay/assets/themes/teal98/theme.css">
+  <link rel="stylesheet" href="host.css">
+  <script defer src="../../../skills/bevelbay/assets/locales/language.js"></script>
+  <script defer src="../../../skills/bevelbay/assets/examples/scenes.js"></script>
+  <script defer src="host.js"></script>
+</head>
+<body>
+  <div class="club">
+    <header class="mast">
+      <h1>Bay Photo Club</h1>
+      <button id="help" type="button" aria-controls="tips" aria-expanded="false">Help</button>
+      <button id="language" type="button">中</button>
+    </header>
+    <div id="tips" hidden></div>
+    <main>
+      <section id="personal" aria-labelledby="personal-title">
+        <h2 id="personal-title">Personal album</h2>
+        <div class="viewer" tabindex="0" role="group" aria-keyshortcuts="ArrowLeft ArrowRight">
+          <div class="photo"></div>
+          <div class="caption" aria-live="polite" aria-atomic="true">
+            <strong class="filename"></strong>
+            <span class="scene"></span>
+            <span class="photo-id"></span>
+            <span class="position"></span>
+          </div>
+        </div>
+        <div class="space">
+          <div class="band" id="personal-row" role="group" aria-labelledby="personal-title">
+            <button type="button" data-command="prev">Previous</button>
+            <button type="button" data-command="next">Next</button>
+            <button type="button" data-command="favorite" aria-pressed="false">Favorite</button>
+          </div>
+        </div>
+        <label for="personal-note">Personal note</label>
+        <textarea id="personal-note" rows="3" autocomplete="off"></textarea>
+      </section>
+      <section id="shared" class="rui98" aria-labelledby="shared-title">
+        <h2 id="shared-title">Shared album</h2>
+        <div class="viewer" tabindex="0" role="group" aria-keyshortcuts="ArrowLeft ArrowRight">
+          <div class="photo"></div>
+          <div class="caption" aria-live="polite" aria-atomic="true">
+            <strong class="filename"></strong>
+            <span class="scene"></span>
+            <span class="photo-id"></span>
+            <span class="position"></span>
+          </div>
+        </div>
+        <div class="space">
+          <div class="band" id="shared-row" role="group" aria-labelledby="shared-title">
+            <button type="button" class="rui-btn" data-command="prev">Previous</button>
+            <button type="button" class="rui-btn" data-command="next">Next</button>
+            <button type="button" class="rui-btn" data-command="favorite" aria-pressed="false">Favorite</button>
+          </div>
+        </div>
+        <label for="shared-note">Shared note</label>
+        <textarea id="shared-note" rows="3" autocomplete="off"></textarea>
+      </section>
+    </main>
+    <footer id="foot">Changes stay on this page until you reload.</footer>
+  </div>
+</body>
+</html>

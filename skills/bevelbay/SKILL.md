@@ -44,6 +44,8 @@ Before [restyling one tool](references/collections.md#scope-a-restyle) ([单个�
 
 Keep ordinary buttons individually tabbable for styling alone. Add a [toolbar](references/commands.md) ([工具栏](references/commands.zh-CN.md)) only when one Tab stop and arrow navigation are wanted and authorized. Load the chosen theme's `theme.css` then `toolbar.css`, and `assets/components/toolbar.js` once. Check older XP packages for missing styles. Keep existing clicks with `BevelBay.createToolbar(row)` or use `onCommand` as the sole action handler.
 
+For [one existing row](references/commands.md#bay-photo-club) ([局部接入](references/commands.zh-CN.md#海湾摄影社)), check instance ownership, parent shortcuts, space and loaded resources. If Tab requirements conflict or imports are duplicated, stop before editing or copying files and explain what needs approval.
+
 For a standalone album with thumbnails, reordering, favorites and per-photo notes, use [Bay Album](references/commands.md#bay-album) ([海湾相册](references/commands.zh-CN.md#海湾相册)). For a toolbar alone, keep the host's data and actions. Use the [Teal98 desktop](assets/examples/index.html) for a slideshow window and [album settings](assets/examples/album-pair.html) for forms.
 
 ## Teal98 components

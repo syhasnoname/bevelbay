@@ -1,0 +1,45 @@
+/* Keep all comparison controls outside the original club. */
+#compare {
+  box-sizing: border-box;
+  width: min(1144px, 100% - 24px);
+  margin: 12px auto 20px;
+  padding: 12px 16px;
+  border: 1px solid #aea998;
+  background: #fffbf2;
+  color: #292c29;
+  font: 15px/1.45 Arial, "Noto Sans CJK SC", sans-serif;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: space-between;
+  align-items: center;
+}
+#compare h2 { margin: 0; font-size: 16px; line-height: 1.3; }
+#compare div { display: flex; gap: 4px; flex-wrap: wrap; }
+#compare button {
+  color: inherit;
+  background: white;
+  border: 1px solid #655b4a;
+  min-height: 44px;
+  padding: 4px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+#compare button[aria-pressed=true] {
+  color: white;
+  background: #823017;
+  box-shadow: inset 0 -3px #e1a746;
+}
+#compare button[aria-disabled=true] { cursor: progress; }
+#compare button:hover { text-decoration: underline; text-underline-offset: 3px; }
+#compare button:focus-visible { outline: 2px solid #8b3a0b; outline-offset: 2px; }
+#compare p { flex-basis: 100%; margin: 0; }
+@media (max-width: 600px) {
+  #compare { padding: 10px; font-size: 14px; }
+  #compare div { width: 100%; }
+  #compare button { flex: 1; padding: 4px; }
+}
+@media (forced-colors: active) {
+  #compare button[aria-pressed=true] { outline: 3px double Highlight; outline-offset: -5px; }
+  #compare button:focus-visible { outline: 2px solid ButtonText; outline-offset: 1px; }
+}

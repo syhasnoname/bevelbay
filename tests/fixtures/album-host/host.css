@@ -1,0 +1,221 @@
+/* Bay Photo Club · contact sheets and pencil notes */
+body {
+  margin: 0;
+  color: #292c29;
+  background: #f3efe5;
+  font: 15px/1.45 Arial, "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+.club {
+  --ink: #292c29;
+  --rust: #9b391d;
+  --rule: #aea998;
+  --display: Georgia, "Times New Roman", "Noto Serif CJK SC", serif;
+  container: club / inline-size;
+  box-sizing: border-box;
+  max-width: 1168px;
+  margin: auto;
+  padding: 0 12px;
+  overflow-wrap: anywhere;
+}
+.mast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 32px 0 24px;
+  border-bottom: 4px double;
+  padding-bottom: 14px;
+}
+.mast h1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  margin: 0;
+  font: bold 42px/1.16 var(--display);
+  letter-spacing: -.03em;
+}
+/* Metal top plate, shutter, finder, leather and glass. */
+.mast h1::before {
+  content: "";
+  flex: none;
+  width: 1.24em;
+  height: .83em;
+  margin-top: .08em;
+  border-radius: .08em;
+  background:
+    radial-gradient(circle at 56% 45%, white 3%, transparent 4%),
+    radial-gradient(circle at 55% 58%, #273541 12%, #65818b 13% 17%, #121d21 18% 25%,
+      #e9e2cd 26% 29%, #232628 30% 34%, transparent 35%),
+    linear-gradient(#9a3919, #d85820) 9% 15% / 15% 11% no-repeat,
+    linear-gradient(#283135, #52646a) 88% 14% / 18% 13% no-repeat,
+    linear-gradient(#eeeada, #b5af9f 29%, #343734 30%, #1c1e1b 89%, #d9d3c1 90%);
+  box-shadow: inset 0 0 0 1px #232624, 0 -.36em 0 -.25em #232624, -.32em -.39em 0 -.32em #232624;
+}
+.club :is(.mast button, .band button:not(.rui-btn)) {
+  appearance: none;
+  border: 1px solid #817e70;
+  border-radius: 2px;
+  color: var(--ink);
+  background: linear-gradient(#fdfbf4, #e5e1d6);
+  box-shadow: inset 0 1px white, 0 1px #bab6aa;
+  font: bold 13px/18px Arial, "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.club :is(.mast button, .band button:not(.rui-btn)):enabled:hover {
+  border-color: var(--rust);
+  background: #fffbf0;
+}
+.club :is(.mast button, .band button:not(.rui-btn)):is(:enabled:active, [aria-pressed=true], [aria-expanded=true]) {
+  background: #ded6c3;
+  box-shadow: inset 0 1px 3px #908976;
+}
+.club .mast button { min-width: 44px; min-height: 34px; padding: 4px 11px; }
+.club .band button:not(.rui-btn):disabled {
+  color: #68675f;
+  border-color: #b1ad9f;
+  background: #e8e5dc;
+  cursor: default;
+  box-shadow: none;
+}
+.club :is(.viewer, .mast button, textarea, .band button:not(.rui-btn)):focus-visible {
+  outline: 2px solid #165b82;
+  outline-offset: 2px;
+}
+#tips {
+  margin-bottom: 20px;
+  padding: 9px 14px;
+  border-left: 4px solid var(--rust);
+  background: #fffdf6;
+}
+.club main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.club section { container: roll / inline-size; }
+.club h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font: bold 23px/1.3 var(--display);
+}
+.club h2::before {
+  content: "01" / "";
+  padding: 1px 6px;
+  background: var(--rust);
+  color: white;
+  font: bold 15px/20px "Courier New", monospace;
+}
+#shared h2::before { content: "02" / ""; }
+.club h2::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px dashed var(--rule);
+}
+.club .photo {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, #f3efe5 6px 13px, transparent 13px 16px) center 4px / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 6px, #f3efe5 6px 13px, transparent 13px 16px) center bottom 4px / 100% 4px no-repeat,
+    #292a27;
+  padding: 12px 6px;
+}
+.club canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.club .caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: baseline;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.club .filename, .club .photo-id { font-family: "Courier New", monospace; font-weight: bold; }
+.club .photo-id { margin-inline-start: auto; color: var(--rust); }
+.club .position { border-left: 1px solid var(--rule); padding-left: 10px; }
+
+/* Each album has room for a control strip. Allow taller translations to flow. */
+.club .space { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; min-height: 68px; }
+.club .band { display: flex; gap: 6px; }
+.club .space .band button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 44px;
+  min-height: 34px;
+  padding: 6px;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.club .band [data-command=favorite] { flex-grow: 1.14; }
+.club .band [data-command=favorite]::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  flex: none;
+  background: #625b4c;
+  clip-path: polygon(50% 0,64% 33%,100% 36%,73% 60%,81% 98%,50% 78%,19% 98%,27% 60%,0 36%,36% 33%,
+    50% 0,50% 25%,42% 44%,21% 45%,37% 58%,32% 79%,50% 66%,68% 79%,63% 58%,79% 45%,58% 44%,50% 25%);
+}
+.club .band [aria-pressed=true]::before {
+  background: #ac4500;
+  clip-path: polygon(50% 0,64% 33%,100% 36%,73% 60%,81% 98%,50% 78%,19% 98%,27% 60%,0 36%,36% 33%);
+}
+.club label {
+  display: block;
+  padding: 9px 0 5px;
+  border-top: 1px solid var(--rule);
+  font-weight: bold;
+  font-size: 14px;
+}
+.club textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  resize: vertical;
+  padding: 6px 10px;
+  border: 1px solid #a49f8e;
+  border-radius: 0;
+  background: repeating-linear-gradient(#fffdf6 0 23px, #dedfd8 23px 24px) 0 4px;
+  color: var(--ink);
+  font: 16px/24px Arial, "Microsoft YaHei", sans-serif;
+}
+#foot {
+  margin: 24px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--ink);
+  font-size: 14px;
+  color: #555346;
+}
+
+@container club (max-width: 671px) {
+  .club main { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .mast { margin: 14px 0 16px; padding-bottom: 10px; gap: 5px; }
+  .mast h1 { font-size: clamp(20px, 6.5cqi, 32px); gap: 8px; }
+  .club .mast button { min-height: 44px; padding-inline: 7px; }
+  .club h2 { font-size: 20px; margin-bottom: 7px; }
+  #foot { margin: 16px 0; }
+}
+@container roll (max-width: 492px) {
+  .club .space .band button { min-height: 44px; }
+  .club .caption { gap: 2px 6px; }
+  .club .position { padding-left: 6px; }
+}
+@container roll (max-width: 330px) {
+  .club .space .band button { gap: 3px; padding-inline: 5px; }
+  .club .band [data-command=favorite]::before { width: 13px; height: 13px; }
+}
+@media (pointer: coarse) {
+  .club .mast button, .club .space .band button { min-height: 44px; }
+}
+@media (forced-colors: active) {
+  .mast h1::before { display: none; }
+  .club .photo { outline: 1px solid CanvasText; outline-offset: -1px; }
+  .club .band [data-command=favorite]::before { forced-color-adjust: none; background: ButtonText; }
+  .club :is(.viewer, .mast button, textarea, .band button:not(.rui-btn)):focus-visible {
+    outline-color: Highlight;
+  }
+}
