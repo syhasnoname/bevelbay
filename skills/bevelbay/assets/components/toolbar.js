@@ -76,8 +76,10 @@
       });
     }, {signal});
     root.addEventListener('keydown', event => {
-      if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey ||
-          event.metaKey || event.shiftKey || !buttons.includes(event.target)) return;
+      // Some input methods report key code 229 without setting isComposing.
+      if (event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
+          event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+          !buttons.includes(event.target)) return;
       const {key} = event;
       if (key === 'Enter' && event.repeat) event.preventDefault();
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key)) return;
