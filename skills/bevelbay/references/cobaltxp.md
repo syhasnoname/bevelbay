@@ -1,10 +1,12 @@
-# CobaltXP forms, lists and confirmations
+# CobaltXP forms, toolbars, lists and confirmations
 
 [简体中文](cobaltxp.zh-CN.md) · [Album settings](../assets/examples/album-settings.html)
 
 Choose CobaltXP when requested by name or for a Windows XP look. A request for blue alone doesn't authorize a theme change. With no theme specified, preserve the target's current appearance. New BevelBay pages default to [Teal98](controls.md).
 
-Check the installed `assets/themes/cobaltxp/` before editing. CobaltXP doesn't style selects, menus, toolbars or a full desktop. If coverage or files are missing, name the gap and leave the page intact. Use an available fallback only with explicit permission and say what you used.
+Check the installed `assets/themes/cobaltxp/` before editing. CobaltXP doesn't style selects, menus or a full desktop. If coverage or files are missing, name the gap and leave the page intact. Use an available fallback only with explicit permission and say what you used.
+
+For [one Tab stop and arrow navigation](commands.md), put a named toolbar inside `.rui-theme-cobaltxp`. Load [theme.css](../assets/themes/cobaltxp/theme.css), then [toolbar.css](../assets/themes/cobaltxp/toolbar.css) and one copy of [toolbar.js](../assets/components/toolbar.js). Older packages may include the script but lack the XP toolbar styles. `tools.css` cannot replace them. For styling alone, keep ordinary buttons individually tabbable. Try the [three-button toolbar](../assets/examples/toolbar-xp.html) offline.
 
 For a [single-selection list or confirmation](collections.md), add [collections.css](../assets/themes/cobaltxp/collections.css) after the base theme. The [simulated print queue](../assets/examples/print-queue.html) uses both components. For search and details, open the [standalone XP bookmark manager](../assets/examples/bookmarks-xp.html). Check [its dependencies](collections.md#standalone-bookmark-manager) separately. An older package may include the list styles without the XP page.
 

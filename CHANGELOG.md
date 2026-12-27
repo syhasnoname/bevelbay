@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.8.0-alpha.1 · Internal preview
+
+- [Try a standalone toolbar](docs/releases/0.8.0-alpha.1.md#english) in either theme. CobaltXP now shows pressed, focused and disabled commands. Both examples use the same keyboard controls.
+
 ### 0.7.0
 
 - Open the [bookmark manager in Teal98 or CobaltXP](docs/releases/0.7.0.md#english). The two versions share one script. CobaltXP now supports single-selection lists and confirmation dialogs.
@@ -200,6 +204,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.8.0-alpha.1 · 内部预览
+
+- [独立工具栏](docs/releases/0.8.0-alpha.1.md#简体中文)支持两种主题。CobaltXP 新增按下、键盘焦点和禁用状态，两版示例共用同一套键盘操作。
 
 ### 0.7.0
 

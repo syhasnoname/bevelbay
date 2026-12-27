@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summer Album · CobaltXP</title>
+  <link rel="stylesheet" href="../themes/cobaltxp/theme.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/toolbar.css">
+  <link rel="stylesheet" href="toolbar-demo.css">
+  <script defer src="../locales/language.js"></script>
+  <script defer src="../components/toolbar.js"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="toolbar-demo.js"></script>
+</head>
+<body class="toolbar-page">
+  <main id="toolbar-demo">
+    <header>
+      <h1>Summer Album</h1>
+      <b id="theme">CobaltXP</b>
+      <button type="button" id="language" hidden></button>
+    </header>
+    <noscript>Enable JavaScript to browse the photos.</noscript>
+    <div class="album" hidden>
+      <figure>
+        <div id="photo"></div>
+        <figcaption aria-live="polite" aria-atomic="true">
+          <span><span id="album"></span>　/　<strong id="filename"></strong></span>
+          <span class="index"><span id="photo-id"></span>　·　<span id="position"></span></span>
+        </figcaption>
+      </figure>
+      <div class="rui-theme-cobaltxp">
+        <div id="toolbar" class="rui-toolbar" aria-label="Photo tools">
+          <button type="button" class="rui-btn" data-command="prev">
+            <i aria-hidden="true"></i><span>Previous</span>
+          </button>
+          <button type="button" class="rui-btn" data-command="next">
+            <span>Next</span><i aria-hidden="true"></i>
+          </button>
+          <button type="button" class="rui-btn" data-command="favorite" aria-pressed="false">
+            <i aria-hidden="true"></i><span>Favorite</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <p id="hint"></p>
+  </main>
+</body>
+</html>

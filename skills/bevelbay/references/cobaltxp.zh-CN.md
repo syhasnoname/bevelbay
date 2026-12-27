@@ -1,10 +1,12 @@
-# CobaltXP 表单、列表与操作确认
+# CobaltXP 表单、工具栏、列表与操作确认
 
 [English](cobaltxp.md) · [相册设置](../assets/examples/album-settings.html)
 
 明确点名 CobaltXP 或要求 Windows XP 风格时选用本主题。只要求蓝色并不意味着要换主题。没有指定主题时，已有区域保留原样，新建 BevelBay 页面默认用 [Teal98](controls.zh-CN.md)。
 
-动手前先查安装包的 `assets/themes/cobaltxp/`。下拉选择框、菜单、工具栏和完整桌面尚无对应样式。缺少文件或控件支持时说明具体缺口，保留原页。只有用户明确允许，才使用可行的替代方案并说明实际选择。
+动手前先查安装包的 `assets/themes/cobaltxp/`。下拉选择框、菜单和完整桌面尚无对应样式。缺少文件或控件支持时说明具体缺口，保留原页。只有用户明确允许，才使用可行的替代方案并说明实际选择。
+
+需要[单一 Tab 入口和方向键导航](commands.zh-CN.md)时，在 `.rui-theme-cobaltxp` 内使用具名工具栏。先加载 [theme.css](../assets/themes/cobaltxp/theme.css)，再加载 [toolbar.css](../assets/themes/cobaltxp/toolbar.css)，脚本只需一份 [toolbar.js](../assets/components/toolbar.js)。旧包可能有脚本却缺 XP 工具栏样式，`tools.css` 无法替代。只改外观时保留普通按钮各自的 Tab 入口。可离线试用[三键工具栏](../assets/examples/toolbar-xp.html)。
 
 需要[单选列表或确认框](collections.zh-CN.md)时，在基础主题之后加 [collections.css](../assets/themes/cobaltxp/collections.css)。[模拟打印队列](../assets/examples/print-queue.html)组合了两者。要试用搜索和详情，打开[独立 XP 书签管理器](../assets/examples/bookmarks-xp.html)。另行核对[所需文件](collections.zh-CN.md#独立书签管理器)，旧包可能已有列表样式却没有 XP 入口。
 

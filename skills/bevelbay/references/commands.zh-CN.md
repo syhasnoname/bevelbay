@@ -4,20 +4,74 @@
 
 ## 按操作方式选件
 
-先加载一次 [theme.css](../assets/themes/teal98/theme.css)。复制文件时保留 [MIT 许可和署名](../LICENSE)。
+只改外观时，保留普通按钮逐个 Tab 的顺序。只有明确需要并允许改为单一 Tab 入口和方向键导航时，才接入工具栏。若两种键盘要求冲突，先确认取舍，不改文件。复制文件时保留 [MIT 许可和署名](../LICENSE)。
 
-| 用户的需求 | 选用方式 | 在基础主题上添加 |
-| --- | --- | --- |
-| 搜索框或普通按钮，按 Tab 逐个访问 | 用 [`rui-action-row`](collections.zh-CN.md) 排列 | 只加 `tools.css` |
-| 从下拉列表中选择一个表单值 | 给[原生 `select`](controls.zh-CN.md) 加 `rui-select` | 只加 `forms.css` |
-| 把命令分到「文件」「查看」等菜单下 | 单层菜单栏 | [menubar.css](../assets/themes/teal98/menubar.css) 和 [menubar.js](../assets/components/menubar.js) |
-| Tab 只停一次，用方向键在可见的命令按钮间移动 | 工具栏 | [toolbar.css](../assets/themes/teal98/toolbar.css) 和 [toolbar.js](../assets/components/toolbar.js) |
+| 交互 | 所需文件 |
+| --- | --- |
+| 普通按钮组 | 沿用宿主布局。Teal98 的 [`rui-action-row`](collections.zh-CN.md) 布局另加 `tools.css` |
+| 下拉选择一个值 | [原生 `select`](controls.zh-CN.md)。Teal98 用 `forms.css` 换肤 |
+| 单层菜单栏 | Teal98 基础样式加 [menubar.css](../assets/themes/teal98/menubar.css) 和 [menubar.js](../assets/components/menubar.js) |
+| [Teal98 工具栏](../assets/examples/toolbar.html)，祖先 `.rui98` | [theme.css](../assets/themes/teal98/theme.css) → [toolbar.css](../assets/themes/teal98/toolbar.css) 和 [toolbar.js](../assets/components/toolbar.js) |
+| [CobaltXP 工具栏](../assets/examples/toolbar-xp.html)，祖先 `.rui-theme-cobaltxp` | [theme.css](../assets/themes/cobaltxp/theme.css) → [toolbar.css](../assets/themes/cobaltxp/toolbar.css) 和同一份 `toolbar.js` |
 
-两者可单独接入，组合时各取一套样式和脚本。组件样式放在主题之后、应用样式之前。先写页面结构，再加载普通脚本，最后挂载。两者都无需桌面、图标、列表或语言助手。
+按完整路径复用已有资源。组件样式放在同主题基础样式之后、应用样式之前。脚本整页只加载一次，标记和脚本就绪后挂载。旧包若缺 XP 工具栏样式，保留原页并说明缺口，不混用另一主题的样式。两栏都能单用，无需桌面、图标或列表。
+
+## 独立工具栏
+
+将以下页面保存到 `assets/` 副本中。改用 Teal98 时，只换两处样式目录和 `main` 的主题类。
+
+```html
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卡片</title>
+<link rel="stylesheet" href="themes/cobaltxp/theme.css">
+<link rel="stylesheet" href="themes/cobaltxp/toolbar.css">
+<main class="rui-theme-cobaltxp">
+  <div class="rui-toolbar" id="cards" aria-label="卡片操作">
+    <button type="button" class="rui-btn" data-command="prev">上一张</button>
+    <button type="button" class="rui-btn" data-command="next">下一张</button>
+    <button type="button" class="rui-btn" data-command="favorite" aria-pressed="false">收藏</button>
+  </div>
+  <output id="current"></output>
+</main>
+<script src="components/toolbar.js"></script>
+<script>
+const row = document.getElementById('cards');
+const [prev, next, favorite] = row.children;
+const cards = ['A', 'B', 'C'];
+const saved = new Set();
+let index = 1;
+const bar = BevelBay.createToolbar(row, {
+  onCommand(id) {
+    const card = cards[index];
+    if (id === 'prev' && index > 0) index--;
+    if (id === 'next' && index < cards.length - 1) index++;
+    if (id === 'favorite') {
+      if (saved.has(card)) saved.delete(card);
+      else saved.add(card);
+    }
+    render();
+  }
+});
+function render() {
+  document.getElementById('current').textContent = cards[index];
+  prev.disabled = index === 0;
+  next.disabled = index === cards.length - 1;
+  favorite.setAttribute('aria-pressed', String(saved.has(cards[index])));
+  bar.refresh();
+}
+render();
+</script>
+</html>
+```
+
+在 B 上按「收藏」，前进到 C 再返回。B 仍应处于收藏状态。应用按记录 ID 保存状态，开关名称保持不变，用 `aria-pressed` 表示是否收藏。上表的两个照片示例共用 `toolbar-demo.css` 和 `toolbar-demo.js`，另用 [scenes.js](../assets/examples/scenes.js) 和 [language.js](../assets/locales/language.js) 绘图和切换语言。工具栏本身无需这两个文件。
 
 ## 两个入口共用命令
 
-把下面的页面保存在 `assets/` 副本中。只用其中一栏时，删去另一栏的样式引用、整个外层 `div` 和带 `src` 的脚本标签。三种接法共用同一段应用代码。
+这个 Teal98 页面同样放在 `assets/` 副本中。只用其中一栏时，删去另一栏的样式引用、整个外层 `div` 和带 `src` 的脚本标签。三种接法共用同一段应用代码。
 
 ```html
 <!doctype html>
@@ -88,17 +142,18 @@ const unmount = mountReader(document.querySelector('#reader'));
 
 ## 局部改造已有应用
 
-- 先定位目标实例、渲染代码和现有操作。保留手改内容、普通操作行、表单行为和无关事件。两栏放在 `.rui98` 内，分别提供可访问名称。按钮用 `type="button"`，纯图标按钮也要有可访问名称。避免把菜单组放进会裁切弹层的滚动区。
-- [核对整栏可用空间](changes.zh-CN.md#保持周边布局)。即使页面很宽，栏自身较窄也可能提高按钮的最小尺寸。工具栏自动定高时，把各行按钮的行高、行间隙、上下内边距和边框相加。若挤动相邻控件，只调整该栏的间距，保留触摸目标尺寸，确保焦点框和标签可见。
+- 先定位目标实例、渲染代码和现有操作。保留手改内容、普通操作行、表单行为和无关事件。每一栏都要有匹配的主题祖先和可访问名称。按钮用 `type="button"`，纯图标按钮也要有可访问名称。避免把菜单组放进会裁切弹层的滚动区。
+- [核对整栏可用空间](changes.zh-CN.md#保持周边布局)。即使页面很宽，栏自身较窄也可能提高按钮的最小尺寸。工具栏自动定高时，把各行按钮的行高、行间隙、上下内边距和边框相加。若会挤动相邻控件，先取得局部间距调整授权，保留触摸目标尺寸，确保焦点框和标签可见。
 - 脚本管理角色、ID 和 Tab 停靠点。每个菜单入口对应一个 `rui-menu-group`。命令按钮直接放在 `.rui-menu` 或 `.rui-toolbar` 下。命令按钮的 `data-command` 使用稳定的非空字符串。同一操作在两栏和不同语言下共用同一个 ID。所有文案和命令的作用对象由宿主决定。
-- `onCommand(id, button)` 接收命令字符串和触发命令的原生按钮。各入口共用一个处理函数，执行前按 ID 复核当前记录和命令可用性。若按钮原有点击或回车监听已执行这项操作，把它移到共用函数中，避免重复执行。
+- 保留原按钮和有效的点击处理或事件委托时，用 `BevelBay.createToolbar(row)` 只接导航。新建或获准迁移时可改由 `onCommand(id, button)` 执行，按命令 ID 和触发按钮找到所属实例，复核当前记录 ID 与可用性。不要让旧监听和回调重复执行。原来靠动作名称表示状态时，保留原语义。
+- 方向键仍会冒泡。检查上层捕获和冒泡监听，宿主快捷键应跳过工具栏、可编辑目标和已处理的事件。必须修改受保护的监听时先停手，说明所需权限。
 - [照片工作台](../assets/examples/commands.html)中，应用把[列表](collections.zh-CN.md)上的回车也接到同一个打开操作。这类按键只在所属元素上处理，跳过长按产生的重复按键、输入法组合、带修饰键和已处理的事件。保留桌面的 Shift 加方向键移窗和宿主快捷键。
 
 ## 焦点与更新
 
 - **菜单栏**。Tab 进入一次，左右键切换入口，回车、空格或下方向键展开。上下键浏览菜单项，设置了 `aria-disabled="true"` 的项仍可聚焦。Esc 收起并把焦点还给入口。执行命令时先收起弹层、聚焦入口，再调用 `onCommand`。若命令打开弹窗，关闭后可将焦点还给可见的菜单入口。Tab 离开、点击外部、失焦或调用 `menu.close()` 时收起，不抢回焦点。
-- **工具栏**。Tab 进入一次，左右键循环移动，Home 和 End 跳到首尾可用按钮。用原生 `disabled` 禁用按钮。导航会跳过隐藏和禁用项。回车和空格通过原生点击执行当前按钮的命令。全部不可用时，工具栏退出 Tab 顺序。若焦点将丢失，由宿主选择合适的去向。
-- **刷新**。原地更新文字、可访问名称和可用状态，再调用各相关实例的 `refresh()`。保持菜单结构不变。工具栏可增减按钮后再刷新。若只改文案，仅在原文案来源修改指定字符串。
-- **生命周期**。两个实例都提供 `focus()`。每个根节点挂载一次，同一根节点重复初始化会返回原实例。隐藏应用时收起已展开的菜单。卸载时调用各实例的 `destroy()`（本例为 `unmount()`），释放监听并恢复宿主属性。可以重复销毁。
+- **工具栏**。Tab 进入一次，左右键循环移动，Home 和 End 跳到首尾可用按钮。用原生 `disabled` 禁用按钮。导航会跳过隐藏和禁用项。回车和空格通过原生点击执行当前按钮的命令。全部不可用时，工具栏退出 Tab 顺序。确实丢焦时才转到宿主约定的备用控件。
+- **刷新**。原地更新文字、可访问名称和可用状态，再调用各相关实例的 `refresh()`。保持菜单结构不变。增减或禁用工具栏按钮后同步刷新。核对实际焦点和 Tab 入口，尤其是挂载前已聚焦的按钮。用户已移走焦点时不要抢回。若只改文案，仅在原文案来源修改指定字符串。
+- **生命周期**。两个实例都提供 `focus()`。每个根节点挂载一次，同一根节点重复初始化仍沿用原实例和首次回调。重复加载脚本会另建实例表。隐藏应用时收起已展开的菜单。卸载时只对自己创建的实例调用 `destroy()`，释放监听并恢复宿主属性，见阅读器示例的 `unmount()`。可以重复销毁。应用新增的标记和监听需另行清理。
 
-用键盘和触摸检查每次操作只执行一次，核对禁用命令、Esc 和 Tab，并在同页用两组相同命令 ID 的实例检查隔离。在 320 像素容器中试用长译文，检查菜单边界、焦点可见性和 44 像素触摸目标。
+导航只移焦点。用键盘和触摸核对每次激活只执行一次，检查禁用命令、Esc 和 Tab，并在同页用两组相同命令 ID 的实例检查隔离。在 320 像素容器中试用长译文，检查菜单边界和 44 像素触摸目标。在强制颜色下同时辨认焦点和持续选中状态。
