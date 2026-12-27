@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.8.0-alpha.4 · Internal evaluation
+
+- [Check a toolbar change](docs/releases/0.8.0-alpha.4.md#english) before and after a teammate edits the same page. This checkpoint keeps the alpha.3 Skill and runtime files.
+
 ### 0.8.0-alpha.3 · Internal preview
 
 - [Bay Photo Club](docs/releases/0.8.0-alpha.3.md#english) shows how to style one set of buttons and, with permission, give it keyboard navigation. The source includes the original page so you can check exactly what changed.
@@ -212,6 +216,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.8.0-alpha.4 · 内部评测
+
+- 试试在同事改过同一页面后[只撤回工具栏接入](docs/releases/0.8.0-alpha.4.md#简体中文)。本阶段沿用 alpha.3 的 Skill 和组件文件。
 
 ### 0.8.0-alpha.3 · 内部预览
 
