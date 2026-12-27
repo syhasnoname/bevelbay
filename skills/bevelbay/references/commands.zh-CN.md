@@ -69,6 +69,16 @@ render();
 
 在 B 上按「收藏」，前进到 C 再返回。B 仍应处于收藏状态。应用按记录 ID 保存状态，开关名称保持不变，用 `aria-pressed` 表示是否收藏。上表的两个照片示例共用 `toolbar-demo.css` 和 `toolbar-demo.js`，另用 [scenes.js](../assets/examples/scenes.js) 和 [language.js](../assets/locales/language.js) 绘图和切换语言。工具栏本身无需这两个文件。
 
+## 海湾相册
+
+需要缩略图、重排和手记时，离线打开 [Teal98](../assets/examples/bay-album.html) 或 [CobaltXP](../assets/examples/bay-album-xp.html)。网址末尾加 `?lang=en` 或 `?lang=zh-CN` 可指定初始语言。两页各自保存当前状态，刷新后重置。只需三个命令时用上面的工具栏。要在窗口里放映照片，见[桌面相册](../assets/examples/index.html)。修改相册设置，见[两张表单](../assets/examples/album-pair.html)。
+
+复制一个入口并保留相对路径。依次加载同主题的 `theme.css`、`tools.css`、`toolbar.css` 和 [bay-album.css](../assets/examples/bay-album.css)。两页都在 [language.js](../assets/locales/language.js)、[toolbar.js](../assets/components/toolbar.js)、[scenes.js](../assets/examples/scenes.js) 之后加载 [bay-album.js](../assets/examples/bay-album.js)。旧包先核对相册文件是否齐全。
+
+- **状态**。应用按照片 ID 管理当前选择、收藏和手记。在 `input` 时保存手记，保留空格和换行。收藏 P-02，写下手记，再前移一位。两者都应随 P-02 移到首位。P-01 和 P-02 都叫 `Bay.bmp`，但 P-01 仍应未收藏、无手记。用两份内容相同的手记试撤销，核对切到另一 ID 后不会串写，切语言、重选同一张照片或重排后仍能撤销本图的编辑。
+- **按键**。翻图快捷键只绑定到查看区本身。左右键在查看区翻图，在工具栏里只移动命令焦点。手记保留原生编辑键和输入法操作。缩略图和移动按钮仍按普通 Tab 顺序访问。若当前获焦的移动按钮变为禁用，焦点转到另一个可用的移动按钮。
+- **语言**。原地更新文案，不替换控件，也不写回相同的手记。用鼠标点击语言按钮，核对原命令焦点或手记反向选区及滚动位置仍保留，再试下一次按键。用 Tab 到达语言按钮后按回车，焦点应留在该按钮。触摸沿用原生行为，用户移焦后不抢回。
+
 ## 两个入口共用命令
 
 这个 Teal98 页面同样放在 `assets/` 副本中。只用其中一栏时，删去另一栏的样式引用、整个外层 `div` 和带 `src` 的脚本标签。三种接法共用同一段应用代码。

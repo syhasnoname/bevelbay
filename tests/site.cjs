@@ -42,6 +42,33 @@ async function checkMailTask(page, locale) {
   assert(widths.text <= widths.available + 0.1, locale + ' mail task truncated: ' + JSON.stringify(widths));
 }
 
+async function checkAlbums(context, base, locale) {
+  // The two pages share an origin, but each must start with its own album.
+  const pages = [];
+  for (const [suffix, note, direction] of [['', '98', 'earlier'], ['-xp', 'XP', 'later']]) {
+    const page = await context.newPage();
+    pages.push({ page, note, direction });
+    await page.goto(base + 'skills/bevelbay/assets/examples/bay-album' + suffix + '.html?lang=' + locale);
+    assert.equal(await page.locator('html').getAttribute('lang'), locale);
+    assert.equal(await page.locator('#photo-id').textContent(), 'P-02');
+    assert.equal(await page.locator('#note').inputValue(), '');
+    const favorite = page.getByRole('toolbar').locator('[data-command=favorite]');
+    assert.equal(await favorite.getAttribute('aria-pressed'), 'false');
+    await page.locator('#note').fill(note);
+    await favorite.click();
+    await page.locator('#' + direction).click();
+  }
+  for (const { page, note, direction } of pages) {
+    await page.bringToFront();
+    const strip = page.locator('#strip button');
+    const moved = direction === 'earlier' ? strip.first() : strip.last();
+    assert.equal(await moved.getAttribute('data-id'), 'P-02');
+    assert.equal(await page.locator('#note').inputValue(), note);
+    assert.equal(await page.locator('[data-command=favorite]').getAttribute('aria-pressed'), 'true');
+    await page.close();
+  }
+}
+
 async function check(browser, base, locale, size) {
   const context = await browser.newContext({ ...size, offline: false, locale, serviceWorkers: 'block' });
   context.setDefaultTimeout(5000);
@@ -197,6 +224,7 @@ async function check(browser, base, locale, size) {
     await page.goto(base + 'skills/bevelbay/assets/examples/files.html?lang=' + locale);
     await page.getByRole('listbox').waitFor();
     assert.equal(await page.locator('.bb-files').getAttribute('lang'), locale);
+    await checkAlbums(context, base, locale);
     assert.deepEqual(errors, []);
     console.log('PASS site', engine, new URL(base).pathname, locale, size.viewport.width);
   } finally {

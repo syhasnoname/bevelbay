@@ -63,6 +63,8 @@ def skill_files():
                  "components/menubar.js", "components/toolbar.js", "themes/cobaltxp/toolbar.css",
                  "examples/toolbar.html", "examples/toolbar-xp.html",
                  "examples/toolbar-demo.css", "examples/toolbar-demo.js",
+                 "examples/bay-album.html", "examples/bay-album-xp.html",
+                 "examples/bay-album.css", "examples/bay-album.js",
                  "themes/teal98/tree.css", "components/tree.js",
                  "examples/folders.html", "examples/folders.css", "examples/folders.js",
                  "examples/files.html", "examples/files.css", "examples/files-data.js", "examples/files.js",

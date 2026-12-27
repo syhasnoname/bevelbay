@@ -1,6 +1,6 @@
 ---
 name: bevelbay
-description: "Build or extend BevelBay web UIs. Use Teal98 for Windows 98 desktops, app windows, standalone tools, inboxes, file managers, trees, menus, toolbars, searchable lists, reading panes, confirmations and forms. Use CobaltXP for Windows XP-style forms, single-selection lists, confirmation dialogs, toolbars and optional title and status bars. Both themes include a standalone bookmark manager. Restyle a single control or independent region. 适用于 Win98 网页桌面、独立工具、书签管理器、收件箱、文件管理器、目录树、菜单栏、工具栏、列表与阅读区、XP 风格表单、单选列表、操作确认与工具栏、单控件或独立区域换肤和已有页面续改。Skip unrelated copy edits, OS troubleshooting, image generation and unrelated retro styles."
+description: "Build or extend BevelBay web UIs. Use Teal98 for Windows 98 desktops, app windows, standalone tools, inboxes, file managers, trees, menus, toolbars, searchable lists, reading panes, confirmations and forms. Use CobaltXP for Windows XP-style forms, single-selection lists, confirmation dialogs, toolbars and optional title and status bars. Both themes include a standalone bookmark manager and Bay Album. Restyle a single control or independent region. 适用于 Win98 网页桌面、独立工具、书签管理器、海湾相册、收件箱、文件管理器、目录树、菜单栏、工具栏、列表与阅读区、XP 风格表单、单选列表、操作确认与工具栏、单控件或独立区域换肤和已有页面续改。Skip unrelated copy edits, OS troubleshooting, image generation and unrelated retro styles."
 ---
 
 # BevelBay
@@ -43,6 +43,8 @@ Before [restyling one tool](references/collections.md#scope-a-restyle) ([单个�
 ## Toolbars in either theme
 
 Keep ordinary buttons individually tabbable for styling alone. Add a [toolbar](references/commands.md) ([工具栏](references/commands.zh-CN.md)) only when one Tab stop and arrow navigation are wanted and authorized. Load the chosen theme's `theme.css` then `toolbar.css`, and `assets/components/toolbar.js` once. Check older XP packages for missing styles. Keep existing clicks with `BevelBay.createToolbar(row)` or use `onCommand` as the sole action handler.
+
+For a standalone album with thumbnails, reordering, favorites and per-photo notes, use [Bay Album](references/commands.md#bay-album) ([海湾相册](references/commands.zh-CN.md#海湾相册)). For a toolbar alone, keep the host's data and actions. Use the [Teal98 desktop](assets/examples/index.html) for a slideshow window and [album settings](assets/examples/album-pair.html) for forms.
 
 ## Teal98 components
 

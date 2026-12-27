@@ -4,6 +4,10 @@
 
 ## English
 
+### 0.8.0-alpha.2 · Internal preview
+
+- [Bay Album](docs/releases/0.8.0-alpha.2.md#english) uses one script for both themes. Reorder photos without mixing up notes or favorites. Switch languages mid-edit and keep your selection.
+
 ### 0.8.0-alpha.1 · Internal preview
 
 - [Try a standalone toolbar](docs/releases/0.8.0-alpha.1.md#english) in either theme. CobaltXP now shows pressed, focused and disabled commands. Both examples use the same keyboard controls.
@@ -204,6 +208,10 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 0.8.0-alpha.2 · 内部预览
+
+- [海湾相册](docs/releases/0.8.0-alpha.2.md#简体中文)的两套主题共用一份脚本。调换同名照片的位置，手记和收藏各自保留。编辑时用鼠标切换语言，选中的文字仍然选中。
 
 ### 0.8.0-alpha.1 · 内部预览
 

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bay Album · CobaltXP</title>
+  <link rel="stylesheet" href="../themes/cobaltxp/theme.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/tools.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/toolbar.css">
+  <link rel="stylesheet" href="bay-album.css">
+  <script defer src="../locales/language.js"></script>
+  <script defer src="../components/toolbar.js"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="bay-album.js"></script>
+</head>
+<body class="rui-theme-cobaltxp">
+  <noscript>Enable JavaScript to browse the album.</noscript>
+  <main id="bay-album" class="rui-panel" hidden>
+    <header class="rui-tool-title">
+      <h1>Bay Album</h1>
+      <button id="language" class="rui-btn" type="button"></button>
+    </header>
+    <div id="viewer" tabindex="0" role="group" aria-label="Photo viewer" aria-describedby="hint">
+      <div id="photo"></div>
+      <div class="caption" aria-live="polite" aria-atomic="true">
+        <strong id="filename"></strong>
+        <span id="scene"></span>
+        <span id="photo-id"></span>
+        <span id="position"></span>
+      </div>
+    </div>
+    <div id="toolbar" class="rui-toolbar" aria-label="Photo tools">
+      <button type="button" class="rui-btn" data-command="prev"><i aria-hidden="true"></i><span>Previous</span></button>
+      <button type="button" class="rui-btn" data-command="next"><span>Next</span><i aria-hidden="true"></i></button>
+      <button type="button" class="rui-btn" data-command="favorite" aria-pressed="false"><i aria-hidden="true"></i><span>Favorite</span></button>
+    </div>
+    <div class="workspace">
+      <div class="film">
+        <div id="strip" role="group" aria-label="Photos"></div>
+        <div class="moves">
+          <button type="button" class="rui-btn" id="earlier">Move earlier</button>
+          <button type="button" class="rui-btn" id="later">Move later</button>
+        </div>
+      </div>
+      <div class="notes">
+        <label for="note">Photo note</label>
+        <textarea id="note" class="rui-field" rows="3" aria-describedby="session" autocomplete="off"></textarea>
+        <small id="session"></small>
+      </div>
+    </div>
+    <footer class="rui-statusbar">
+      <output id="count" class="rui-status-cell"></output>
+      <span id="hint" class="rui-status-cell"></span>
+    </footer>
+  </main>
+</body>
+</html>

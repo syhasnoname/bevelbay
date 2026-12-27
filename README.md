@@ -97,6 +97,8 @@ Already using the fixed tasks? [Set aside a fresh task](evals/benchmark/holdout.
 
 ## Version and license
 
+Try [Bay Album](docs/releases/0.8.0-alpha.2.md#english) in [Teal98](skills/bevelbay/assets/examples/bay-album.html?lang=en) or [CobaltXP](skills/bevelbay/assets/examples/bay-album-xp.html?lang=en). Give the two photos named `Bay.bmp` different notes, then swap their order. Each note stays with its photo.
+
 In the [0.8.0-alpha.1 preview](docs/releases/0.8.0-alpha.1.md#english), try the standalone toolbar in [CobaltXP](skills/bevelbay/assets/examples/toolbar-xp.html?lang=en) or [Teal98](skills/bevelbay/assets/examples/toolbar.html?lang=en). Use the arrow keys to move between buttons, then press Space to mark a favorite.
 
 [BevelBay 0.7.0](docs/releases/0.7.0.md#english) brings lists and confirmation dialogs to CobaltXP. Try the bookmark manager in [Teal98](skills/bevelbay/assets/examples/bookmarks.html?lang=en) or [CobaltXP](skills/bevelbay/assets/examples/bookmarks-xp.html?lang=en). In a copy of the [two-collection test page](tests/fixtures/bookmark-host/index.html?lang=en), ask your assistant to restyle only the personal bookmarks and their delete dialog.

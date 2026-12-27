@@ -69,6 +69,16 @@ render();
 
 Choose **Favorite** on B, advance to C and return. B should still be marked. The app tracks favorites by record ID. Keep the toggle name stable and expose its state with `aria-pressed`. The two photo demos share `toolbar-demo.css` and `toolbar-demo.js`. They also use [scenes.js](../assets/examples/scenes.js) for artwork and [language.js](../assets/locales/language.js) for language switching. Both are optional for the toolbar.
 
+## Bay Album
+
+For thumbnails, reordering and notes, open [Teal98](../assets/examples/bay-album.html) or [CobaltXP](../assets/examples/bay-album-xp.html) offline. Append `?lang=en` or `?lang=zh-CN` to set the initial language. Each page starts fresh on reload. For just the three commands, use the toolbar above. For a slideshow window, use the [Teal98 desktop](../assets/examples/index.html). For preferences, see the [settings forms](../assets/examples/album-pair.html).
+
+Copy one entry with its relative paths intact. Keep that theme's `theme.css`, `tools.css` and `toolbar.css`, then [bay-album.css](../assets/examples/bay-album.css). Both entries load [language.js](../assets/locales/language.js), [toolbar.js](../assets/components/toolbar.js) and [scenes.js](../assets/examples/scenes.js) before [bay-album.js](../assets/examples/bay-album.js). Check for the album files in older packages.
+
+- **State.** The app tracks selection, favorites and notes by photo ID. Save notes on `input`, including spaces and line breaks. Favorite P-02, add a note and move it earlier. Both should follow P-02 to the first position. P-01 shares the filename `Bay.bmp` but gets neither. Test Undo with two identical notes to check that edits never cross photo IDs and that switching languages, reselecting the same photo or reordering it preserves its edit history.
+- **Keys.** Bind photo shortcuts to the viewer itself. Left and Right there change photos. In the toolbar they only move focus. Leave editing keys and composition to the notes field. Keep thumbnails and reorder buttons in normal Tab order. If a focused reorder button becomes disabled, move focus to its enabled partner.
+- **Language.** Update labels in place without replacing controls or rewriting the same note. Click the language button with the mouse. Verify that command focus or a backward selection in the note survives, including scroll position. Try the next key. When activated via Tab then Enter, the language button keeps focus. Respect native touch focus and later user moves.
+
 ## Share a command across two bars
 
 This Teal98 page also runs from `assets/`. For just one bar, omit the other bar's stylesheet, entire outer `div` and script tag with `src`. The same app code works in all three cases.
