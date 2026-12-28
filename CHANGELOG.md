@@ -4,6 +4,47 @@
 
 ## English
 
+### 1.0.0
+
+- The [website](website/README.md) replaces the demo desktop. Old file manager and inbox links open standalone examples.
+- [Install BevelBay or upgrade an existing project](docs/releases/1.0.0.md#english). Check the installed files, then use the component index to find the styles and scripts for Teal98 or CobaltXP.
+- The Skill walks through restyling one part of a page, checking narrow layouts and handing off an edit to another chat. The handoff records what changed so you can keep later edits when you undo a step.
+- The Teal98 desktop and original album include the 0.8.2 keyboard fixes. Sites already using those scripts can keep them.
+
+### 1.0.0-rc.1 · Internal release candidate
+
+- [Upgrade from 0.8.1 or restore a customized Skill](docs/releases/1.0.0-rc.1.md#english). The component index shows which files to copy into a site so it can run without the Skill installed.
+- Fixed the Teal98 desktop and its original album so keystrokes used by an input method or already handled by the page no longer trigger desktop shortcuts or change photos. Update the copies your site actually loads.
+- Updated the editing guides to cover narrow layouts, saved and unsaved values, rounding and changes across files. If someone has edited a helper or another page now uses it, check with them before removing it.
+
+### 0.9.0-rc.1 · Internal release candidate
+
+- [Check a Skill installation and hand off a local edit](docs/releases/0.9.0-rc.1.md#english). The bilingual component index lists dependencies for both themes. Sites using 0.8.1 can keep their current styles and scripts.
+
+### 0.9.0-alpha.5 · Internal preview
+
+- [Check a local edit in each browser](docs/releases/0.9.0-alpha.5.md#english) with long text and uneven panels. Give separate language instructions for the reply and the handoff.
+
+### 0.9.0-alpha.4 · Internal evaluation
+
+- [Try a handoff in two copies of Album Settings](docs/releases/0.9.0-alpha.4.md#english). Check when an assistant can safely undo its work and when it should stop.
+
+### 0.9.0-alpha.3 · Internal preview
+
+- [Continue an edit in a new chat](docs/releases/0.9.0-alpha.3.md#english). Hand over a precise change, check for later edits and undo just the requested step. Includes the 0.8.1 input method fix.
+
+### 0.9.0-alpha.2 · Internal preview
+
+- [Choose components by behavior](docs/releases/0.9.0-alpha.2.md#english). Look up files for either theme, check a narrow panel and keep toggle states visible after a local edit.
+
+### 0.9.0-alpha.1 · Internal preview
+
+- [Check a new installation](docs/releases/0.9.0-alpha.1.md#english). Find missing files, an extra folder or a second copy before you ask your assistant to build a page.
+
+### 0.8.2
+
+- [Keep the desktop still while you type](docs/releases/0.8.2.md#english). The Teal98 desktop and its original album now leave composition keys and keys already handled by the page alone.
+
 ### 0.8.1
 
 - [Keep keyboard focus in place during text composition](docs/releases/0.8.1.md#english). Menus, folder trees and shortcuts in four example apps now ignore keys marked with input method code 229.
@@ -237,6 +278,47 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 1.0.0
+
+- [官网](website/README.zh-CN.md)取代了演示桌面。原来的文件管理器和信箱链接会打开对应的独立示例。
+- [安装 BevelBay 或升级已有项目](docs/releases/1.0.0.md#简体中文)。先核对安装文件，再从组件清单查找 Teal98 和 CobaltXP 各自需要的样式与脚本。
+- Skill 提供局部换肤、窄屏检查和跨会话交接步骤。记录每次修改的范围，方便撤回其中一步时保留后来的手改。
+- Teal98 桌面和旧相册包含 0.8.2 的按键修复。已使用 0.8.2 脚本的网站可以沿用现有副本。
+
+### 1.0.0-rc.1 · 内部候选版
+
+- [从 0.8.1 升级或恢复定制过的 Skill](docs/releases/1.0.0-rc.1.md#简体中文)。按组件清单把所需文件复制到站点，移除 Skill 后网站仍能运行。
+- 修复 Teal98 桌面和桌面自带的老版相册误响应按键的问题。输入法选词或页面已处理的按键不会再触发桌面快捷操作或切图。请更新站点实际加载的脚本副本。
+- 局部修改指南补充了窄屏布局、草稿与已保存值、舍入顺序和跨文件撤回的检查方法。如果辅助函数已被手改，或有新页面依赖它，删除前先和维护者确认。
+
+### 0.9.0-rc.1 · 内部候选版
+
+- [检查 Skill 安装，换个会话接手局部改动](docs/releases/0.9.0-rc.1.md#简体中文)。双语组件清单列出两款主题的依赖。使用 0.8.1 的站点可以保留原有样式和脚本。
+
+### 0.9.0-alpha.5 · 内部预览
+
+- [在各浏览器中核对局部改动](docs/releases/0.9.0-alpha.5.md#简体中文)，检查长文案和高低不一的面板。可以分别指定回复和交接说明的语言。
+
+### 0.9.0-alpha.4 · 内部评测
+
+- [用两份相册设置练习交接](docs/releases/0.9.0-alpha.4.md#简体中文)。看看何时能单独撤回一步，何时应停下来保护手改。
+
+### 0.9.0-alpha.3 · 内部预览
+
+- [在新会话接手续改](docs/releases/0.9.0-alpha.3.md#简体中文)。交接时保留准确差异，接手时复核手改，撤回时只移除指定步骤。包含 0.8.1 输入法修复。
+
+### 0.9.0-alpha.2 · 内部预览
+
+- [按交互方式选组件](docs/releases/0.9.0-alpha.2.md#简体中文)。对照两套主题查找所需文件，检查窄栏里能否看全内容，以及局部换肤后能否辨认开关状态。
+
+### 0.9.0-alpha.1 · 内部预览
+
+- [检查首次安装](docs/releases/0.9.0-alpha.1.md#简体中文)。先排查缺失文件、多解压的一层目录和重复副本，再让助手搭建页面。
+
+### 0.8.2
+
+- [选词时，桌面保持原样](docs/releases/0.8.2.md#简体中文)。Teal98 桌面与自带的旧相册会跳过输入法组字按键和页面已处理的按键，避免意外打开菜单、移动或缩放窗口、切换照片。
 
 ### 0.8.1
 

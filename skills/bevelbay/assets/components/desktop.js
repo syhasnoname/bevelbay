@@ -4,6 +4,7 @@
   const ui = window.BevelBay ||= window.RetroUI || {};
   window.RetroUI ||= ui;
   const desktops = new WeakMap();
+  const ignoreKey = event => event.defaultPrevented || event.isComposing || event.keyCode === 229;
   const strings = {
     en: {
       start: 'Start', startMenu: 'Start menu', minimize: 'Minimize', maximize: 'Maximize',
@@ -101,6 +102,7 @@
       if (!menu.contains(event.relatedTarget) && !start.contains(event.relatedTarget)) toggleMenu(false);
     });
     listen(bar, 'keydown', event => {
+      if (ignoreKey(event)) return;
       if (event.key === 'Escape' && !menu.hidden) {
         toggleMenu(false);
         start.focus();
@@ -224,8 +226,7 @@
       });
       listen(grip, 'lostpointercapture', () => { app.resizing = null; });
       listen(grip, 'keydown', event => {
-        if (app.max || event.defaultPrevented || event.isComposing || event.shiftKey ||
-            event.altKey || event.ctrlKey || event.metaKey) return;
+        if (app.max || ignoreKey(event) || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
         if (event.key === 'Escape') {
           event.preventDefault();
           focus(app, false);
@@ -278,7 +279,7 @@
       listen(frame, 'pointerdown', activate, true);
       listen(frame, 'focusin', activate);
       listen(frame, 'keydown', event => {
-        if (event.defaultPrevented || !event.shiftKey || event.ctrlKey || event.altKey || event.metaKey ||
+        if (ignoreKey(event) || !event.shiftKey || event.ctrlKey || event.altKey || event.metaKey ||
             app.max || event.target.closest('input, textarea, select, [contenteditable]')) return;
         const step = steps[event.key];
         if (!step) return;

@@ -6,7 +6,7 @@
 
 ## 离线试用
 
-打开 `assets/examples/inbox.html`，在地址末尾加 `?lang=zh-CN` 或 `?lang=en`。源码包另有桌面预览入口 `showcase/index.html?app=inbox`。Skill 压缩包提供信箱资源和注册对象。布局取决于信箱容器的实际宽度。
+打开 `assets/examples/inbox.html`，在地址末尾加 `?lang=zh-CN` 或 `?lang=en`。Skill 压缩包提供信箱资源和注册对象。布局取决于信箱容器的实际宽度。
 
 | 容器宽度 | 试一试 |
 | --- | --- |

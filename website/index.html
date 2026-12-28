@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN" data-bevelbay-site>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffdf0">
+<title>BevelBay · 从海岸到电脑室</title>
+<link rel="icon" href="../skills/bevelbay/assets/brand/bevelbay.svg">
+<link rel="stylesheet" href="../skills/bevelbay/assets/themes/teal98/theme.css">
+<link rel="stylesheet" href="../skills/bevelbay/assets/themes/teal98/tools.css">
+<link rel="stylesheet" href="../skills/bevelbay/assets/themes/teal98/forms.css">
+<link rel="stylesheet" href="../skills/bevelbay/assets/themes/teal98/collections.css">
+<link rel="stylesheet" href="../skills/bevelbay/assets/themes/teal98/menubar.css">
+<link rel="stylesheet" href="../skills/bevelbay/assets/themes/cobaltxp/theme.css">
+<link rel="stylesheet" href="../skills/bevelbay/assets/themes/cobaltxp/tools.css">
+<link rel="stylesheet" href="../skills/bevelbay/assets/themes/cobaltxp/forms.css">
+<link rel="stylesheet" href="../skills/bevelbay/assets/themes/cobaltxp/collections.css">
+<link rel="stylesheet" href="styles/hardware.css">
+<link rel="stylesheet" href="styles/frame.css">
+<link rel="stylesheet" href="styles/home.css">
+<link rel="stylesheet" href="styles/studio.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+<div id="bbShore">
+  <div class="bb-site">
+    <header class="mast">
+      <a class="brand" href="#bbShore"><img src="../skills/bevelbay/assets/brand/bevelbay.svg" alt="">BevelBay</a>
+      <nav>
+        <a href="#bb-gallery">Demo</a>
+        <a href="#bb-skins" data-en="Themes">主题</a>
+        <a href="#get-started" data-en="Install">安装</a>
+        <a data-doc href="https://github.com/syhasnoname/bevelbay/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer" data-en="Docs ↗">文档 ↗</a>
+      </nav>
+      <button class="language" data-en="中" aria-label="English">EN</button>
+      <a class="repo" href="https://github.com/syhasnoname/bevelbay" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </header>
+    <main>
+      <div class="journey">
+        <div id="bb-gallery"></div>
+        <div id="bbBoot">
+          <section class="bb-room" aria-label="海湾电脑室">
+            <div class="wall"></div>
+            <div class="casement" aria-hidden="true">
+              <div class="pane"><canvas class="ocean"></canvas></div>
+              <div class="trim"></div>
+              <div class="blinds"></div><div class="cord"></div><div class="sill"></div>
+            </div>
+            <div class="desk">
+              <div class="planks"></div>
+              <div class="gear" inert>
+                <div class="bb-machine">
+                  <canvas class="bb-art" width="600" height="580" aria-hidden="true"></canvas>
+                  <div class="bb-glass">
+                    <div class="bb-wait">
+                      <canvas width="136" height="52" aria-hidden="true"></canvas>
+                      <strong></strong><small></small>
+                    </div>
+                    <div class="bb-dos" hidden>
+                      <div class="dos-command"></div>
+                      <div class="dos-title"></div>
+                      <div class="dos-model"></div>
+                      <div class="dos-label"></div>
+                      <div class="dos-output">
+                        <div class="dos-prompt"></div>
+                        <div class="dos-command"></div>
+                      </div>
+                    </div>
+                    <div class="bb-logo" hidden><b>BevelBay</b><span></span><i></i></div>
+                  </div>
+                  <div class="bb-slot"><i></i></div>
+                  <button class="bb-power cursor-interaction" type="button"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="square" stroke-width="3.5"><path d="M16 2v13 M9 7a12 12 0 1 0 14 0"/></svg></button>
+                  <span class="bb-light"></span>
+                  <span class="bb-call" hidden></span>
+                  <button class="bb-eject cursor-interaction" disabled type="button"><span></span></button>
+                  <button class="bb-mouse-copy cursor-interaction" type="button" hidden>
+                    <span class="bb-copy-tip">
+                      <svg aria-hidden="true" viewBox="0 0 16 18" shape-rendering="crispEdges">
+                        <path fill="#fffbee" stroke="currentColor" stroke-width="2" d="M4 1h8v2h2v11h-2v2H4v-2H2V3h2Z"/>
+                        <path fill="#ef7841" d="M3 4h2V2h2v5H3Z"/>
+                        <path fill="currentColor" d="M7 1h2v6h5v2H2V7h5Z"/>
+                      </svg>
+                      <span role="status"></span>
+                    </span>
+                  </button>
+                  <dialog class="bb-copy-manual" aria-labelledby="bb-copy-help">
+                    <form method="dialog">
+                      <label id="bb-copy-help" for="bb-copy-text"></label>
+                      <textarea id="bb-copy-text" readonly rows="5"></textarea>
+                      <button type="submit"></button>
+                    </form>
+                  </dialog>
+                </div>
+                <div class="crate">
+                  <div class="case">
+                    <div class="lid"></div>
+                    <div class="bin"></div>
+                    <div class="bb-list"></div>
+                    <div class="case-lip"></div>
+                    <div class="face">
+                      <div class="printed">
+                        <b class="disk-name"></b>
+                        <span class="number"></span>
+                      </div>
+                      <div class="keys">
+                        <button class="arrow left" type="button">◀</button>
+                        <button class="insert" type="button"></button>
+                        <button class="arrow right" type="button">▶</button>
+                      </div>
+                      <div class="manufacturer"><span>BEVELBAY</span><span class="model"></span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bb-guide" role="status"></div>
+              </div>
+            </div>
+          </section>
+          <section class="headland" aria-label="像素海岸">
+            <div class="pitch">
+              <h1><img src="assets/wordmark.svg" alt=""><span class="sr-only">BevelBay</span></h1>
+              <h2 data-en="Retro UI for AI coding">面向 AI 编程的复古 UI 设计系统</h2>
+              <p data-en="Right-click → New → 1998.">右键 → 新建 → 1998。</p>
+              <div class="launchers">
+                <a class="bb-key primary" href="#get-started"><i data-icon="folder"></i><span data-en="Get started">开始使用</span></a>
+                <a class="bb-key" href="#bb-gallery"><i data-icon="about"></i><span data-en="Try the demos">运行Demo</span></a>
+              </div>
+            </div>
+            <a class="scroll-hint" href="#bb-gallery">
+              <svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path fill="currentColor" d="M7 0h2v13h2v-2h2V9h2v4h-2v2h-2v2H9v2H7v-2H5v-2H3v-2H1V9h2v2h2v2h2z"/></svg>
+              <span data-en="Scroll down">向下滚动</span>
+            </a>
+            <div class="sky-panel" role="group" aria-label="海湾时段">
+              <button data-sky="auto"><span class="auto-dot"></span><span data-en="Auto">自动</span> <time></time></button>
+              <button data-sky="dawn"><svg viewBox="0 0 20 20"><path fill="#3a6d98" d="M9 0h2v2h2v2h2v2h-3V4H8v2H5V4h2V2h2zM1 14h18v2H1zM5 18h10v2H5z"/><path fill="#e56c38" d="M3 13v-3h2V8h2V7h6v1h2v2h2v3z"/><path fill="#ffcd60" d="M6 13v-2h2V9h4v2h2v2z"/></svg></button>
+              <button data-sky="day"><svg viewBox="0 0 20 20"><path fill="#fcac15" d="M8 1h4v3H8zM8 16h4v3H8zM1 8h3v4H1zM16 8h3v4h-3zM3 3h2v2H3zM15 3h2v2h-2zM3 15h2v2H3zM15 15h2v2h-2z"/><path fill="#f2832d" d="M7 5h6v2h2v6h-2v2H7v-2H5V7h2z"/><path fill="#ffde40" d="M7 6h5v2h2v4h-2v2H7v-2H6V8h1z"/></svg></button>
+              <button data-sky="dusk"><svg viewBox="0 0 20 20"><path fill="#e55a32" d="M4 12V9h2V7h2V6h4v1h2v2h2v3zM9 1h2v3H9zM3 4h2v2H3zM15 4h2v2h-2z"/><path fill="#ffa82d" d="M6 12V9h2V8h4v1h2v3z"/><path fill="#89405a" d="M1 12h18v2H1zM4 16h6v2H4zM12 16h4v2h-4z"/></svg></button>
+              <button data-sky="night"><svg viewBox="0 0 20 20"><path fill="#334a9e" d="M10 2H6v2H4v2H2v8h2v2h2v2h8v-2h2v-2h2v-3h-3v2h-4v-2H9V9H7V5h3z"/><path fill="#e39d2b" d="M14 1h2v3h3v2h-3v3h-2V6h-3V4h3z"/></svg></button>
+              <button class="motion"><svg viewBox="0 0 20 20"><path fill="currentColor" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
+            </div>
+          </section>
+          <div class="bb-portal" hidden></div>
+        </div>
+      </div>
+      <section id="bb-skins" aria-labelledby="theme-name">
+        <div class="skin-copy">
+          <div class="eyebrow"><i data-icon="about"></i><span class="skin-era"></span></div>
+          <div aria-live="polite" aria-atomic="true">
+            <h2 id="theme-name">Teal98</h2>
+            <div class="skin-story">
+              <p data-story="98">
+                <span class="ad-line" lang="en">Works better. Plays better.</span>
+                <a class="ad-source" href="https://guidebookgallery.org/ads/magazines/windows/win98funny-2/" target="_blank" rel="noopener noreferrer" data-en="Windows 98 print ad · 1998 ↗">Windows 98 平面广告 · 1998 ↗</a>
+              </p>
+              <p data-story="xp" aria-hidden="true">
+                <span class="ad-line" lang="en">yes you can.</span>
+                <a class="ad-source" href="https://guidebookgallery.org/ads/magazines/windows/winxpyesyoucan-2/" target="_blank" rel="noopener noreferrer" data-en="Windows XP print ad · 2001 ↗">Windows XP 平面广告 · 2001 ↗</a>
+              </p>
+            </div>
+          </div>
+          <div class="skin-choices" role="group" aria-label="选择主题">
+            <button data-style="98" aria-pressed="true">Teal98</button>
+            <button data-style="xp" aria-pressed="false">CobaltXP</button>
+          </div>
+          <button type="button" class="cabinet-link" aria-haspopup="dialog" aria-controls="bb-components">
+            <span data-en="Open Component Gallery">打开组件陈列室</span><span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="samples">
+          <div class="sample-window rui98 rui-panel" role="group" aria-labelledby="sample-title">
+            <div class="rui-tool-title" id="sample-title"></div>
+            <div class="view" data-viewer="dial">
+              <div class="pair" aria-hidden="true">
+                <div class="route wire"><i></i></div>
+              </div>
+              <span data-en="Bay Online · Modem">海湾在线　·　调制解调器</span>
+              <div class="detail"><span role="status"></span><b data-en="Simulation">本地模拟</b></div>
+            </div>
+            <div class="view" data-viewer="files" hidden>
+              <div class="pair" aria-hidden="true"><div class="route"></div></div>
+              <span data-en="From Summer to 3½ Floppy (A:)">从「暑假照片」到「3½ 软盘 (A:)」</span>
+              <div class="detail"><span role="status"></span><b class="percent"></b></div>
+              <div class="track" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="view" data-viewer="ribbons" hidden>
+              <canvas width="320" height="108" aria-hidden="true"></canvas>
+              <span data-en="Screen saver · Ribbons">屏幕保护程序 · 彩色飞线</span>
+            </div>
+            <div class="sample-tools"><button class="rui-btn"></button></div>
+          </div>
+          <div class="picker" role="group" aria-label="示例窗口">
+            <button data-sample="dial" aria-pressed="true" data-en="Dial-up">拨号</button>
+            <button data-sample="files" aria-pressed="false" data-en="Copy">复制文件</button>
+            <button data-sample="ribbons" aria-pressed="false" data-en="Screen saver">屏保</button>
+          </div>
+        </div>
+        <dialog id="bb-components" class="rui98 rui-panel" aria-labelledby="cabinet-name">
+          <div class="rui-tool-title cabinet-title">
+            <h3 id="cabinet-name" tabindex="0"><span data-en="Component Gallery">组件陈列室</span></h3>
+            <button type="button" class="cabinet-size"></button>
+            <button type="button" class="cabinet-close"></button>
+          </div>
+          <div id="cabinet-body">
+            <div class="cabinet-bar">
+              <span data-en="Theme">主题</span>
+              <button class="rui-btn" data-style="98" aria-pressed="true">Teal98</button>
+              <button class="rui-btn" data-style="xp" aria-pressed="false">CobaltXP</button>
+              <button class="rui-btn cabinet-reset"><span aria-hidden="true">↶</span><span data-en="Reset">还原示例</span></button>
+            </div>
+            <div class="cabinet-panes">
+              <div class="cabinet-icons" role="tablist" aria-labelledby="cabinet-name"></div>
+              <div class="cabinet-preview">
+                <div class="card-stage">
+                  <div class="card-frame">
+                    <div class="card-handle rui-tool-title" hidden>
+                      <span>BEVEL.BMP</span>
+                      <button class="rui-btn card-size"></button>
+                    </div>
+                    <div class="postcard">
+                      <div class="card-art"></div>
+                      <div class="card-stamp" aria-hidden="true"><img src="../skills/bevelbay/assets/brand/bevelbay.svg" alt=""></div>
+                      <span class="card-text"></span>
+                      <span class="postmark" hidden>BAY POST</span>
+                    </div>
+                  </div>
+                </div>
+                <div data-example="buttons">
+                  <button class="rui-btn" data-scene="0" data-en="Sea breeze">海风</button>
+                  <button class="rui-btn" data-scene="1" data-en="Sunset">晚霞</button>
+                  <button class="rui-btn" data-scene="2" data-en="Starlight">星夜</button>
+                </div>
+                <div data-example="text" hidden>
+                  <label for="card-message" data-en="Message">寄语</label>
+                  <input id="card-message" class="rui-field" maxlength="24" autocomplete="off">
+                </div>
+                <div data-example="menus" hidden>
+                  <div class="rui-menubar">
+                    <div class="rui-menu-group">
+                      <button data-en="Scene">风景</button>
+                      <div class="rui-menu" hidden>
+                        <button data-command="0" data-en="Sea breeze">海风</button>
+                        <button data-command="1" data-en="Sunset">晚霞</button>
+                        <button data-command="2" data-en="Starlight">星夜</button>
+                      </div>
+                    </div>
+                    <div class="rui-menu-group">
+                      <button data-en="Color">色彩</button>
+                      <div class="rui-menu" hidden>
+                        <button data-command="color" data-en="Original">原色</button>
+                        <button data-command="mono" data-en="Black and white">黑白</button>
+                        <button data-command="sepia" data-en="Sepia">怀旧</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div data-example="windows" hidden>
+                  <button class="rui-btn center-card" data-en="Center window">窗口居中</button>
+                </div>
+                <div data-example="checks" hidden>
+                  <label><input type="checkbox" class="rui-check" checked id="use-stamp"><span data-en="Stamp">邮票</span></label>
+                  <label><input type="checkbox" class="rui-check" id="use-mono"><span data-en="Black and white">黑白</span></label>
+                </div>
+                <div data-example="progress" hidden>
+                  <progress class="rui-progress" max="100" value="40"></progress><span class="develop-percent"></span>
+                  <button class="rui-btn develop"></button>
+                </div>
+                <div data-example="table" hidden>
+                  <table>
+                    <thead><tr>
+                      <th scope="col"><button class="rui-btn" data-sort="name" data-en="File name">文件名</button></th>
+                      <th scope="col" aria-sort="ascending"><button class="rui-btn" data-sort="time" data-en="Time">拍摄时间</button></th>
+                    </tr></thead>
+                    <tbody></tbody>
+                  </table>
+                  <button class="rui-btn open-card" data-en="Open">打开</button>
+                </div>
+                <div data-example="dialog" hidden>
+                  <button class="rui-btn send-card" aria-haspopup="dialog"></button>
+                  <dialog class="rui-confirm" aria-labelledby="mail-title" aria-describedby="mail-question">
+                    <div class="rui-confirm-title" id="mail-title" data-en="Bay Post">海湾邮局</div>
+                    <div class="rui-confirm-body">
+                      <span id="mail-question" data-en="Send this postcard? This is a local simulation.">寄出这张明信片吗？仅在本页模拟。</span>
+                    </div>
+                    <form class="rui-confirm-actions" method="dialog">
+                      <button class="rui-btn" value="confirm" data-en="Send">寄出</button>
+                      <button class="rui-btn" value="cancel" autofocus data-en="Cancel">取消</button>
+                    </form>
+                  </dialog>
+                </div>
+              </div>
+            </div>
+            <div class="rui-statusbar">
+              <span class="rui-status-cell" data-en="8 items">8 个项目</span>
+              <span class="rui-status-cell cabinet-tip" role="status"></span>
+            </div>
+          </div>
+        </dialog>
+      </section>
+      <section id="get-started">
+        <div class="how install-step">
+          <h2><span class="step-number">01</span><span data-en="Install BevelBay">安装 BevelBay</span></h2>
+          <p data-en="Open your project in Codex and send these instructions to install the Skill.">在 Codex 里打开项目，发送这段指令安装 BevelBay Skill。</p>
+          <div class="launchers">
+            <button type="button" class="bb-key primary install-copy"><i data-icon="folder"></i><span data-en="Copy install instructions">复制安装指令</span></button>
+            <button type="button" class="preview-install" aria-expanded="false" aria-controls="install-text"><span>查看指令</span></button>
+          </div>
+          <small class="install-feedback" role="status"></small>
+          <div id="install-text" hidden data-en="Use $skill-installer to install skills/bevelbay from the latest stable release tag of github.com/syhasnoname/bevelbay into this project’s .agents/skills/ directory only. If .agents/skills/bevelbay already exists, stop without overwriting it. Check that .agents/skills/bevelbay/SKILL.md exists and report the installed version.">请用 $skill-installer 从 GitHub 仓库 syhasnoname/bevelbay 的最新正式版标签安装 skills/bevelbay，安装位置仅限当前项目的 .agents/skills/ 目录。若 .agents/skills/bevelbay 已存在，请停止，不要覆盖。安装后确认 .agents/skills/bevelbay/SKILL.md 存在，并告诉我安装的版本。</div>
+          <div class="install-links">
+            <a class="guide-link" href="https://github.com/syhasnoname/bevelbay/releases/latest" target="_blank" rel="noopener noreferrer" data-en="Manual download ↗">手动下载 ↗</a>
+            <a class="guide-link" data-doc target="_blank" rel="noopener noreferrer" data-en="Read the docs ↗" href="https://github.com/syhasnoname/bevelbay/blob/main/README.zh-CN.md">查看文档 ↗</a>
+          </div>
+        </div>
+        <div class="how create-step">
+          <h2><span class="step-number">02</span><span data-en="Start building">开始创作</span></h2>
+          <p data-en="Once installed, try this prompt in a new chat in the same project.">装好后，在同一个项目里新开对话，试试这段提示词。</p>
+          <div class="notebook">
+            <label class="note-bar"><i data-icon="notes"></i><span class="sr-only" data-en="Choose a prompt">选择提示词</span>
+              <select class="prompt-file"></select>
+            </label>
+            <p class="prompt"></p>
+            <div class="note-actions"><small role="status"></small><button class="copy" data-en="Copy prompt">复制提示词</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-end">
+      <b>BevelBay</b><a href="https://github.com/syhasnoname/bevelbay/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      <a href="https://github.com/syhasnoname/bevelbay" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="#bbShore" data-en="Back to top ↑">回到顶部 ↑</a>
+    </footer>
+  </div>
+</div>
+<script src="../skills/bevelbay/assets/themes/teal98/icons.js"></script>
+<script src="../skills/bevelbay/assets/examples/scenes.js"></script>
+<script src="scripts/coast.js"></script>
+<script src="demos/frame.js"></script>
+<script src="demos/yi98/pixels.js"></script>
+<script src="demos/yi98/disk.js"></script>
+<script src="demos/baycity/disk.js"></script>
+<script src="demos/desktop98/disk.js"></script>
+<script src="scripts/hardware.js"></script>
+<script src="scripts/journey.js"></script>
+<script src="scripts/boot.js"></script>
+<script src="../skills/bevelbay/assets/components/menubar.js"></script>
+<script src="../skills/bevelbay/assets/components/confirm.js"></script>
+<script src="scripts/components.js"></script>
+<script src="scripts/home.js"></script>
+</body>
+</html>

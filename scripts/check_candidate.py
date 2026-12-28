@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import pack
+import check_install
 from pack import candidate, project, source
 
 
@@ -18,14 +19,21 @@ def verify(folder, files_only):
     pack.check_archive(candidate, {name: file.read_bytes() for name, file in expected.items()})
     with ZipFile(candidate) as archive:
         archive.extractall(target)
+    issues = check_install.inspect(folder / "离线项目", pack.skill_files())
+    if issues:
+        raise ValueError("\n".join(issues))
     root = target / "bevelbay"
     print(f"PASS {len(expected)} files, project-scoped layout", flush=True)
+    subprocess.run([sys.executable, "-B", "scripts/check_components.py", root], cwd=project, check=True)
     if files_only:
         return
+    subprocess.run([sys.executable, "-B", "scripts/test_install.py"], cwd=project, check=True)
+    subprocess.run([sys.executable, "-B", "scripts/test_components.py"], cwd=project, check=True)
     for test in ["test_score.py", "test_mail.py", "test_generation.py", "test_record_apps.py",
                  "test_harbor_rules.py", "test_harbor.py", "test_holdout.py", "test_paired.py"]:
         subprocess.run([sys.executable, "-B", project / "evals/benchmark" / test], check=True)
-    for script in ["evals/benchmark/test_layout.cjs", "tests/layout-modes.cjs", "tests/brand.cjs", "tests/portable.cjs", "tests/locales.cjs", "tests/forms.cjs", "tests/preferences.cjs",
+    for script in ["evals/benchmark/test_layout.cjs", "tests/layout-modes.cjs", "tests/brand.cjs", "tests/portable.cjs", "tests/starter-desktop.cjs",
+                   "tests/locales.cjs", "tests/forms.cjs", "tests/layout-guard.cjs", "tests/preferences.cjs",
                    "tests/cobaltxp.cjs", "tests/album-pair.cjs",
                    "tests/states.cjs", "tests/scope.cjs", "tests/collections.cjs", "tests/confirm-focus.cjs", "tests/cobalt-collections.cjs",
                    "tests/tools.cjs", "tests/bookmarks.cjs", "tests/dual-bookmarks.cjs",
@@ -35,7 +43,6 @@ def verify(folder, files_only):
                    "tests/files.cjs", "tests/file-manager.cjs", "tests/mail-search.cjs", "tests/inbox.cjs", "tests/inbox-desktop.cjs",
                    "evals/check-delivery.cjs"]:
         subprocess.run(["node", project / script, root], check=True)
-    subprocess.run(["node", project / "tests/showcase.cjs"], check=True)
 
 
 def verify_release(folder, files_only):

@@ -1,0 +1,22 @@
+#bbBoot .bb-portal{position:absolute;inset:0;overflow:hidden;z-index:20}
+#bbBoot .bb-desktop{position:absolute;inset:0;display:flex;flex-direction:column;font:14px/1.45 Tahoma,system-ui,sans-serif;background:#00817f;color:#13181e;--bb-trim:#c2c2c2;--bb-chrome:inset 1px 1px #fff,inset -1px -1px #101010,inset 2px 2px #dfdfdf,inset -2px -2px #767676}
+#bbBoot .bb-notes{position:absolute;display:flex;flex-direction:column;width:min(512px,100% - 24px);max-height:calc(100% - 24px);padding:4px;box-shadow:var(--bb-chrome),3px 4px #16243d57;background:var(--bb-trim)}
+#bbBoot .bb-wtitle{display:flex;align-items:center;gap:3px;padding:4px;background:linear-gradient(90deg,#000082,#1680b4);font-weight:700;color:white;user-select:none}
+#bbBoot .bb-wtitle b{display:flex;align-items:center;gap:6px;margin-right:auto}
+#bbBoot .bb-wtitle button,#bbBoot .bb-ok{background:var(--bb-trim);color:#111;box-shadow:var(--bb-chrome);padding:3px 10px}
+#bbBoot .bb-wtitle button{font:bold 17px/1 Arial;width:23px;height:22px;padding:0 1px 2px}
+#bbBoot .bb-app,#bbBoot .bb-text{overflow:auto;overscroll-behavior:contain;min-height:0}
+#bbBoot .bb-notes{z-index:3;width:min(414px,100% - 16px);box-shadow:var(--bb-chrome),0 5px 24px #00123480}
+#bbBoot .bb-text{padding:20px;font-size:15px;line-height:1.65}
+#bbBoot .bb-text p{margin:4px 0 16px}
+#bbBoot .bb-ok{min-width:96px;margin:auto;min-height:32px}
+#bbBoot .bb-original{background:white;color:#25201c;box-shadow:inset 1px 1px #696969;padding:12px}
+#bbBoot .bb-exit:before{content:"";width:15px;height:15px;background:linear-gradient(#fff,#fff) center 1px/2px 7px no-repeat,radial-gradient(circle at 50% 58%,transparent 3px,#fff 3.5px 4.5px,transparent 5px),#c63c1b;border:1px solid #762017;border-radius:3px}
+#bbBoot .bb-ok:active{background:#dedede;box-shadow:inset 2px 2px #505050,1px 1px white}
+@container bay (max-width:545px){
+  #bbBoot .bb-notes{align-self:center}
+  #bbBoot .bb-text{padding:12px}
+}
+@media (pointer:coarse){
+  #bbBoot .bb-wtitle button,#bbBoot .bb-ok{min-height:44px;min-width:44px}
+}

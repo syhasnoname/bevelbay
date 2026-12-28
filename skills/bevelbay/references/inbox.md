@@ -6,7 +6,7 @@ Bay Mail is an offline, read-only inbox. It uses local messages and never sends,
 
 ## Try it offline
 
-Open `assets/examples/inbox.html` with `?lang=en` or `?lang=zh-CN`. The source archive also includes `showcase/index.html?app=inbox` for a desktop preview. The Skill ZIP includes the app and its registration object. The layout follows the inbox container's width.
+Open `assets/examples/inbox.html` with `?lang=en` or `?lang=zh-CN`. The Skill ZIP includes the app and its registration object. The layout follows the inbox container's width.
 
 | Width | What to try |
 | --- | --- |

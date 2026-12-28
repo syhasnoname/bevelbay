@@ -91,7 +91,7 @@ At desktop widths of 560 px or less, only the active window is visible. Switch w
 
 ## Switch languages
 
-The [showcase](../showcase/index.html), [homepage](../skills/bevelbay/assets/examples/index.html) and [album settings](../skills/bevelbay/assets/examples/preferences.html) first check the URL for `?lang=en` or `?lang=zh-CN`. Without a supported override they use the first English or Chinese entry in the browser’s preferred languages. English variants map to `en` and Chinese variants map to Simplified Chinese (`zh-CN`). The fallback is English.
+The [homepage](../skills/bevelbay/assets/examples/index.html) and [album settings](../skills/bevelbay/assets/examples/preferences.html) first check the URL for `?lang=en` or `?lang=zh-CN`. Without a supported override they use the first English or Chinese entry in the browser’s preferred languages. English variants map to `en` and Chinese variants map to Simplified Chinese (`zh-CN`). The fallback is English.
 
 The **中** or **EN** button on the taskbar or in the settings header names the language it opens. Its language, tooltip and accessible name match that choice. Tab to the button and press Enter or Space. Open windows, the current photo and form edits survive a switch. Reloading picks the initial language again.
 
@@ -149,7 +149,7 @@ Existing projects can stay on their original files. To upgrade, back up local ed
 
 ## Artwork and license
 
-- The [lighthouse](../skills/bevelbay/assets/brand/bevelbay.svg) is an original SVG on a 32 × 32 grid shared by the showcase and Skill.
+- The [lighthouse](../skills/bevelbay/assets/brand/bevelbay.svg) is an original SVG on a 32 × 32 grid shared by the website and Skill.
 - [Nine pixel icons](../skills/bevelbay/assets/themes/teal98/icons.js) use 21 hand-drawn grids rendered as SVG. Give icon controls visible text or an accessible name.
 - The [three seascapes](../skills/bevelbay/assets/examples/scenes.js) and [cat portrait](../skills/bevelbay/assets/examples/home.js) use Canvas. The [settings page](../skills/bevelbay/assets/examples/preferences.html) has three original SVG thumbnails.
 - The [theme](../skills/bevelbay/assets/themes/teal98/theme.css) uses system fonts. It ships no fonts, operating system assets or third-party icons.

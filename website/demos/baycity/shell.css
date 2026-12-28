@@ -1,0 +1,451 @@
+#desktop {
+  height: 100vh;
+  height: 100dvh;
+}
+#wallpaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#desktop .rui-icons {
+  position: relative;
+  padding: 18px 10px;
+  gap: 14px;
+}
+#desktop .rui-shortcut {
+  width: 105px;
+  height: 88px;
+  gap: 7px;
+  font:
+    14px/20px Tahoma,
+    Arial,
+    'Microsoft YaHei',
+    sans-serif;
+  text-shadow:
+    1px 1px 0 #0b2445,
+    0 1px 4px #133264;
+}
+.rui-shortcut:hover img {
+  filter: brightness(1.1);
+}
+#desktop .rui-shortcut img {
+  filter: drop-shadow(2px 2px #11346977);
+}
+#desktop .rui-titlebar {
+  font-weight: 700;
+}
+#desktop .rui-taskbar {
+  gap: 4px;
+}
+#desktop .rui-start {
+  font-size: 15px;
+  min-width: 76px;
+  border-right: 1px solid var(--rui-shadow);
+}
+#desktop .rui-tasks {
+  border-left: 1px solid var(--rui-shadow);
+  box-shadow: inset 1px 0 white;
+  padding-left: 5px;
+  margin-left: 3px;
+}
+#desktop .speaker {
+  justify-content: center;
+  width: 31px;
+  box-shadow:
+    inset 1px 1px #808080,
+    inset 0 -1px white;
+  background: var(--rui-face);
+  margin-right: -4px;
+}
+#desktop .speaker:active {
+  box-shadow: var(--rui-inset);
+}
+#desktop .rui-clock {
+  padding-inline: 6px 10px;
+  box-shadow:
+    inset 0 1px #808080,
+    inset -1px -1px white;
+}
+.rui-window[data-app='city'] {
+  --rui-resize-gutter: 0px;
+}
+.rui-window[data-app='city']:not(.is-maximized) #status {
+  padding-right: var(--rui-resize-size);
+}
+.rui-window[data-app='city'] #status::after {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 560px) {
+  #desktop .speaker {
+    width: 44px;
+  }
+}
+@container rui-frame (max-width:560px) {
+  #clock,
+  #status .help,
+  #status .job,
+  #status em,
+  #tools:before {
+    display: none;
+  }
+  #status .rui-status-cell {
+    padding: 2px;
+    font-size: 12px;
+    gap: 2px;
+  }
+  #status .rui-status-cell b {
+    font-size: 11px;
+  }
+  #menus .rui-menu-group > button span {
+    display: none;
+  }
+}
+.rui-window[data-app='book'] {
+  --rui-resize-gutter: 0px;
+}
+.reader {
+  display: flex;
+  flex-direction: column;
+}
+.binding {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  background: #4b676e;
+  box-shadow: var(--rui-inset);
+  padding: 16px 14px;
+  display: grid;
+}
+#spread {
+  display: flex;
+  justify-self: center;
+  align-self: center;
+  min-width: 0;
+  width: 100%;
+  max-width: 860px;
+  box-shadow:
+    0 2px #d2c499,
+    0 3px #827661,
+    0 5px #f0e8d5,
+    0 6px #162d46,
+    4px 8px 0 #10263a77;
+  border: 2px solid #132f48;
+  color: #153353;
+}
+#spread.single {
+  max-width: 415px;
+}
+#spread.single .leaf {
+  flex-basis: 100%;
+}
+#spread.single .front {
+  min-height: clamp(368px, 120cqw, 530px);
+}
+#spread:not(.single) .leaf {
+  min-height: 484px;
+}
+.leaf {
+  position: relative;
+  flex: 0 0 50%;
+  min-width: 0;
+  background: linear-gradient(90deg, #fffdf1 85%, #f7f0d8 96%, #cebd98);
+  font:
+    15px/1.72 'Microsoft YaHei',
+    'PingFang SC',
+    'Noto Sans SC',
+    sans-serif;
+  padding: 22px 26px 24px;
+}
+.leaf + .leaf {
+  background: linear-gradient(90deg, #c2ad85, #f8f2dd 5%, #fffdf1 12%);
+}
+.leaf header,
+.cover footer,
+.pages,
+.invoice div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.leaf header {
+  font: 700 12px/21px var(--rui-font);
+  border-bottom: 2px solid #224c68;
+  padding-bottom: 3px;
+  color: #246a83;
+}
+.leaf header b {
+  letter-spacing: 1.2px;
+}
+.leaf h2 {
+  font:
+    900 25px/1.3 'Noto Serif SC',
+    SimSun,
+    serif;
+  letter-spacing: 0.5px;
+  margin: 16px 0 13px;
+}
+.leaf p {
+  margin: 10px 0;
+}
+.leaf .print {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #193553;
+}
+.stamp,
+.invoice,
+.ticket {
+  background: #f8ebcc;
+  border: 1px dashed #bb8656;
+  padding: 9px 11px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.stamp {
+  font-size: 13px;
+  text-align: center;
+  color: #914326;
+  font-weight: bold;
+}
+.leaf.front {
+  padding: 0;
+  background: #123960;
+  display: grid;
+}
+.cover {
+  position: relative;
+  min-height: 100%;
+  font-family: var(--rui-font);
+  display: flex;
+  flex-direction: column;
+}
+.cover img {
+  width: 100%;
+  height: calc(100% - 44px);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset -12px 1px 16px #0e2b4a42,
+    inset 3px 0 #fff3;
+  pointer-events: none;
+}
+.cover .edition {
+  position: absolute;
+  top: 21%;
+  color: white;
+  align-self: center;
+  font-size: 14px;
+  font-weight: 700;
+  text-shadow: 1px 2px #153d5f;
+}
+.cover footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 44px;
+  background: #123960;
+  color: white;
+  border-top: 4px solid #ffb34e;
+  padding: 8px 22px;
+  font-size: 18px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+.cover small {
+  font: 700 12px Arial;
+  color: #ffd67f;
+  letter-spacing: 2px;
+}
+.invoice {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.invoice div:last-child {
+  border-top: 1px solid #bca780;
+  padding-top: 5px;
+  margin-top: 5px;
+}
+.entry {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 16px;
+}
+.entry img {
+  margin-top: 5px;
+}
+.entry p {
+  margin: 1px 0;
+  font-size: 14px;
+}
+.entry strong {
+  color: #0d6b7e;
+}
+.ticket {
+  background: #def1ea;
+  border: 2px dashed #65858a;
+  font-size: 16px;
+  margin: 20px 0;
+  padding: 15px;
+}
+.ticket span {
+  float: right;
+  color: #bf4828;
+  font: 700 13px/25px monospace;
+}
+.ticket hr {
+  border: 0;
+  border-top: 1px solid #65858a;
+}
+.ticket img {
+  margin-right: 13px;
+}
+.pages {
+  justify-content: center;
+  flex: none;
+  padding: 7px 6px 4px;
+  padding-right: calc(5px + var(--rui-resize-size));
+  gap: 8px;
+}
+.pages button {
+  padding-inline: 13px;
+  white-space: nowrap;
+}
+#folio {
+  font: 14px Arial;
+  min-width: 60px;
+  text-align: center;
+  white-space: nowrap;
+}
+#launch {
+  margin-left: auto;
+}
+@container rui-frame (max-width:760px) {
+  .leaf {
+    padding: 17px;
+  }
+  .leaf h2 {
+    font-size: 22px;
+  }
+  .binding {
+    padding: 9px 8px 14px;
+  }
+  .pages {
+    gap: 4px;
+  }
+  .pages button {
+    padding-inline: 9px;
+  }
+  .cover .edition {
+    font-size: 12px;
+  }
+}
+@container rui-frame (max-width:430px) {
+  .pages button {
+    padding-inline: 6px;
+  }
+  .pages #launch img {
+    display: none;
+  }
+  #folio {
+    min-width: 42px;
+  }
+  .cover footer {
+    padding-inline: 12px;
+  }
+  .leaf header b {
+    letter-spacing: 0;
+  }
+  .ticket {
+    padding: 9px;
+  }
+}
+@container rui-frame (max-width:330px) {
+  .pages {
+    flex-wrap: wrap;
+  }
+  #launch {
+    margin-left: 0;
+  }
+}
+/* On a shallow window, use a left-hand tool palette to leave the map its full height. */
+@container rui-frame (max-height:390px) and (min-width:600px) {
+  #game {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  #game #menus {
+    grid-area: 1/1;
+    justify-content: center;
+  }
+  #game #menus .rui-menu-group > button {
+    padding-inline: 6px;
+  }
+  #game #menus .rui-menu-group > button span {
+    display: none;
+  }
+  #game #strip {
+    grid-area: 2/1;
+    min-height: 0;
+  }
+  #game #clock,
+  #game #tools i,
+  #game #tools:before {
+    display: none;
+  }
+  #game #tools {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    overflow: auto;
+    max-height: 100%;
+  }
+  #game #tools button {
+    width: 100%;
+    min-height: 44px;
+  }
+  #game #frame {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  #game #status {
+    grid-column: 1/3;
+    grid-row: 3;
+  }
+  #game #zoom button {
+    width: 44px;
+  }
+  #game #zoom [data-do='focus'] {
+    display: none;
+  }
+  #game #mail {
+    width: 40%;
+  }
+}
+@container rui-frame (max-height:525px) and (max-width:480px) {
+  #letter {
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 5px;
+  }
+  #mayor {
+    width: 38px;
+    height: 38px;
+  }
+  #game #mail {
+    width: calc(100% - 12px);
+    left: 6px;
+    top: 5px;
+  }
+}

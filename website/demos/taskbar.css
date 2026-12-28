@@ -1,0 +1,26 @@
+.rui98 .rui-taskbar .disk-action {
+  flex: none;
+  padding: 0 9px;
+  white-space: nowrap;
+  justify-content: center;
+}
+.rui98 .rui-taskbar .bb-exit {font-weight:bold}
+/* A visual divider keeps the menu's arrow-key order continuous. */
+.rui98 .rui-start-menu .disk-shutdown {position:relative;margin-top:8px}
+.rui98 .rui-start-menu .disk-shutdown::before {
+  content:"";
+  position:absolute;
+  inset:-5px 2px auto;
+  border-top:1px solid #808080;
+  border-bottom:1px solid #fff;
+}
+@media (max-width: 620px) {
+  .rui98 .rui-taskbar {gap:3px}
+  .rui98 .rui-taskbar .disk-action {padding:0 6px}
+  .rui98 .rui-taskbar .rui-clock, .rui98 .rui-taskbar .bb-details svg {display:none}
+}
+@media (max-width: 420px) {
+  .rui98 .rui-taskbar .disk-action {font-size:12px}
+  .rui98 .rui-taskbar .rui-start span {position:absolute;clip-path:inset(50%);width:1px;height:1px}
+  .rui98 .rui-taskbar .rui-start {width:44px;justify-content:center}
+}

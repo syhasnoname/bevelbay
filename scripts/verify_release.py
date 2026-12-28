@@ -50,7 +50,12 @@ def check_docs(public, version):
             continue
         text = data.decode()
         require(text.strip(), f"Empty document: {name}")
-        if name.startswith("skills/bevelbay/references/") or name in ("README.md", "CONTRIBUTING.md", "docs/teal98.md"):
+        if name == "skills/bevelbay/references/components.md":
+            require("Choose components" in text and "选择组件" in text, "Missing bilingual component index")
+            require("skills/bevelbay/references/components.zh-CN.md" not in public,
+                    "Keep both languages in one component index")
+        elif name.startswith("skills/bevelbay/references/") or name in (
+                "README.md", "CONTRIBUTING.md", "docs/teal98.md", "website/README.md"):
             stem = name[:-3].removesuffix(".zh-CN")
             require(stem + ".md" in public and stem + ".zh-CN.md" in public, f"Unpaired guide: {name}")
             require(any(line.strip() and not line.startswith("#") for line in text.splitlines()),
@@ -112,6 +117,12 @@ def rebuild(temp, approved, engine=None, offline=False):
         env["ENGINE"] = engine
         run("npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund", *(["--offline"] if offline else []))
         run("npm", "test")
+        # Always exercise this copy of the offline build, never a developer's preview.
+        env.pop("WEBSITE_URL", None)
+        env.pop("WEBSITE_SHOTS", None)
+        run(sys.executable, "website/build.py")
+        for suite in ("integration", "components", "dos", "get-started", "yi98", "baycity", "desktop98"):
+            run("node", f"website/tests/{suite}.cjs")
     run(sys.executable, "scripts/pack.py", "--source")
     args = [] if engine else ["--files-only"]
     run(sys.executable, "scripts/check_candidate.py", "--release", *args)

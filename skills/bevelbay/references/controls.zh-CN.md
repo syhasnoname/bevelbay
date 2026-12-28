@@ -4,7 +4,7 @@
 
 新建 BevelBay 页面默认使用 Teal98。已有页面未要求换肤时保留目标区域的外观。需要 Windows XP 风格或已有 XP 区域时，参阅 [CobaltXP](cobaltxp.zh-CN.md)。[只改文案](changes.zh-CN.md)时只动指定实例和语言。
 
-调整外观前，找到原有元素、样式、事件绑定和状态来源，核对用户的手改。复用 Teal98 的 [theme.css](../assets/themes/teal98/theme.css)，缺少时从安装包引入一次，确认支持所需状态。复制文件时保留[许可](../LICENSE)。
+调整外观前，找到原有元素、样式、事件绑定和状态来源，核对用户的手改。确认 Teal98 的 [theme.css](../assets/themes/teal98/theme.css) 支持所需状态。优先复用项目中兼容的文件，只把缺少的原件连同 [MIT 许可](../LICENSE) 复制到项目中。按站点的部署路径加载样式，每份只加载一次。不要直接引用本机的 Skill 安装目录。
 
 ## 只给一个按钮换肤
 

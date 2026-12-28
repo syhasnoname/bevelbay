@@ -6,7 +6,9 @@ Choose CobaltXP when requested by name or for a Windows XP look. A request for b
 
 Check the installed `assets/themes/cobaltxp/` before editing. CobaltXP doesn't style selects, menus or a full desktop. If coverage or files are missing, name the gap and leave the page intact. Use an available fallback only with explicit permission and say what you used.
 
-For [one Tab stop and arrow navigation](commands.md), put a named toolbar inside `.rui-theme-cobaltxp`. Load [theme.css](../assets/themes/cobaltxp/theme.css), then [toolbar.css](../assets/themes/cobaltxp/toolbar.css) and one copy of [toolbar.js](../assets/components/toolbar.js). Older packages may include the script but lack the XP toolbar styles. `tools.css` cannot replace them. For styling alone, keep ordinary buttons individually tabbable. Try the [three-button toolbar](../assets/examples/toolbar-xp.html) offline.
+**Ordinary toggle buttons** keep their own Tab stops. XP's base `button.rui-btn` has no distinct appearance for `aria-pressed="true"` alone. Keep the host's state and visible marker, such as a checkmark, even after blur or disabling. If needed and permitted, target that button's pressed state in app CSS. Check forced colors and keyboard focus separately. If changing classes alone would hide the state, explain the gap before editing.
+
+For [one Tab stop and arrow navigation](commands.md), put a named toolbar inside `.rui-theme-cobaltxp`. Load [theme.css](../assets/themes/cobaltxp/theme.css), then [toolbar.css](../assets/themes/cobaltxp/toolbar.css) and one copy of [toolbar.js](../assets/components/toolbar.js). The toolbar's pressed style applies to its direct child buttons. Older packages may lack this sheet. `tools.css` cannot replace it. Try the [three-button toolbar](../assets/examples/toolbar-xp.html) offline.
 
 For a [single-selection list or confirmation](collections.md), add [collections.css](../assets/themes/cobaltxp/collections.css) after the base theme. The [simulated print queue](../assets/examples/print-queue.html) uses both components. For search and details, open the [standalone XP bookmark manager](../assets/examples/bookmarks-xp.html). Check [its dependencies](collections.md#standalone-bookmark-manager) separately. An older package may include the list styles without the XP page.
 
@@ -33,7 +35,7 @@ This snippet assumes the page sits next to `assets`. Load [theme.css](../assets/
 </form>
 ```
 
-- Put `rui-theme-cobaltxp` on the smallest independent container. The root can also take `rui-panel` for a blue frame and warm background. Controls go inside it. The theme styles every `label` inside the root, so check the scope even for a single button.
+- Put `rui-theme-cobaltxp` on the smallest independent container. The root can also take `rui-panel` for a blue frame and warm background. Controls go inside it. Every `label` inside the root gets styled. If a single-button change would affect other labels, use an isolated ancestor or get approval to separate the regions first.
 - Add `rui-primary` to the `button.rui-btn` designated as primary by the app or user. Button order doesn't establish priority. The blue inner edge has no effect on behavior. Native reset restores initial values. The [example script](../assets/examples/album-settings.js) handles saving and restoring an in-memory snapshot.
 - On error, set `aria-invalid="true"` and point `aria-describedby` to the visible error. Clear the invalid state, hide the error and reconnect the hint when the value is valid. Use native `disabled` and `readonly` attributes. Leave room around controls for the focus outline.
 - Keep the host's language handling. Use [language.js](../assets/locales/language.js) only if adopting the example's language helper. The app supplies translations. Include [the license](../LICENSE) with copied files. Styling needs no theme script, artwork, Teal98 base or external request.

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bay City 98 · 海湾市</title>
+<link rel="stylesheet" href="../../../skills/bevelbay/assets/themes/teal98/theme.css">
+<link rel="stylesheet" href="../../../skills/bevelbay/assets/themes/teal98/tools.css">
+<link rel="stylesheet" href="../../../skills/bevelbay/assets/themes/teal98/collections.css">
+<link rel="stylesheet" href="../../../skills/bevelbay/assets/themes/teal98/menubar.css">
+<link rel="stylesheet" href="../../../skills/bevelbay/assets/themes/teal98/toolbar.css">
+<link rel="stylesheet" href="../../../skills/bevelbay/assets/components/desktop.css">
+<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="../taskbar.css">
+<link rel="stylesheet" href="bridge.css">
+</head>
+<body class="rui98">
+<div id="desktop" aria-label="海湾市桌面"></div>
+<main id="game" hidden>
+<div id="menus" class="rui-menubar" aria-label="游戏菜单"></div>
+<div id="strip">
+<div class="rui-toolbar" id="tools" aria-label="市政工具"></div>
+<div id="clock"><div class="rui-well" id="date"></div><div class="rui-toolbar" id="speeds" aria-label="时间控制"></div></div>
+</div>
+<div id="frame" class="rui-well">
+<section id="view" aria-label="海湾市地图">
+<canvas id="map" tabindex="0" aria-label="等距地图，可用方向键移动选框，回车操作，按两次回车确定道路起终点"></canvas>
+<div id="marks" aria-hidden="true"></div>
+<aside id="mail" class="rui-panel floater">
+<div class="rui-tool-title"><b></b>市政电报<button class="rui-btn cap min" data-do="foldMail" aria-label="收起市政电报"></button><button class="rui-btn cap close" data-do="mail" aria-label="关闭市政电报"></button></div>
+<div id="letter" class="rui-well"><img id="mayor" alt="港务长" draggable="false"><span id="message" aria-live="polite"></span></div></aside>
+<aside id="goals" class="rui-panel floater">
+<div class="rui-tool-title"><b></b>通航目标<span id="count"></span><button class="rui-btn cap min" data-do="foldGoals" aria-label="收起通航目标"></button></div>
+<div id="checklist"></div></aside>
+<div class="rui-panel" id="zoom"><button data-do="in" class="rui-btn" title="放大" aria-label="放大">+</button><button class="rui-btn" data-do="out" title="缩小" aria-label="缩小">−</button><button class="rui-btn" data-do="focus" title="地图归位" aria-label="地图归位"></button></div>
+<div id="hint" hidden></div><output class="rui-panel" id="notice" hidden></output>
+</section>
+</div>
+<footer class="rui-statusbar" id="status"></footer>
+</main>
+
+<dialog id="panel" class="rui-panel" aria-labelledby="panelTitle">
+<header class="rui-tool-title"><h1 id="panelTitle"></h1><button class="rui-btn cap close" data-do="close" aria-label="关闭"></button></header>
+<div id="content"></div><div class="actions" id="buttons"></div></dialog>
+<dialog class="rui-confirm" id="confirm" aria-labelledby="confirmTitle" aria-describedby="note">
+<h2 class="rui-confirm-title" id="confirmTitle"></h2><div class="rui-confirm-body"><span id="note"></span></div>
+<form class="rui-confirm-actions" method="dialog"><button class="rui-btn" value="confirm">确定</button><button class="rui-btn" value="cancel" autofocus>取消</button></form></dialog>
+<script src="../../../skills/bevelbay/assets/components/menubar.js"></script>
+<script src="../../../skills/bevelbay/assets/components/toolbar.js"></script>
+<script src="../../../skills/bevelbay/assets/components/confirm.js"></script>
+<script src="../../../skills/bevelbay/assets/themes/teal98/icons.js"></script>
+<script src="../../../skills/bevelbay/assets/components/desktop.js"></script>
+<script src="rules.js"></script>
+<script src="art.js"></script>
+<script src="icons.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+<script src="coast.js"></script>
+<script src="book.js"></script>
+<script src="shell.js"></script>
+<script src="../taskbar.js"></script>
+<script src="bridge.js"></script>
+</body></html>

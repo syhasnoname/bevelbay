@@ -1,0 +1,12 @@
+#desktop .rui-start-menu {scroll-padding-bottom:50px}
+#desktop .rui-start-menu .disk-shutdown {position:sticky;bottom:0;background:silver}
+#desktop .rui-start-menu .disk-shutdown:is(:hover,:focus) {background:navy}
+@media(max-width:620px){
+  #desktop .rui-taskbar {gap:3px}
+  #desktop .tray {padding-inline:1px}
+  #desktop .rui-start {padding:0 5px}
+  #desktop .rui-taskbar .disk-action {padding:0 5px}
+}
+@media(max-width:420px){
+  #desktop .rui-taskbar .rui-start {width:36px}
+}

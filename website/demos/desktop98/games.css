@@ -1,0 +1,37 @@
+.game {padding:10px!important;container-type:size;user-select:none}
+.game header,.game .pad {display:flex;gap:5px;justify-content:center;align-items:center;flex-wrap:wrap}
+.game header {max-width:440px;margin:auto}
+.game output.rui-well {flex:1;background:#121419;color:#9bff5d;font: bold 15px/22px var(--rui-font);padding:6px 10px}
+.game header .rui-btn,.game .pad .rui-btn {min-height:34px;min-width:39px;font-size:15px}
+.game footer {margin:6px auto;padding:0 12px;max-width:400px;text-align:center}
+.board {
+  display:grid;
+  grid-template-columns:repeat(var(--n,1),minmax(0,1fr));
+  grid-template-rows:repeat(var(--n,1),minmax(0,1fr));
+  margin:9px auto;
+  max-width:clamp(252px,100cqh - 142px,440px);
+  aspect-ratio:1;
+  box-shadow:var(--rui-inset);
+  padding:3px;
+}
+.go,.memory {max-width:clamp(252px,100cqh - 114px,440px)}
+.board canvas {width:100%;height:auto;display:block;touch-action:none}
+.board button {border:0;padding:0;min-width:0;min-height:0;display:grid;place-items:center;touch-action:manipulation}
+.board button:focus-visible {outline:2px dotted #2449da;outline-offset:-4px;z-index:1}
+.minefield button {background:silver;box-shadow:var(--rui-raised);font:bold min(6cqw,24px) Arial;color:#b00}
+.minefield .revealed,.minefield button:active {box-shadow:inset 1px 1px #818181}
+.board.memory {background:#006536;gap:5px;padding:7px}
+.memory button {background:repeating-linear-gradient(45deg,#243a8a 0 3px,#5477bd 3px 5px);border:3px solid white;box-shadow:1px 1px black;border-radius:3px;font:bold min(7cqw,30px) Georgia}
+.memory button.flipped {background:white}
+.memory button.matched {background:#defac6;opacity:.77}
+.go {background:#e6b05b}
+.go button {position:relative;background:linear-gradient(#91632c,#91632c) center/100% 1px no-repeat,linear-gradient(#91632c,#91632c) center/1px 100% no-repeat}
+.go button:is(.black,.white)::before {content:"";position:absolute;inset:6%;border-radius:50%;box-shadow:1px 1px 2px #0009}
+.go .black::before {background:radial-gradient(circle at 30% 25%,#686868,#090909 50%)}
+.go .white::before {background:radial-gradient(circle at 30% 25%,white,#eee 60%,#aaa)}
+.go .last::after {content:"";position:absolute;width:20%;height:20%;background:red;border-radius:50%}
+@media (pointer:coarse),(max-width:480px) {
+  .game :is(header,.pad) .rui-btn {min-width:44px;min-height:44px}
+  .board {max-width:clamp(252px,100cqh - 162px,440px)}
+  .go,.memory {max-width:clamp(252px,100cqh - 124px,440px)}
+}

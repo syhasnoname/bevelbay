@@ -5,44 +5,48 @@ description: "Build or extend BevelBay web UIs. Use Teal98 for Windows 98 deskto
 
 # BevelBay
 
-Reread current files and manual edits on every request. For analysis only, report findings without editing. Check mandatory constraints together before changing files. If they cannot all hold within scope, leave files intact, explain the conflict and offer the smallest relaxation for approval.
+Use the [component index · 组件索引](references/components.md) to check theme support, required files, keyboard behavior and cleanup for the requested interaction. Follow only the relevant guides below.
 
-For wording only, trace the target instance through initialization and redraw. If a locale table drives the label, check who shares its key and edit only the requested translation there. Skip temporary text replaced before the control is enabled. Include genuine user-facing fallbacks for that locale or explicitly requested copies. Unless wrapping or movement would violate a requirement, deliver the exact text and report any layout risk. Don't rephrase or edit CSS without permission.
+Reread the project. Check any prior handoff against current files, hand edits and permissions. For analysis only, leave files untouched. If required files are missing from the kit or the requested behavior, visible state and layout cannot all be preserved within scope, stop before writing or copying. Explain the gap and the smallest change that would resolve it. Use a fallback only with permission.
 
-## Choose a theme for the target
+## Match the request
 
-- Follow an explicit theme request. Otherwise keep the existing region's theme or native styling. New BevelBay pages default to Teal98 (Windows 98). Color and language alone never select a theme.
-- For Windows XP styling, see [CobaltXP](references/cobaltxp.md) or [XP 表单与工具](references/cobaltxp.zh-CN.md). Use `.rui-theme-cobaltxp` and `assets/themes/cobaltxp/theme.css` for panels, labels, text fields, hints, errors and buttons. Add that directory's `forms.css` for styled checkboxes and `tools.css` only for a requested tool title or status bar. Desktops and menus are Teal98 only (`.rui98`, `assets/themes/teal98/`).
-- Check installed files and coverage first. Explain missing files or unsupported features. Clarify conflicting requirements. Substitute only an explicitly authorized alternative. Keep one root per independent region. Never stack or nest roots.
-
-## Choose the page language
-
-- Follow the explicit page language. Otherwise keep the site's locale handling or follow the request language for a new site. For “帮我做英文主页”, answer in Chinese and build the site in English.
-- Examples support English (`en`) and Simplified Chinese (`zh-CN`). Set HTML `lang` and pass the locale explicitly for a single language. Keep an existing language switch and translate new text in both languages on bilingual pages. Preserve user-authored copy and assets.
+- **Language.** Follow explicit language requests separately for the reply, page, files and handoff. Otherwise answer in the language of the user's current request, even when project notes use another. Match a new handoff to the reply. Preserve existing file languages and site locales. For a new page default to the request language. Set `lang`. For a single language, specify the locale explicitly. Keep bilingual switches and supply new text in both languages (`en`, `zh-CN`).
+- **Theme.** Follow the requested theme. Otherwise keep existing styling or start a new page with Teal98 (Windows 98, `.rui98`). Desktops, menus and trees are Teal98 only. For Windows XP use [CobaltXP](references/cobaltxp.md) ([XP 表单与工具](references/cobaltxp.zh-CN.md)), `.rui-theme-cobaltxp`. A color request alone calls for a local color edit.
+- **Scope.** Use one independent root per themed region. Never nest or stack roots. Check affected descendants, including every `label` under an XP root. If isolation requires changing a protected ancestor, get permission first. Preserve content, semantics, handlers, state and Tab order when restyling.
+- **Paths.** For a lookup alone, leave files untouched. Give paths relative to the requested base or, by default, the project root. Name that base and verify each path. Distinguish installed sources, project copies and page URLs. Never load site resources from the installation.
+- **Files.** Reuse compatible resources. Copy only missing pieces with the [MIT license and credit](LICENSE). The site must work without the Skill installation. Follow the host build and routing. Check nested pages and deployment paths. Load `theme.css` from the chosen theme under `assets/themes/` before component CSS, then app styles. Use `BevelBay` for new code. Get permission covering affected projects before replacing shared or customized files.
+- **State.** Preserve the host's save behavior. Don't add persistence just to show a saved choice. Test same-page updates, reload, reopening and later browser sessions separately as requested. Report write failures and verify saved data at its source. Browsers may restore form values on reload.
 
 ## Choose the smallest change
 
-Record available space and protected bounds beside and below the target. For restyling, including an authorized fallback, compare native and themed inputs' outer sizes, including browser defaults, padding, borders, margins and minimum sizes. Compare panel edges, wrapping and neighbors before and after in both normal and forced colors at matching widths and states. Without a browser, estimate from CSS and name what remains unverified.
+For [new pages and follow-ups](references/changes.md) ([新建与续改](references/changes.zh-CN.md)), identify protected neighbors and later controls. Prefer host sizing rules. Native controls can exceed CSS minimums. Compare actual outer sizes including margins in each target browser, even on fallback. Avoid browser-specific guesses and hard-coded measurements. A class-only request excludes CSS. Never clip content, shrink touch targets or move protected regions to make room.
 
-For [new pages and follow-ups](references/changes.md) or [新建与续改页面](references/changes.zh-CN.md), keep layout changes within explicit permission. A class-only request excludes CSS. Preserve focus, disabled states and touch targets. Never clip content or move protected elements to make room. Report conflicts and pre-existing issues separately. Track theme, layout and text by request. Undo just the requested step, preserving manual and later edits even on the same line. Remove only unused resources added solely for that step. Verify paths and bytes. Flag returning issues.
+For a behavior-preserving migration, keep the original expressions, types and evaluation order. Compare branches, rounding and rendered output at each threshold against the original. Get separate approval for corrections.
 
-When building or changing interactions, [guard held Enter](references/changes.md#one-action-per-keypress) ([长按与回焦](references/changes.zh-CN.md#一次按键只执行一次)). Cover the trigger, dialog buttons and every destination after close, including a new target. Prevent repeated Enter from clicking a newly focused button. Test holding through focus changes, then releasing and pressing again. Preserve Tab, arrows, Space and IME input.
+For wording only, trace the instance through initialization and redraw. Edit the requested translation at its source. Check shared keys and genuine fallbacks. Skip temporary text overwritten before use unless asked to sync it. Deliver the exact text and flag wrapping risks unless a hard constraint conflicts. Leave CSS untouched.
 
-Reuse local resources. Copy only missing files with the [MIT license and credit](LICENSE). Preserve the host's framework, build, routing and events. Use `BevelBay` for new code.
+Track logic, theme, layout and wording by step. Before undoing one step, trace dependencies and later reuse across files. Preserve hand edits even on the same line. Stop before writing on conflicting values or unclear ownership. Reverse only that step's edits and unused additions. Check paths, bytes and behavior.
+
+For work another session may continue or undo, include a self-contained [handoff](references/changes.md#hand-off-between-sessions) ([跨会话交接](references/changes.zh-CN.md#跨会话交接)) in your reply. Give sources, protected scope, exact edits per step or an accessible diff, resource ownership, checks and unknowns. No extra project file is needed.
+
+For interactions, [guard held Enter](references/changes.md#one-action-per-keypress) ([长按与回焦](references/changes.zh-CN.md#一次按键只执行一次)) across triggers, dialogs and new focus targets. Check release and the next press. Preserve Tab, arrows, Space and IME input.
 
 ## Lists and confirmations in either theme
 
-For [lists and confirmations](references/collections.md) or [列表与操作确认](references/collections.zh-CN.md), load the chosen theme's `theme.css` then its own `collections.css` once. Older packages may lack the CobaltXP sheet. Use `assets/components/list.js` for `BevelBay.createList`, `confirm.js` for `BevelBay.confirmAction` or both for the [simulated print queue](assets/examples/print-queue.html). Capture the record ID before opening. Verify the dialog belongs to the target and is in scope. Never move an open dialog.
+For [lists and confirmations](references/collections.md) ([列表与操作确认](references/collections.zh-CN.md)), add the theme's `collections.css` once. Use `assets/components/list.js` for `BevelBay.createList`, `confirm.js` for `BevelBay.confirmAction` or both as in the [print queue](assets/examples/print-queue.html). Capture the record ID before opening and recheck it before acting.
 
 Plan [return focus](references/collections.md#combine-selection-and-confirmation) ([回焦](references/collections.zh-CN.md#组合列表与确认框)) by action and outcome. `confirmAction` tries the same `trigger` before resolving either way. If both outcomes share a destination, pass it once. If only cancellation changes, preserve the confirmation path and redirect only a verified cancellation that still owns focus. `fallback` is a backup. Test Cancel, Esc and confirmation from every entry. Trace focus and scrolling in a short window, then try the next key.
 
 For a standalone bookmark manager, choose [Teal98](assets/examples/bookmarks.html) by default or [CobaltXP](assets/examples/bookmarks-xp.html) for an XP look. Check the installed page and its matching CSS. Both use `bookmarks.js`. Each owns its document and state. Don't mount copies in a host.
 
-Before [restyling one tool](references/collections.md#scope-a-restyle) ([单个已有工具换肤](references/collections.zh-CN.md#确定换肤范围)), verify ownership and permission separately for its main area and dialog. Defer while its dialog is open. If either is outside scope, leave their common root untouched. Unclear ownership, missing coverage or conflicting hand edits mean no writes. With an isolated, fully authorized root and styles already loaded, replace just its theme class. Keep other instances and shared scripts intact.
+Before [restyling one tool](references/collections.md#scope-a-restyle) ([单个已有工具换肤](references/collections.zh-CN.md#确定换肤范围)), verify ownership and permission separately for its main area and dialog. Defer while its dialog is open or hand edits conflict. If either region is outside scope, leave their common root untouched. On an isolated, authorized root with styles loaded, replace only the theme class.
 
 ## Toolbars in either theme
 
-Keep ordinary buttons individually tabbable for styling alone. Add a [toolbar](references/commands.md) ([工具栏](references/commands.zh-CN.md)) only when one Tab stop and arrow navigation are wanted and authorized. Load the chosen theme's `theme.css` then `toolbar.css`, and `assets/components/toolbar.js` once. Check older XP packages for missing styles. Keep existing clicks with `BevelBay.createToolbar(row)` or use `onCommand` as the sole action handler.
+Ordinary XP buttons have no persistent visual cue for `aria-pressed` alone. Preserve the host's visible indicator or, if authorized, add a local cue beyond color that survives blur, disabling and forced colors. Keep focus distinct. Don't turn a toggle into a toolbar to obtain a pressed style.
+
+Add a [toolbar](references/commands.md) ([工具栏](references/commands.zh-CN.md)) only when one Tab stop and arrow navigation are authorized. Load the theme's `toolbar.css` and `assets/components/toolbar.js` once. Keep existing clicks with `BevelBay.createToolbar(row)` or use `onCommand` as the sole handler.
 
 For [one existing row](references/commands.md#bay-photo-club) ([局部接入](references/commands.zh-CN.md#海湾摄影社)), check instance ownership, parent shortcuts, space and loaded resources. If Tab requirements conflict or imports are duplicated, stop before editing or copying files and explain what needs approval.
 
@@ -64,11 +68,7 @@ For a standalone album with thumbnails, reordering, favorites and per-photo note
 | Create a desktop or customize the [starter](assets/examples/index.html) | [Desktop](references/desktop.md) | [新建桌面](references/desktop.zh-CN.md) |
 | Add or update a window on an existing desktop | [Extend an app](references/extend.md) | [追加应用](references/extend.zh-CN.md) |
 
-For buttons, text inputs, hints and errors, load `theme.css` once. Match the instance, record and control under `.rui98`. Merge classes in the renderer. With CSS Modules, keep theme classes global and use module exports for local markers. Resolve conflicts on the target only. Preserve shared rules, variables, validation, handlers and state. Styling needs no new scripts.
-
-For a tool title, ordinary action row or status bar, load `theme.css` and `tools.css`. Add classes to the existing elements and preserve their Tab order. A layout change needs no new JavaScript. For a drop-down choice in a form, use a native `select` and add `forms.css` for styling.
-
-For a Teal98 menu bar, add `menubar.css` and `menubar.js` to the base theme. Share command IDs and one handler across entry points. Check that each activation runs once.
+Buttons and text fields need only `theme.css`. Match the instance, record and control in the renderer. Merge classes, keep theme classes global in CSS Modules and resolve conflicts only on the target. Preserve shared styles and validation. For a drop-down choice use native `select` with `forms.css`. Title, action row and status layouts add `tools.css`. Styling needs no script.
 
 For expandable hierarchies, add only `tree.css` and `tree.js` to the base theme. With `BevelBay.createTree`, browsing moves `activeId`. Keep the host's current folder, list selection and details intact until the app accepts an activation and calls `tree.setCurrent(id)`.
 
@@ -76,8 +76,10 @@ Bay Mail shows messages beside the list or opens them with a way back in narrow 
 
 ## Check the result
 
-- Open the page offline when applicable. Check the requested language, accessible names, keyboard focus and long labels on desktop and at 360 px. For bilingual pages, change languages with a window or form open and verify state survives.
+- Check [visible width](references/changes.md#check-visible-width) ([可见宽度](references/changes.zh-CN.md#核对可见宽度)) on a narrow screen and in a narrow container on a wide page. Before auto-scroll, compare the requested width, layout viewport, `visualViewport` and actual text and control bounds. Check for overlaps and test which elements receive pointer input. Separate existing issues from new shifts or blocked actions. Ask before extending scope. Limit approved fixes to the agreed region and states so they can be undone separately.
+- Compare neighbors and visible states at matching sizes in normal and forced colors. Try long labels and unequal panel heights. Check accessible names, keyboard focus, disabled states and language changes with a window or form open.
 - For desktops, reopen an app from another entry, minimize, restore and close it. Confirm a single instance and retained content on reopen.
-- For tool layouts, check long text and keyboard access inside a 320 px container. Verify that a dialog affects only its own tool's title.
-- For record actions, give two rows the same title. Filter, reorder, cancel and confirm. Check the selected ID and which record actually changed.
-- For local styling, compare changed files, loaded resources, existing themed controls and other instances against the original. Check style, focus, layout and a single activation after a redraw. Report how to open the result, what passed and what remains untested.
+- For record actions, verify the selected ID and actual outcome with duplicate labels, including after filtering or reordering. A dialog should affect only its own tool.
+- Check changed files, loaded resources, other instances and one activation after redraw. Try offline use where applicable. Report how to open the result, what you verified and what remains untested. Label CSS estimates.
+
+Before sending a result or pausing for clarification, recheck the reply language against the user's request, including any findings, limits and questions.

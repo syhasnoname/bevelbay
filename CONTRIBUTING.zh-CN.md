@@ -1,61 +1,127 @@
+[English](CONTRIBUTING.md) | **简体中文**
+
 # 参与 BevelBay
 
-[English](CONTRIBUTING.md) · **简体中文** · [项目首页](README.zh-CN.md)
+欢迎修订译文、改进交互、设计新组件，也欢迎完善 Skill 指引，或[分享好用的提示词和示例](https://github.com/syhasnoname/bevelbay/issues/new)。
 
-欢迎反馈问题、修订译文或贡献小示例。尤其欢迎提供文字截断、键盘焦点、触摸操作和编程助手误改已有网页的复现步骤。
+## <img src="docs/previews/teal98-about.png" width="26" alt=""> 反馈问题
 
-## 从哪里开始
+[提交 Issue](https://github.com/syhasnoname/bevelbay/issues/new?template=bug.md) 时，请写明 BevelBay 版本、复现步骤、预期和实际结果。
 
-用浏览器打开 [showcase/index.html](showcase/index.html)，即可离线试用组件。
+- **界面或交互问题**　从哪个页面开始？用的是键盘、鼠标还是触屏？请注明浏览器、设备、页面宽度和语言。
+- **AI 生成结果有误**　请附上去掉隐私信息的提示词和能复现问题的最小示例。如果问题出在后续修改中，也请说明哪些内容应该保留。
 
-- [主题与像素图标](skills/bevelbay/assets/themes/teal98/)控制外观。样式应限定在 `.rui98` 内，控件使用显式类名。
-- [桌面组件](skills/bevelbay/assets/components/)负责窗口位置、层级、可见性与焦点。
-- [页面语言工具](skills/bevelbay/assets/locales/language.js)处理初始语言和切换按钮。[示例](skills/bevelbay/assets/examples/)展示整页桌面与独立设置表单。
-- [Skill 入口](skills/bevelbay/SKILL.md)和[参考资料](skills/bevelbay/references/)帮助编程助手按任务选取文件。
+> **反馈示例**　我把「确定」改成了「保存」。后来让助手只撤回换肤，它把按钮名也改回了「确定」。
 
-保留原生控件、表单校验和用户内容。改动界面后，分别在宽屏和窄屏检查英文与简体中文。试试在相册打开或表单尚未保存时切换语言，核对按钮文字、键盘焦点和可访问名称。
+## <img src="docs/previews/teal98-folder.png" width="26" alt=""> 本地开发
 
-## 运行测试
+```sh
+git clone https://github.com/syhasnoname/bevelbay.git
+cd bevelbay
+```
 
-打包需要 Python 3.9 或更高版本。浏览器测试还需要 Node.js 20 或更高版本，建议使用 Node.js 22。在项目根目录用兼容 POSIX 的终端执行以下命令。
+在本地的 `skills/bevelbay/assets/examples/` 目录下，用浏览器打开[桌面示例](skills/bevelbay/assets/examples/index.html)（`index.html`）或[相册设置](skills/bevelbay/assets/examples/preferences.html)（`preferences.html`）。两个示例都能离线运行，无需安装依赖或启动服务器。
+
+| 想改什么 | 从哪里看起 |
+| --- | --- |
+| 控件外观 | [组件清单](skills/bevelbay/references/components.md) · [Teal98](skills/bevelbay/assets/themes/teal98/) · [CobaltXP](skills/bevelbay/assets/themes/cobaltxp/) |
+| 键盘操作与焦点 | [组件脚本](skills/bevelbay/assets/components/) · [桌面窗口](skills/bevelbay/assets/components/desktop.js) · [确认框](skills/bevelbay/assets/components/confirm.js) |
+| 示例与译文 | [示例页面和脚本](skills/bevelbay/assets/examples/) · [语言切换](skills/bevelbay/assets/locales/language.js) |
+| Skill 使用指引 | [SKILL.md](skills/bevelbay/SKILL.md) · [组件与依赖](skills/bevelbay/references/components.md#minimum-files--最少文件) · [新建与续改](skills/bevelbay/references/changes.zh-CN.md) |
+| 官网 | [官网构建与测试说明](website/README.zh-CN.md) |
+
+修改样式时，把 Teal98 限定在 `.rui98` 内，CobaltXP 限定在 `.rui-theme-cobaltxp` 内。主题根元素不能嵌套，同一个元素上也不能同时使用这两个类。用明确的类名选中控件，保留原生交互、表单校验和用户输入。
+
+## 验证改动
+
+**文档和译文**　对照中英文内容，打开改过的链接。修改使用说明时，请同步更新两个语言版本。
+
+**界面和交互**　在宽屏和窄屏下检查中英文界面，留意文字截断、无障碍名称错误和键盘焦点丢失。切换语言后，相册应停在同一张照片，表单应保留已填内容。
+
+> 把相册放映间隔改成 5 秒，保存前点 **EN**。**Interval** 应为 **5 sec**，状态为 **Unsaved changes**。
+
+**Skill 指引**　改动前后用同一条提示词各试一次，记下助手选了哪些组件、改了哪些文件，有没有改到指定范围之外。
+
+<details>
+<summary><strong>运行浏览器测试</strong></summary>
+
+在仓库根目录使用兼容 POSIX 的 Shell。浏览器测试需要 Node.js 20 或更高版本（推荐 22），打包还需要 Python 3.9 或更高版本。首次安装需要联网。
 
 ```sh
 npm ci --ignore-scripts
 npm run browsers
+```
+
+按需选择源码测试。第一条检查相册设置，第二条检查 Teal98 书签管理器，包括删除同名书签的情况。
+
+```sh
+node tests/preferences.cjs
+node tests/bookmarks.cjs
+```
+
+要测试打包后的 Skill，选用下面任一条命令。[默认浏览器](tests/browser.cjs)是 Chromium。
+
+```sh
 npm test
 ENGINE=firefox npm test
 ENGINE=webkit npm test
 ```
 
-首次安装依赖和浏览器时需要网络。如有兼容 Playwright 的本地浏览器，可用 `BROWSER_PATH` 指向可执行文件，并用 `ENGINE` 选择对应引擎。Linux 系统依赖见 [Playwright 持续集成指南](https://playwright.dev/docs/ci)。
+`npm test` 会在 `dist/` 重新生成当前版本的 Skill 包，与源码比对后解压到临时项目，检查安装、组件接口、表单、桌面和窄屏布局等。
 
-`npm test` 先打包并比对文件，再把 Skill 解压到临时项目中测试接口、桌面和表单。脚本还会从源码打开展示页，验证代码复制和窄屏布局。测试页面离线运行。默认使用 Chromium，横滑手势也由该引擎验证。请注明触摸测试使用了模拟环境还是真机。
+[桌面相册的横滑测试](tests/starter-desktop.cjs)只在 Chromium 中运行，使用模拟触控。报告触控结果时，请注明是模拟还是真机。
 
-项目提供了 [GitHub Actions 测试模板](.github/test.yml.example)。如果想在自己的 Fork 上自动运行测试，可将模板复制到 `.github/workflows/test.yml`。
+**本地浏览器与持续集成**
 
-## 生成分发文件
+使用兼容 Playwright 的本地浏览器时，将 `BROWSER_PATH` 设为可执行文件的路径，`ENGINE` 设为对应的引擎。Linux 系统依赖见 [Playwright 持续集成指南](https://playwright.dev/docs/ci)。
+
+要在自己的 Fork 上启用自动测试，可将 [GitHub Actions 模板](.github/test.yml.example)复制到 `.github/workflows/test.yml`。
+
+</details>
+
+## 提交 Pull Request
+
+每个 PR 尽量只做一件事，按 [PR 模板](.github/PULL_REQUEST_TEMPLATE.md)说明改动和验证情况。
+
+- **改了什么**　说明用户能看到的变化。如有相关 Issue，请附上链接。界面改动可附宽屏和窄屏截图。
+- **如何验证**　列出实际运行的命令、测试过的浏览器和语言、结果及未测项。
+
+新增素材请注明作者、来源和许可。新增需要分发的文件时，请核对[打包清单](scripts/pack.py)。
+
+<a id="生成分发文件"></a>
+
+<details>
+<summary><strong>生成分发文件与发行检查</strong></summary>
+
+以下操作都在本地完成，不会对外发布。打包时请排除本机路径、私有配置和旧测试输出。
+
+**核验已有发行包**时，直接运行 `python3 scripts/verify_release.py`。请勿添加 `--build` 或先运行打包命令，以免覆盖原件。
+
+**重新打包并核对文件**时，运行以下命令，无需浏览器。
 
 ```sh
 python3 scripts/pack.py --source
 python3 scripts/verify_release.py --files-only
 ```
 
-第一条命令在 `dist/` 生成三份 ZIP。第二条命令逐一比对压缩包与当前项目文件，并核验发布附件。
+第一条命令在 `dist/` 生成三份 ZIP。第二条命令将它们与当前工作区比对，核验发行附件，再从源码包重建并逐字节比对。
 
-- **Skill 包** — 将其中的 `bevelbay/` 目录解压到项目的 `.agents/skills/` 下。
-- **源码包** — 包含 Skill、展示页、文档、开发工具和测试。
-- **静态站点包** — 将 `*-site.zip` 解压到网站目录，保持 `index.html` 与 `skills/`、`guide.js`、`guide.css` 和 `LICENSE` 同级。
+- **Skill 包**中的 `bevelbay/` 可解压到项目的 `.agents/skills/` 下。
+- **源码包**包含 Skill、官网源码、文档、开发工具和测试。
+- **静态站点包**用于单独部署。将 `*-site.zip` 解压到网站目录，保持 `index.html`、`skills/` 和 `LICENSE` 同级。
 
-发布附件在 `dist/release/v<version>/`，包含 Skill 包、源码包和 `SHA256SUMS`。在 Linux 上可进入该目录运行 `sha256sum -c SHA256SUMS`。静态站点包单独用于部署。
+发行附件位于 `dist/release/v<version>/`，包含 Skill 包、源码包和 `SHA256SUMS`。在 Linux 上可进入该目录运行 `sha256sum -c SHA256SUMS`。
 
-安装浏览器后，运行 `python3 scripts/verify_release.py --build` 完成整套发布检查。脚本为每个引擎分别解压源码，验证组件和展示页，再从 `/` 和 `/bevelbay/` 两个路径访问打包后的站点。检查还包括双语文档、许可、本地链接和版本号，以及重建归档与附件的逐字节比对。
+**重新打包并执行完整检查**时，先安装浏览器，再运行 `python3 scripts/verify_release.py --build`。
 
-检查已有发行包时请省略 `--build`，以免覆盖原件。加 `--files-only` 仅检查文件和重建结果，`--engine firefox` 指定单个浏览器引擎，`--offline` 使用 npm 本地缓存。JSON 报告写入 `dist/checks/`，失败时返回非零退出码。以上命令均不会对外发布。
+完整检查会为 Chromium、Firefox 和 WebKit 分别解压一份干净的源码，运行组件和离线官网测试，并从 `/` 和 `/bevelbay/` 访问打包后的站点。脚本还会核对双语文档、本地链接、许可与版本号，逐字节比对重建的归档和附件。
 
-新增文件时请检查[打包清单](scripts/pack.py)。避免将本机路径、私有配置或旧测试输出放进分发文件。
+用 `--engine firefox` 可只测一个引擎。已有完整 npm 缓存时可用 `--offline` 离线安装。脚本将 JSON 报告写入 `dist/checks/`，失败时返回非零退出码。
 
-## 提交改动
+</details>
 
-尽量让一次提交集中解决一个问题。说明用户能观察到的变化、测试结果和尚未验证的环境。界面调整可附桌面和手机宽度的截图。更新使用说明时请同步英文和简体中文版。
+## 许可证
 
-新素材请记录作者、来源和许可。代码、文档和项目原创素材按仓库的 [MIT 许可](LICENSE) 共享。
+BevelBay 的代码、文档和原创素材采用 [MIT 许可证](LICENSE)。
+
+[返回项目首页](README.zh-CN.md)

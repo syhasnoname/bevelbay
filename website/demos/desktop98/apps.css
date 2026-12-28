@@ -1,0 +1,60 @@
+.column {display:flex;flex-direction:column;gap:5px;padding:6px!important}
+.column :is(.rui-well,textarea) {flex:1;min-height:76px;overflow:auto;padding:9px}
+.column textarea.rui-field {width:100%;resize:none;font:16px/1.5 var(--rui-font)}
+.status {box-shadow:inset 1px 1px gray,inset -1px -1px white;padding:3px 22px 3px 6px}
+.row {display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.row input {min-width:60px;flex:1}
+.row select {font:inherit;padding:4px}
+.directory h4 {margin:5px 0;color:navy;border-bottom:1px solid silver}
+.directory button {width:84px;vertical-align:top;display:inline-flex;align-items:center;flex-direction:column;gap:4px;overflow-wrap:anywhere;padding:6px}
+.directory button,.portal button:not(.rui-btn),.lexicon button {background:none;border:0;font:inherit;box-shadow:none}
+.directory button:hover,.lexicon button:hover {background:navy;color:white}
+.bin p {display:flex;gap:8px;align-items:center}
+.dos {min-height:100%;padding:8px;box-sizing:border-box;background:black;color:#ccc;font:15px/1.45 'Courier New',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.dos form {display:flex}
+.dos input {flex:1;min-width:0;color:inherit;background:black;border:0;font:inherit;outline:none}
+.portal {text-align:center}
+.portal header {color:white;background:linear-gradient(120deg,#051a90,#3686cc);font:italic bold 26px/52px var(--rui-font)}
+.portal em {font-size:18px;color:gold}
+.portal p {background:#ffe584;padding:4px}
+.portal nav {display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));margin:12px 0;gap:6px}
+.portal nav button,.lexicon button {color:#0000cc;text-decoration:underline;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
+.portal article {text-align:left;line-height:1.9;color:#800000}
+.lexicon h2 {color:navy;margin:8px 0;overflow-wrap:anywhere}
+.calc {display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:54px repeat(5,minmax(32px,1fr));padding:10px!important;gap:6px}
+.calc output {grid-column:1/-1;text-align:right;font:24px/36px monospace!important;padding:7px!important;overflow:auto}
+.calc button.rui-btn {color:navy;font:18px Arial}
+.calc .rui-btn:nth-child(4n+1),.calc .rui-btn:nth-child(-n+4) {color:#b00000}
+.calc button:last-child {grid-column:span 2}
+.canvas-wrap.rui-well {background:#808080;display:grid;place-items:center;padding:4px}
+.canvas-wrap canvas {display:block;width:100%;touch-action:none;cursor:crosshair}
+.paints button {height:26px;width:26px}
+.paints button[aria-pressed=true] {outline:1px dotted}
+.amp {display:flex;flex-direction:column;background:#24253a;color:#8eff69;padding:8px!important;font:14px monospace}
+.amp header {text-align:center;color:white;font:bold 12px/16px Arial;background:repeating-linear-gradient(#be9946 0 1px,#272738 1px 3px);text-shadow:1px 1px black,-1px -1px black}
+.amp .lcd,.bars,.playlist {background:#080914;box-shadow:0 1px #888,0 -1px black}
+.amp .lcd {display:flex;align-items:center;gap:14px;padding:6px;margin-top:8px}
+.amp strong {font:30px monospace}
+.bars {height:24px;display:flex;gap:3px;align-items:end;padding:4px}
+.bars i {flex:1;background:linear-gradient(to top,lime,yellow,red)}
+.amp .row {margin:9px 0}
+.amp input {accent-color:#75d33b}
+.amp > :not(.playlist) {flex-shrink:0}
+.amp .lcd span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.amp .pl-title {display:flex;align-items:center;justify-content:space-between;color:#ffda6e;font-size:12px;line-height:22px}
+.amp .pl-title b {font:bold 13px var(--rui-font)}
+.amp .playlist {position:relative;overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:70px;scrollbar-color:#9495ac #17182c}
+.amp .playlist .rui-btn {display:flex;width:100%;background:none;color:#8eff69;box-shadow:none;justify-content:space-between;padding:4px 8px;font:14px/1.4 var(--rui-font)}
+.amp .playlist button:hover {background:#202442}
+.amp .playlist button:focus-visible {outline:1px dotted white;outline-offset:-2px}
+.amp .playlist button[aria-current=true] {background:#162d8d;color:white}
+.amp .seek {display:block;width:100%;height:16px;margin:5px 0 0;accent-color:#fac749;cursor:pointer}
+.amp .seek:disabled {cursor:default}
+.amp footer {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px;font:13px var(--rui-font)}
+.amp footer a {color:#a5dcff}
+.amp footer output {color:#ffda6e}
+@media (pointer:coarse),(max-width:480px) {
+  .amp .playlist .rui-btn {min-height:44px}
+  .amp footer a {display:flex;align-items:center;min-height:36px}
+  .amp .seek {height:28px}
+}

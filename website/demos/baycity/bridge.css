@@ -1,0 +1,10 @@
+@media (max-width:620px) {
+  #desktop .rui-start {min-width:0}
+  #desktop .rui-taskbar {gap:2px}
+  #desktop .rui-tasks {margin-left:0;padding-left:1px;min-width:0}
+  #desktop .disk-action {padding-inline:5px}
+}
+@media (max-width:380px) {
+  #desktop .speaker {display:none}
+  #desktop .disk-action {padding-inline:4px}
+}

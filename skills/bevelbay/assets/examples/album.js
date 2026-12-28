@@ -204,7 +204,8 @@
     });
 
     root.addEventListener('keydown', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
+      if (event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
+          event.ctrlKey || event.metaKey || event.shiftKey) return;
       const { key, target } = event;
       const dx = key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : 0;
       const dy = key === 'ArrowDown' ? 1 : key === 'ArrowUp' ? -1 : 0;

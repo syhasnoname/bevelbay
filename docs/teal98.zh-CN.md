@@ -91,7 +91,7 @@ Teal98 是 BevelBay 的首款主题，内置英文和简体中文。页面使用
 
 ## 切换语言
 
-[展示页](../showcase/index.html)、[个人主页](../skills/bevelbay/assets/examples/index.html)和[相册设置](../skills/bevelbay/assets/examples/preferences.html)启动时先读取网址中的 `?lang=en` 或 `?lang=zh-CN`。若未指定有效语言，按顺序匹配浏览器的首选语言。英文及其地区变体使用 `en`，中文及其地区变体使用简体中文 `zh-CN`。都未匹配时显示英文。
+[个人主页](../skills/bevelbay/assets/examples/index.html)和[相册设置](../skills/bevelbay/assets/examples/preferences.html)启动时先读取网址中的 `?lang=en` 或 `?lang=zh-CN`。若未指定有效语言，按顺序匹配浏览器的首选语言。英文及其地区变体使用 `en`，中文及其地区变体使用简体中文 `zh-CN`。都未匹配时显示英文。
 
 任务栏或设置页顶部的 **中** 和 **EN** 表示切换目标，按钮的语言、提示和可访问名称也指向该语言。用 Tab 聚焦后按回车或空格即可切换。切换保留窗口、当前照片和表单编辑，刷新后会重新选择初始语言。
 
@@ -149,7 +149,7 @@ desk.open('welcome');
 
 ## 素材与范围
 
-- [灯塔标志](../skills/bevelbay/assets/brand/bevelbay.svg)为 32 × 32 网格的项目原创 SVG。展示页与 Skill 共用。
+- [灯塔标志](../skills/bevelbay/assets/brand/bevelbay.svg)为 32 × 32 网格的项目原创 SVG。官网与 Skill 共用。
 - [9 个像素图标](../skills/bevelbay/assets/themes/teal98/icons.js)共有 21 张手绘网格，使用 SVG 输出。装饰图标需配可见文字或可访问名称。
 - [三幅海景](../skills/bevelbay/assets/examples/scenes.js)及[草帽白猫](../skills/bevelbay/assets/examples/home.js)使用 Canvas 绘制。[设置页](../skills/bevelbay/assets/examples/preferences.html)包含三幅原创 SVG 缩略图。
 - [基础主题](../skills/bevelbay/assets/themes/teal98/theme.css)使用系统字体回退，未分发字体、操作系统资源或第三方图标。Teal98 是独立设计的复古网页主题。

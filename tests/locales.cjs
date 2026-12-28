@@ -1,13 +1,12 @@
-// Run the starter from the extracted Skill and the interactive guide from the source tree.
+// Check the bilingual starter in the extracted Skill.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { launch, viewport, engine } = require('./browser.cjs');
 const skill = path.resolve(process.argv[2] || path.join(__dirname, '../skills/bevelbay'));
 const starter = pathToFileURL(path.join(skill, 'assets/examples/index.html')).href;
-const showcase = pathToFileURL(path.join(__dirname, '../showcase/index.html')).href;
 
-async function run(browser, url, width) {
+async function run(browser, width) {
   const touch = width < 500;
   const page = await browser.newPage({...viewport(width, touch ? 568 : 800, touch), locale: 'en-US'});
   const faults = [];
@@ -30,7 +29,7 @@ async function run(browser, url, width) {
   async function fits() {
     const overflow = await page.evaluate(() => {
       const controls = document.querySelectorAll('.rui-shortcut span, .rui-start, .rui-album-tools button, ' +
-        '.rui-album-bar button, .rui-language, .rui-guide nav button, .rui-guide-pane, .rui-sample label');
+        '.rui-album-bar button, .rui-language');
       return [document.documentElement, ...controls].filter(el => el.clientWidth &&
         (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1))
         .map(el => [el.className, el.textContent.slice(0, 40), el.clientWidth, el.scrollWidth, el.clientHeight, el.scrollHeight]);
@@ -39,7 +38,7 @@ async function run(browser, url, width) {
   }
   try {
     await page.clock.install({time:new Date('2026-01-01T09:10:00Z')});
-    await page.goto(url);
+    await page.goto(starter);
     await page.clock.pauseAt(new Date('2026-01-01T09:11:00Z'));
     assert.equal(await page.evaluate(() => document.documentElement.lang), 'en');
     assert.match(await album.getAttribute('aria-label'), /Summer Album/);
@@ -80,38 +79,8 @@ async function run(browser, url, width) {
     await press(item('.rui-menu-item[data-app=album]'));
     assert.match(await album.getByRole('status').innerText(), /Stars/);
     assert.equal(await album.count(), 1);
-    if (url === showcase) {
-      await press(item('.rui-start'));
-      await press(item('.rui-menu-item[data-app=guide]'));
-      const guide = item('.rui-guide');
-      const tab = name => press(guide.locator('[data-tab=' + name + ']'));
-      await tab('input');
-      await guide.locator('input').fill('sea@example.org');
-      await switchTo('zh-CN');
-      assert.equal(await guide.locator('input').inputValue(), 'sea@example.org');
-      await switchTo('en');
-      await tab('forms');
-      await fits();
-      const checkbox = guide.getByRole('checkbox');
-      await press(checkbox);
-      await guide.getByRole('combobox').selectOption('5');
-      await press(guide.getByRole('radio', {name:'Reverse'}));
-      assert.match(await guide.getByRole('link').getAttribute('href'), /[?]lang=en$/);
-      await switchTo('zh-CN');
-      assert(!await checkbox.isChecked());
-      assert.equal(await guide.getByRole('combobox').inputValue(), '5');
-      assert(await guide.getByRole('radio', {name:'倒序播放'}).isChecked());
-      assert.match(await guide.getByRole('link').getAttribute('href'), /[?]lang=zh-CN$/);
-      assert.match(await guide.locator('textarea').inputValue(), /放映设置/);
-      await tab('icons');
-      await press(guide.locator('[data-icon=notes]'));
-      await switchTo('en');
-      assert.match(await guide.locator('textarea').inputValue(), /'notes'/);
-      assert.equal(await guide.getByRole('button', {name:'Notes'}).getAttribute('aria-pressed'), 'true');
-      await fits();
-    }
     assert.deepEqual(faults, []);
-    console.log('PASS languages', url === showcase ? 'showcase' : 'starter', width);
+    console.log('PASS languages', width);
   } finally { await page.close(); }
 }
 
@@ -159,7 +128,6 @@ async function checkAPI(browser) {
   try {
     console.log(engine, browser.version());
     await checkAPI(browser);
-    for (const width of [1280, 768, 360, 320]) await run(browser, showcase, width);
-    await run(browser, starter, 320);
+    for (const width of [1280, 768, 360, 320]) await run(browser, width);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode=1; });

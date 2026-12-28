@@ -4,7 +4,7 @@
 
 New BevelBay pages default to Teal98. On existing pages keep the region's appearance unless asked to change it. For Windows XP styling or an existing XP region, use [CobaltXP](cobaltxp.md). For [wording alone](changes.md), edit only the requested instance and language.
 
-Before styling, locate the elements, styles, event bindings, state and local edits. Reuse Teal98's [theme.css](../assets/themes/teal98/theme.css) or load it once from the installed package. Check support for the requested states. Keep the [license](../LICENSE) with copied files.
+Before styling, locate the elements, styles, event bindings, state and local edits. Check that Teal98's [theme.css](../assets/themes/teal98/theme.css) supports the requested states. Reuse compatible project files. Copy only missing originals into the project with the [MIT license](../LICENSE). Load each stylesheet once using the site's deployment path. Never link to the local Skill installation.
 
 ## Style one button
 

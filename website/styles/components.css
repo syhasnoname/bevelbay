@@ -1,0 +1,221 @@
+/* The launcher stays in the theme description. The dialog uses the browser's top layer. */
+#bbShore button.cabinet-link{
+ display:flex;gap:7px;margin-top:14px;min-height:44px;color:var(--brand);font-weight:650
+}
+#bbShore button.cabinet-link canvas{width:23px;height:23px}
+#bbShore button.cabinet-link span:first-of-type{text-decoration:underline;text-underline-offset:4px}
+#bbShore button.cabinet-link:hover{color:var(--ink)}
+html:has(#bb-components[open]){overflow:hidden}
+#bb-components{
+ position:fixed;inset:0;margin:auto;width:min(820px,100% - 24px);max-width:100%;
+ min-width:0;max-height:calc(100dvh - 24px);overflow:hidden;overscroll-behavior:contain;
+ filter:drop-shadow(5px 6px 0 #04153455);
+ --line:var(--rui-shadow,#b6b29e);--well:var(--rui-inset,inset 0 0 0 1px #7493bc);
+}
+#bb-components::backdrop{background:rgb(8 30 51 / 48%)}
+#bb-components[open]{display:flex;flex-direction:column}
+#bb-components.rui98{padding:5px}
+#bb-components.rui-theme-cobaltxp{padding:0 2px 3px}
+#bb-components.maximized{width:100%;height:100dvh;max-height:100dvh;filter:none}
+#cabinet-body{flex:auto;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+#cabinet-body>*{flex-shrink:0}
+#bb-components button{cursor:pointer;touch-action:manipulation}
+#bb-components :is(.rui-btn,.rui-field){font-size:15px;min-height:37px}
+#bb-components .cabinet-title{flex:none;gap:4px;padding:4px 6px 4px 9px}
+#bb-components #cabinet-name{
+ display:flex;align-items:center;gap:8px;flex:1;align-self:stretch;min-height:32px;
+ font:700 16px/1.25 var(--rui-font);cursor:move;touch-action:none;user-select:none
+}
+#bb-components.maximized #cabinet-name{cursor:default}
+#bb-components #cabinet-name canvas{width:24px;height:24px;flex:none}
+#bb-components.rui-theme-cobaltxp .cabinet-title{margin-inline:-2px}
+#bb-components .cabinet-title button{
+ display:grid;place-items:center;flex:none;background:var(--rui-face);box-shadow:var(--rui-raised);
+ padding:0;color:black;appearance:none;border:0;width:29px;height:28px
+}
+#bb-components .cabinet-title button:hover{filter:brightness(1.12)}
+#bb-components .cabinet-title button:active{box-shadow:var(--rui-inset);filter:brightness(.86)}
+#bb-components .cabinet-title :focus-visible{outline:2px dotted currentColor;outline-offset:-3px}
+#bb-components.rui-theme-cobaltxp .cabinet-title button{
+ background:linear-gradient(135deg,#87b5ff,#2478ed 45%,#0053cb);color:white;border-radius:4px;
+ border:1px solid;box-shadow:inset 1px 1px 2px #fff7,inset -2px -2px 3px #00379799
+}
+#bb-components.rui-theme-cobaltxp .cabinet-title .cabinet-close{
+ background:linear-gradient(135deg,#ffac8b,#e9502b 50%,#b52b05);
+ box-shadow:inset 1px 1px 2px #fff7,inset -2px -2px 3px #922305ac
+}
+#bb-components .cabinet-close::before,#bb-components .cabinet-close::after{
+ content:"";grid-area:1/1;width:16px;height:3px;background:currentColor;rotate:45deg
+}
+#bb-components .cabinet-close::after{rotate:-45deg}
+#bb-components .cabinet-size::before{content:"";width:11px;height:9px;border:2px solid;border-top-width:4px}
+#bb-components.maximized .cabinet-size::before{
+ width:8px;height:6px;border-top-width:3px;translate:-2px 2px;box-shadow:2px -2px var(--rui-face),4px -4px currentColor
+}
+#bb-components .card-handle span{display:flex;align-self:stretch;align-items:center;flex:1;touch-action:none}
+#bb-components .card-handle span:focus-visible{outline:2px dotted white;outline-offset:-2px}
+#bb-components .cabinet-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);box-shadow:0 1px white;font-size:15px}
+#bb-components .cabinet-bar>span{margin-right:5px}
+#bb-components .cabinet-bar button{display:flex;align-items:center;justify-content:center;gap:7px;padding-inline:13px}
+#bb-components [data-style]::before{content:"";width:14px;height:14px;background:teal;border:1px solid #002c3e}
+#bb-components [data-style=xp]::before{background:linear-gradient(#72baff,#005ceb,#0041a9);border-radius:3px}
+#bb-components .cabinet-reset{margin-left:auto}
+#bb-components .cabinet-reset span:first-child{color:#004192;font:bold 23px/1 Arial}
+#bb-components .cabinet-panes{flex-grow:1;display:grid;grid-template-columns:1.12fr 1fr;gap:10px;padding:12px}
+#bb-components .cabinet-icons{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:space-evenly;
+ padding:12px 4px;background:white;box-shadow:var(--well);gap:10px 0;
+}
+#bb-components [role=tab]{
+ background:none;min-width:0;display:flex;align-items:center;justify-content:center;gap:9px;
+ flex-direction:column;padding:7px 0;border:none;font:14px/1.35 var(--rui-font);color:var(--rui-text)
+}
+#bb-components [role=tab] canvas{width:48px;height:auto}
+#bb-components [role=tab] span{padding:2px 6px;overflow-wrap:anywhere}
+#bb-components [role=tab]:hover span{background:#d4e8ff}
+#bb-components [role=tab][aria-selected=true] span{background:var(--rui-selection);color:white}
+#bb-components [role=tab]:focus-visible{outline:0}
+#bb-components [role=tab]:focus-visible span{outline:1px dotted currentColor;outline-offset:-2px}
+#bb-components [role=tab]:hover canvas{filter:drop-shadow(2px 2px 0 #24468147)}
+#bb-components .cabinet-preview{
+ min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;align-items:center;
+ min-height:264px;padding:8px 6px;gap:12px;container: postcard / inline-size;
+}
+#bb-components .card-stage{display:grid;place-items:center;min-height:172px}
+#bb-components .card-frame{width:min(100%,400px);padding:3px;box-shadow:var(--well)}
+#bb-components .postcard{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:320/154;background:#0d213f}
+#bb-components .card-art,#bb-components .postcard canvas{width:100%;height:100%}
+#bb-components .card-art[data-tone=mono]{filter:grayscale(1)}
+#bb-components .card-art[data-tone=sepia]{filter:sepia(.95)}
+#bb-components .card-stamp{
+ position:absolute;right:4%;top:8%;padding:4px;width:13%;background:#fffce3;
+ box-shadow:0 1px 2px #0009;transform:rotate(5deg);border:2px dotted #d4caa2;
+}
+#bb-components .card-stamp :is(svg,img){width:100%;height:auto;display:block}
+#bb-components .card-text:not(:empty){
+ position:absolute;bottom:8%;left:5%;max-width:90%;padding:4px 9px;
+ background:#fffce3;color:#0c2d58;font:bold clamp(13px,4.5cqi,19px)/1.35 var(--face);overflow-wrap:anywhere;
+}
+#bb-components .postmark{
+ position:absolute;right:10%;top:19%;border:3px double;padding:4px;
+ font:bold 16px var(--mono);color:#991627;transform:rotate(-13deg);background:#fff9d9ee
+}
+#bb-components [data-example]{min-width:0;display:flex;justify-content:center;align-items:center;gap:8px;width:min(100%,400px);margin:auto;min-height:42px}
+#bb-components [data-scene]{flex:1}
+#bb-components .rui-statusbar{display:flex;flex-wrap:nowrap;font-size:14px}
+#bb-components .rui-status-cell{padding:6px 11px}
+#bb-components .rui-status-cell:first-child{flex:none;min-width:115px}
+#bb-components .cabinet-tip{flex:1}
+#bb-components :is([data-example] label,.rui-field){font-size:15px}
+#bb-components .rui-field{width:0;min-width:0;flex:1;padding-inline:10px}
+#bb-components [data-example=checks]{gap:18px}
+#bb-components [data-example=checks] label{display:flex;align-items:center;cursor:pointer;min-height:40px}
+#bb-components .rui-menubar{width:100%;--rui-menu-target:38px}
+#bb-components .rui-menubar button{font-size:15px}
+#bb-components .rui-menubar .rui-menu-group>button{padding-inline:16px}
+#bb-components .rui-menubar .rui-menu-group>button::after{content:" ▾"}
+/* Menu skin for this XP preview. Keyboard/focus behavior uses createMenuBar. */
+#bb-components.rui-theme-cobaltxp .rui-menubar{display:flex;container: menu / inline-size;padding:2px;gap:2px}
+#bb-components.rui-theme-cobaltxp .rui-menu-group{position:relative}
+#bb-components.rui-theme-cobaltxp .rui-menubar button{background:none;border:0;color:inherit;min-height:var(--rui-menu-target);font-family:var(--rui-font)}
+#bb-components.rui-theme-cobaltxp .rui-menu{position:absolute;z-index:2;top:100%;left:0;width:min(165px,100cqi);padding:3px;background:white;border:1px solid var(--rui-xp-line);box-shadow:2px 2px 2px #0004;overflow:auto}
+#bb-components.rui-theme-cobaltxp .rui-menu button{width:100%;display:block;text-align:left;padding-inline:15px}
+#bb-components.rui-theme-cobaltxp .rui-menubar button:is(:hover,:focus-visible,[aria-expanded=true]){background:var(--rui-selection);color:white}
+#bb-components [data-active=windows] .card-stage{background:var(--rui-desk,#397dbe);box-shadow:var(--well);height:100%;position:relative}
+#bb-components [data-active=windows] .card-frame{
+ position:absolute;translate:var(--offset);width:min(73%,270px);background:var(--rui-face);padding:4px;
+ box-shadow:var(--rui-raised,0 0 0 3px #0259dc),3px 4px 1px #13265270;
+}
+#bb-components [data-active=windows] .enlarged .card-frame{inset:5px;width:auto;display:flex;flex-direction:column}
+#bb-components [data-active=windows] .enlarged .postcard{flex:1;aspect-ratio:auto}
+#bb-components [data-active=windows] .enlarged canvas{object-fit:contain}
+#bb-components .card-handle{cursor:move;user-select:none;touch-action:none;min-height:34px;justify-content:space-between;font-size:13px;gap:2px;padding:3px 5px}
+#bb-components [data-active=windows] .enlarged .card-handle{cursor:default}
+#bb-components .card-handle button{font:bold 18px/1 Arial;padding:1px;min-height:27px;min-width:30px}
+#bb-components [data-active=progress] .postcard{clip-path:inset(0 calc(100% - var(--developed)) 0 0)}
+#bb-components [data-active=progress] .card-frame{background:#18273b}
+#bb-components progress{flex:1;min-width:0;width:0;height:21px;accent-color:#32a622}
+#bb-components .develop-percent{min-width:4ch;text-align:right;font:15px var(--mono)}
+#bb-components .develop{min-width:84px}
+#bb-components [data-example=table]{flex-direction:column;gap:14px;grid-row:1/-1}
+#bb-components table{width:100%;border-spacing:0;background:white;box-shadow:var(--well);padding:2px;font-size:15px}
+#bb-components :is(th,td){text-align:left;padding:0}
+#bb-components table button{display:flex;align-items:center;gap:7px;width:100%;justify-content:flex-start;text-align:left;padding-inline:10px}
+#bb-components th{width:50%}
+#bb-components [aria-sort] button::after{content:"▲";font-size:10px}
+#bb-components [aria-sort=descending] button::after{content:"▼"}
+#bb-components td button{border:none;font:inherit;background:none;color:inherit;min-height:39px}
+#bb-components tbody tr{cursor:pointer}
+#bb-components tbody tr:hover{background:#d4e8ff}
+#bb-components tbody tr:has([aria-pressed=true]){color:white;background:var(--rui-selection)}
+#bb-components .open-card{min-width:100px}
+#bb-components .send-card,#bb-components .center-card{padding-inline:18px}
+#bb-components dialog{font-size:15px;line-height:1.6}
+@container shore (min-width:791px){
+ #bb-components.maximized .cabinet-preview{grid-template-rows:auto auto;align-content:center;gap:26px}
+ #bb-components.maximized [role=tab] canvas{width:clamp(48px,5cqw,76px)}
+ #bb-components.maximized .cabinet-icons{align-content:center;gap:clamp(12px,7svh,72px) 0}
+ #bb-components.maximized :is(.card-frame,[data-example]){width:min(100%,610px)}
+ #bb-components.maximized .card-stage{min-height:min(38svh,360px)}
+}
+@container shore (max-width:1020px){
+ #bb-components .cabinet-panes{grid-template-columns:1.15fr 1fr;padding:10px;gap:8px}
+ #bb-components [role=tab]{font-size:14px}
+ #bb-components .cabinet-icons{padding-inline:3px}
+ #bb-components .cabinet-preview{padding-inline:4px}
+}
+@container shore (max-width:790px){
+ #bb-components:not(.maximized){width:min(510px,100% - 20px)}
+ #bb-components .cabinet-panes{grid-template-columns:minmax(0,1fr);padding:8px;gap:10px;align-content:center}
+ #bb-components .cabinet-preview{width:min(100%,440px);justify-self:center}
+ #bb-components .cabinet-icons{padding:9px 3px;gap:4px 0}
+ #bb-components [role=tab]{gap:3px;font-size:13px;padding:5px 0}
+ #bb-components [role=tab] canvas{width:40px}
+ #bb-components [role=tab] span{padding:2px 3px}
+ #bb-components .cabinet-preview{min-height:242px;gap:9px;padding:0 2px}
+ #bb-components .card-stage{min-height:176px}
+ #bb-components .cabinet-bar{padding:8px;gap:4px}
+ #bb-components .cabinet-bar button{font-size:14px;padding-inline:7px;gap:4px}
+ #bb-components .cabinet-bar>span,#bb-components .rui-status-cell:first-child{display:none}
+ #bb-components .rui-statusbar{font-size:13px}
+}
+@container shore (max-width:460px){
+ #bb-components .cabinet-reset span:first-child{display:none}
+ #bb-components [role=tab]:lang(en){font-size:12px}
+ #bb-components [data-scene]{font-size:14px;padding-inline:4px}
+ #bb-components .cabinet-bar button{font-size:13px;padding-inline:5px}
+ #bb-components .cabinet-bar [data-style]::before{width:11px;height:11px}
+}
+@container shore (max-width:370px){
+ #bb-components .cabinet-bar [data-style]::before{display:none}
+ #bb-components [role=tab]:lang(en){font-size:11px}
+ #bb-components td button{padding-inline:4px;gap:3px}
+ #bb-components table button{font-size:13px}
+}
+@media (pointer:coarse),(max-width:480px){
+ #bb-components :is(.rui-btn,.rui-field,td button){min-height:44px}
+ #bb-components .rui-field{font-size:16px}
+ #bb-components .rui-menubar{--rui-menu-target:44px}
+ #bb-components .card-handle button{min-width:44px}
+ #bb-components .cabinet-title button{width:44px;height:44px}
+ #bb-components .cabinet-title{padding-block:2px}
+}
+@media(forced-colors:active){
+ #bb-components{filter:none}
+ #bb-components [role=tab][aria-selected=true] span,#bb-components tbody tr:has([aria-pressed=true]){outline:2px solid Highlight}
+}
+#bb-components.rui-theme-cobaltxp button.rui-btn[aria-pressed=true]{
+ background:linear-gradient(#c0d9f5,#ecf6ff);box-shadow:inset 1px 2px 2px #6c87a5;outline:1px solid #3571a8;outline-offset:-2px
+}
+#bb-components .card-size::before{content:"";display:inline-block;width:11px;height:8px;border:2px solid;border-top-width:3px}
+#bb-components .card-size.restore::before{width:8px;height:6px;box-shadow:2px -2px var(--rui-face),3px -3px currentColor}
+#bb-components .card-size{line-height:1}
+#bb-components .card-handle span{white-space:nowrap}
+#bb-components .card-frame .card-handle{max-height:56px}
+@container shore (max-width:370px){
+ #bb-components .card-handle{font-size:11px}
+ #bb-components #cabinet-name{font-size:14px;gap:5px}
+ #bb-components #cabinet-name canvas{width:19px;height:19px}
+ #bb-components .cabinet-title{gap:2px;padding-inline:4px}
+ #bb-components [role=tab] span{padding-inline:1px}
+}

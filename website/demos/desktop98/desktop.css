@@ -1,0 +1,76 @@
+body {margin:0; overflow:hidden}
+#desktop {height:100vh;height:100dvh;--rui-font:Tahoma,Arial,SimSun,"宋体","Noto Serif CJK SC",sans-serif;--rui-title-height:27px}
+.wallpaper {position:absolute; top:49%;left:55%;transform:translate(-50%,-50%);color:white;pointer-events:none;font: min(5.4vw,9.2vh)/1 Arial,"Liberation Sans",sans-serif;user-select:none}
+.wallpaper svg {display:block;width:3.8em;margin:0 auto .41em}
+.brand {position:relative;letter-spacing:-.066em;white-space:nowrap}
+.brand small {position:absolute;bottom:96%;left:2%;font-weight:bold;font-size:.293em;letter-spacing:-.045em}
+.brand sup {font-size:.19em;letter-spacing:0;vertical-align:top;position:relative;top:.62em}
+.brand small sup {font-size:.52em;top:.1em}
+.brand span {letter-spacing:-.055em;margin-left:-.048em;font-weight:400}
+#desktop .rui-icons {
+  position:relative;display:grid;grid-template-rows:repeat(6,minmax(80px,min(15.3vh,106px)));
+  grid-auto-flow:column;grid-auto-columns:106px;gap:0; padding:clamp(10px,2.6vh,28px) 0 0 6px;
+  justify-items:center;scrollbar-width:thin;
+}
+#desktop .rui-shortcut {width:100%;height:max-content;gap:6px;font-size:14px;line-height:17px;text-shadow:1px 1px #003a3a}
+#desktop .rui-shortcut span {white-space:normal;overflow:visible;padding:1px 2px;box-sizing:border-box}
+.rui-shortcut svg {width:46px;height:46px;filter:drop-shadow(1px 1px 0 #00181878)}
+.rui-shortcut:hover span {background:#005a66}
+.rui-shortcut:focus svg {filter:brightness(.78) saturate(1.3)}
+#desktop .rui-shortcut:focus span {background:navy}
+#desktop .rui-taskbar {padding:4px 4px 3px;gap:5px}
+#desktop .rui-start {font-size:16px;height:30px;padding:0 7px;gap:4px}
+.rui-start svg {width:26px;height:22px;transform:scaleY(1.29)}
+#desktop .rui-start-menu {background:linear-gradient(0deg,#0f88d3,navy) 3px 3px / 30px calc(100% - 6px) no-repeat silver;padding-left:34px;z-index:50}
+.rui-start-menu:before {content:'Windows 98';position:absolute;bottom:10px;left:9px;writing-mode:vertical-rl;transform:rotate(180deg);color:white;font:bold 21px Arial;letter-spacing:-.6px}
+#desktop .rui-menu-item {height:35px;font-size:14px}
+#desktop .rui-menu-item svg {width:24px;height:24px}
+.quick,.tray {display:flex;align-items:center;gap:1px}
+.quick {border-left:1px solid #777;box-shadow:inset 1px 0 white,1px 0 white;border-right:1px solid #777;padding:0 5px 0 7px}
+.quick:before {content:'';width:3px;height:22px;box-shadow:inset 1px 1px white,inset -1px -1px gray;margin-right:2px}
+#desktop :is(.quick,.tray) button {justify-content:center;background:transparent;width:26px;height:26px}
+#desktop :is(.quick,.tray) button:hover {box-shadow:var(--rui-raised)}
+#desktop :is(.quick,.tray) button:active {box-shadow:var(--rui-inset)}
+.tray {box-shadow:inset 1px 1px gray,inset -1px -1px white;padding:0 5px;gap:0}
+.tray strong {background:navy;color:white;font:12px Arial;padding:2px;margin:0 3px}
+#desktop .rui-clock {box-shadow:none;padding:0 6px;font-size:14px}
+#mute[aria-pressed=true]::after {content:'';position:absolute;height:2px;width:22px;transform:rotate(-45deg);background:red}
+#desktop .rui-titlebar .rui-title {font-weight:bold}
+#desktop .rui-resize {width:16px;height:16px;bottom:2px;right:2px}
+#desktop .rui-window {--rui-resize-gutter:0px}
+#desktop .popup {position:absolute;z-index:100;padding:4px;width:156px}
+.popup button {display:block;font:inherit;padding:5px 20px;text-align:left;width:100%;background:none;border:0}
+.popup button:is(:hover,:focus) {color:white;background:navy}
+@media (pointer:fine) and (min-width:561px) {
+  #desktop .rui-titlebar button {width:24px;height:21px}
+}
+@media (max-width:1000px) {
+  #desktop .rui-icons {grid-auto-columns:94px;padding-left:0}
+  .wallpaper {left:63%}
+}
+@media (max-height:650px) {
+  #desktop .rui-icons {grid-template-rows:repeat(6, max(77px,14.8vh));padding-top:8px}
+  .rui-shortcut svg {width:36px;height:36px}
+  #desktop .rui-shortcut {font-size:13px;gap:3px}
+}
+@media (max-width:730px) {
+  .wallpaper {left:70%;font-size:4.4vw}
+  #desktop .rui-icons {grid-auto-columns:85px}
+  #desktop .rui-shortcut {font-size:13px}
+  .quick {display:none}
+}
+@media (max-width:600px) {
+  .wallpaper {left:50%;top:11%;font-size:min(6.7vw,4vh)}
+  .wallpaper svg {margin-bottom:.36em}
+  #desktop .rui-icons {grid-auto-columns:1fr;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(6,minmax(78px,11.6dvh));padding:21dvh 0 0}
+  #desktop .rui-icons svg {width:38px;height:38px}
+  #desktop .rui-shortcut {gap:2px;line-height:16px}
+  #desktop .rui-start {height:44px}
+  #desktop .rui-menu-item {height:44px}
+  #desktop .tray strong {display:none}
+  #desktop .rui-resize {width:24px;height:24px}
+}
+@media (max-height:710px) and (max-width:600px) {
+  .wallpaper {display:none}
+  #desktop .rui-icons {padding:12px 0;grid-template-rows:repeat(6,max(78px,14.8dvh))}
+}

@@ -3,6 +3,7 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+from runpy import run_path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 project = Path(__file__).resolve().parents[1]
@@ -41,7 +42,8 @@ def skill_files():
                             "assets/examples/*.html"])
     if files["LICENSE"] != (project / "LICENSE").read_bytes():
         raise ValueError("Skill and project licenses differ")
-    for name in ["references/cobaltxp.md", "references/cobaltxp.zh-CN.md",
+    for name in ["references/components.md",
+                 "references/cobaltxp.md", "references/cobaltxp.zh-CN.md",
                  "references/inbox.md", "references/inbox.zh-CN.md",
                  "references/reading.md", "references/reading.zh-CN.md",
                  "references/commands.md", "references/commands.zh-CN.md",
@@ -93,9 +95,23 @@ def public_files(skill):
         ".gitignore", "LICENSE", "README.md", "README.zh-CN.md", "CONTRIBUTING.md", "CONTRIBUTING.zh-CN.md", "CHANGELOG.md",
         "package.json", "package-lock.json", ".github/ISSUE_TEMPLATE/*.md",
         ".github/PULL_REQUEST_TEMPLATE.md", *workflows,
-        "docs/teal98.md", "docs/teal98.zh-CN.md", "docs/previews/*.png", "docs/releases/*.md",
-        "showcase/*.html", "showcase/*.js",
-        "showcase/*.css", "tests/*.cjs", "scripts/pack.py", "scripts/check_candidate.py", "scripts/verify_release.py",
+        "docs/teal98.md", "docs/teal98.zh-CN.md", "docs/releases/*.md",
+        # Include both README posters and their linked videos, leaving review drafts out.
+        "docs/previews/bevelbay-en.png", "docs/previews/bevelbay-en.mp4",
+        "docs/previews/bevelbay-zh-CN.png", "docs/previews/bevelbay-zh-CN.mp4",
+        "docs/previews/teal98-folder.png", "docs/previews/teal98-about.png",
+        "docs/previews/components-en.png", "docs/previews/components-zh-CN.png",
+        "docs/previews/preferences-en.png", "docs/previews/preferences.png",
+        "website/README.md", "website/README.zh-CN.md", "website/build.py", "website/index.html",
+        "website/assets/wordmark.svg", "website/styles/*.css", "website/scripts/*.js",
+        "website/demos/frame.js", "website/demos/taskbar.js", "website/demos/taskbar.css",
+        "website/demos/baycity/label.svg", "website/demos/desktop98/label.svg",
+        *(f"website/demos/{disk}/{pattern}" for disk in ("yi98", "baycity", "desktop98")
+          for pattern in ("*.js", "*.css", "index.html")),
+        "website/tests/*.cjs", "scripts/site-entry.js",
+        "tests/*.cjs", "scripts/pack.py", "scripts/check_candidate.py", "scripts/verify_release.py",
+        "scripts/check_install.py", "scripts/test_install.py",
+        "scripts/check_components.py", "scripts/test_components.py",
         "tests/fixtures/bookmark-host/index.html",
         "tests/fixtures/bookmark-host/host.css", "tests/fixtures/bookmark-host/host.js",
         "tests/fixtures/album-host/index.html", "tests/fixtures/album-host/host.css",
@@ -132,11 +148,13 @@ def public_files(skill):
 
 
 def site_files(public):
-    # The showcase moves up one directory so a static host can serve index.html directly.
+    # Keep the existing example URLs available beside the new homepage.
     assets = "skills/bevelbay/assets/"
     files = {name: data for name, data in public.items() if name.startswith(assets) or name == "LICENSE"}
-    for name in ("index.html", "guide.css", "guide.js"):
-        files[name] = public["showcase/" + name].replace(b"../" + assets.encode(), b"./" + assets.encode())
+    builder = run_path(str(project / "website" / "build.py"))
+    # Only the full static site contains the standalone examples.
+    script = public["scripts/site-entry.js"].decode("utf-8")
+    files["index.html"] = builder["inline_page"](builder["SITE"], entry_script=script).encode("utf-8")
     return files
 
 

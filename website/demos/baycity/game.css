@@ -1,0 +1,712 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body.rui98 {
+  margin: 0;
+  background: var(--rui-desk);
+  overflow: hidden;
+  --rui-font: Tahoma, Arial, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+}
+#game {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  user-select: none;
+}
+img,
+canvas {
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+button img {
+  pointer-events: none;
+}
+#game .rui-tool-title,
+#panel .rui-tool-title {
+  flex-wrap: nowrap;
+  padding: 3px 4px;
+  gap: 2px;
+  min-height: 26px;
+}
+.rui98 .cap {
+  width: 21px;
+  height: 19px;
+  padding: 0;
+  position: relative;
+  flex: none;
+}
+.cap:before,
+.close:after {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 2px;
+  background: black;
+}
+.min:before {
+  transform: translate(-1px, 4px);
+}
+.max:before {
+  height: 7px;
+  width: 9px;
+  border: 2px solid black;
+  border-top-width: 3px;
+  background: none;
+}
+.close:before,
+.close:after {
+  position: absolute;
+  transform: rotate(45deg);
+  width: 13px;
+}
+.close:after {
+  transform: rotate(-45deg);
+}
+#menus {
+  z-index: 6;
+  flex: none;
+}
+#menus button {
+  font-size: 14px;
+}
+#menus .rui-menu {
+  width: 190px;
+}
+#menus kbd {
+  float: right;
+  font: 12px Arial;
+  opacity: 0.75;
+  line-height: 19px;
+}
+#strip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  box-shadow:
+    inset 0 1px #808080,
+    inset 0 2px white;
+  gap: 5px;
+  padding: 6px 5px 5px;
+}
+#tools,
+#speeds {
+  box-shadow: none;
+  flex-wrap: nowrap;
+  gap: 3px;
+  padding: 0;
+}
+#tools {
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  align-items: center;
+}
+#tools:before {
+  content: '';
+  width: 4px;
+  box-shadow: var(--rui-raised);
+  height: 44px;
+  flex: none;
+  margin-right: 2px;
+}
+#tools i {
+  box-shadow:
+    inset 1px 0 #808080,
+    inset -1px 0 white;
+  width: 2px;
+  height: 42px;
+  margin: 0 4px;
+  flex: none;
+}
+#tools button {
+  flex: none;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 2px 4px;
+  width: clamp(53px, 4.4vw, 74px);
+  font-size: 13px;
+  line-height: 17px;
+}
+#tools button[aria-pressed='true'] {
+  background: repeating-conic-gradient(#ddd 0% 25%, #f6f6f6 0% 50%) 0 0/2px 2px;
+}
+#tools button:disabled img {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+#tools button:active img {
+  transform: translate(1px, 1px);
+}
+#clock {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding-inline: 5px;
+}
+#speeds {
+  width: 114px;
+  container-type: normal;
+}
+#speeds button {
+  width: 36px;
+  height: 34px;
+  padding: 0;
+}
+#date {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #deded7;
+  font-size: 14px;
+  line-height: 22px;
+  padding: 6px 10px;
+  white-space: nowrap;
+  min-width: 152px;
+}
+#frame {
+  flex: 1;
+  min-height: 0;
+}
+#view {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  background: #13a9c6;
+}
+#map,
+#marks {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  touch-action: none;
+  outline: none;
+}
+#marks,
+#hint,
+#notice {
+  pointer-events: none;
+}
+#marks span {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  text-shadow:
+    1px 1px 0 #192d3c,
+    -1px -1px 0 #192d3c,
+    1px -1px 0 #192d3c,
+    -1px 1px 0 #192d3c,
+    0 2px 1px #132536;
+}
+.floater {
+  position: absolute;
+  box-shadow:
+    var(--rui-raised),
+    2px 3px 0 #08253a5c !important;
+}
+#goals,
+#mail,
+#panel {
+  padding: 3px;
+}
+#mail {
+  top: 15px;
+  left: 15px;
+  width: 328px;
+}
+#goals {
+  right: 15px;
+  bottom: 15px;
+  width: 202px;
+}
+#game .floater .rui-tool-title {
+  font-size: 14px;
+  gap: 5px;
+}
+.floater .rui-tool-title button:first-of-type {
+  margin-left: auto;
+}
+#letter {
+  display: flex;
+  gap: 11px;
+  padding: 9px;
+  align-items: center;
+  margin-top: 3px;
+  font-size: 15px;
+  line-height: 1.65;
+  background: #fffce6;
+}
+#mayor {
+  width: 62px;
+  height: 62px;
+  border: 1px solid #485366;
+}
+#count {
+  font:
+    bold 13px Tahoma,
+    Arial;
+  margin-left: auto;
+}
+#goals button {
+  margin-left: 0;
+}
+#checklist {
+  padding: 6px 7px;
+}
+#checklist button,
+#status button {
+  font: inherit;
+  background: none;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#checklist button {
+  width: 100%;
+  padding: 5px 4px;
+  font-size: 14px;
+}
+#checklist strong {
+  margin-left: auto;
+  font-size: 13px;
+}
+#checklist strong.ok {
+  color: #006340;
+}
+#status button:hover,
+#checklist button:hover {
+  background: #ffffff59;
+}
+#zoom {
+  position: absolute;
+  left: 15px;
+  bottom: 15px;
+  padding: 3px;
+  display: flex;
+  gap: 2px;
+}
+#zoom button {
+  padding: 0;
+  width: 32px;
+  height: 30px;
+  font: bold 22px Arial;
+}
+#hint,
+#notice {
+  position: absolute;
+  background: #ffffdb;
+  color: #111;
+  padding: 4px 8px;
+  border: 1px solid #151d31;
+  box-shadow: 2px 2px #0004;
+  z-index: 4;
+}
+#hint {
+  white-space: nowrap;
+}
+#notice {
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 15px;
+  font-size: 14px;
+  max-width: 90%;
+  width: max-content;
+}
+#status {
+  padding-top: 3px;
+  flex-wrap: nowrap;
+  flex: none;
+  gap: 3px;
+}
+#status .rui-status-cell {
+  display: flex;
+  align-items: center;
+  padding: 4px 10px;
+  gap: 8px;
+  white-space: nowrap;
+  min-height: 30px;
+  font-size: 14px;
+}
+#status button b {
+  font-size: 14px;
+  font-family: Tahoma, Arial;
+}
+#status .help {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+#status .help span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#status:after {
+  content: '';
+  width: 15px;
+  height: 16px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #888 0px,
+    #888 1px,
+    white 1px,
+    white 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  align-self: flex-end;
+}
+dialog::backdrop {
+  background: #00173347;
+}
+#panel {
+  width: min(446px, 96vw);
+  max-height: 94dvh;
+  max-width: 96vw;
+  box-shadow:
+    var(--rui-raised),
+    4px 6px #0005;
+}
+#panel[open] {
+  display: flex;
+  flex-direction: column;
+}
+#panel header {
+  flex: none;
+}
+#panelTitle {
+  font-size: 14px;
+  flex: 1;
+}
+#content {
+  overflow: auto;
+  padding: 12px 13px 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#content p {
+  margin: 8px 1px;
+}
+#content .rui-well {
+  padding: 8px 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+#buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  padding: 7px 12px 10px;
+}
+#buttons button {
+  min-width: 83px;
+  font-size: 14px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+td,
+th {
+  padding: 3px;
+  text-align: left;
+}
+td:last-child,
+th:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+tr + tr {
+  border-top: 1px dotted #b8b8b8;
+}
+.loss {
+  color: #9b2617;
+}
+.gain {
+  color: #00654c;
+}
+#content h3 {
+  font-size: 15px;
+  margin: 9px 0 4px;
+}
+#content details {
+  margin: 5px 0;
+}
+#content summary {
+  cursor: pointer;
+}
+#content canvas {
+  width: 100%;
+  height: auto;
+}
+
+.news #content {
+  background: #f9efd1;
+  color: #312b27;
+  margin: 4px;
+  font-family: SimSun, 'Noto Serif SC', serif;
+}
+.news h2 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(24px, 6vw, 42px);
+  border-bottom: 4px double;
+}
+.news h2 b {
+  border: 2px solid #a43323;
+  color: #a43323;
+  font-size: 18px;
+  padding: 1px 5px;
+  transform: rotate(-6deg);
+}
+.news h2 small {
+  font-size: 13px;
+  font-weight: 400;
+}
+.news #content img {
+  width: 100%;
+  border: 1px solid;
+}
+.news h1 {
+  text-align: center;
+  font-size: clamp(19px, 4vw, 27px);
+  margin: 8px 0;
+}
+@container rui-frame (max-width: 1050px) {
+  #clock {
+    flex-direction: column;
+    gap: 3px;
+    padding: 0;
+  }
+  #date {
+    padding: 2px 5px;
+    font-size: 12px;
+    min-width: 120px;
+    gap: 4px;
+  }
+  #date img {
+    height: 16px;
+    width: 16px;
+  }
+  #speeds button {
+    height: 26px;
+  }
+  #tools i {
+    margin: 0 1px;
+  }
+  #status .rui-status-cell {
+    padding: 4px 6px;
+    gap: 4px;
+  }
+}
+@container rui-frame (max-width: 840px) or (max-height: 485px) {
+  #mail {
+    top: 7px;
+    left: 7px;
+    width: min(290px, 95%);
+  }
+  #goals {
+    right: 7px;
+    bottom: 7px;
+    width: 174px;
+  }
+  #letter {
+    font-size: 13px;
+    gap: 7px;
+    padding: 7px;
+  }
+  #mayor {
+    width: 48px;
+    height: 48px;
+  }
+  #zoom {
+    bottom: 7px;
+    left: 7px;
+  }
+  #tools button {
+    width: 48px;
+    font-size: 12px;
+  }
+  #tools button img {
+    width: 24px;
+    height: 24px;
+  }
+  #tools:before,
+  #status:after,
+  #status .job,
+  #status .help,
+  #status em {
+    display: none;
+  }
+  #status .rui-status-cell {
+    flex: auto;
+    justify-content: center;
+    gap: 4px;
+  }
+  #checklist {
+    padding: 3px;
+  }
+  #checklist button {
+    font-size: 13px;
+    padding: 3px 4px;
+  }
+}
+@media (pointer: coarse), (max-width: 480px) {
+  .rui98 .cap,
+  #zoom button {
+    width: 44px;
+    height: 44px;
+  }
+  #clock {
+    display: none;
+  }
+  #status .rui-status-cell {
+    min-height: 44px;
+    padding: 2px;
+  }
+  #status .rui-status-cell b {
+    font-size: 12px;
+  }
+  #menus .rui-menu-group > button {
+    padding: 3px 7px;
+  }
+  #menus .rui-menu-group > button span {
+    display: none;
+  }
+  #tools button {
+    width: 49px;
+  }
+  #checklist button {
+    min-height: 44px;
+  }
+}
+@container rui-frame (max-height: 485px) {
+  #mail,
+  #goals {
+    display: none;
+  }
+  #tools button span {
+    display: none;
+  }
+  #tools i {
+    height: 24px;
+  }
+  #strip {
+    padding-block: 2px;
+  }
+}
+
+@media (max-width: 480px), (pointer: coarse) {
+  #status .job,
+  #status .help,
+  #status em,
+  #status:after {
+    display: none;
+  }
+  #status .dateShort {
+    gap: 0;
+  }
+  #status .rui-status-cell img {
+    width: 16px;
+    height: 16px;
+  }
+  #status .rui-status-cell b {
+    font-size: 11px;
+  }
+}
+.cinema #marks,
+.cinema #zoom,
+.cinema .floater,
+.cinema #hint,
+.cinema #notice {
+  visibility: hidden;
+}
+#goals .rui-tool-title,
+#count {
+  white-space: nowrap;
+}
+@media (pointer: coarse), (max-width: 480px) {
+  #game #goals .rui-tool-title {
+    font-size: 13px;
+    gap: 3px;
+  }
+  #count {
+    font-size: 12px;
+  }
+  #goals {
+    width: 180px;
+  }
+  #status button {
+    min-width: 44px;
+  }
+  #notice {
+    bottom: 72px;
+  }
+}
+
+#message {
+  text-wrap: balance;
+}
+#panel.news {
+  width: min(584px, 96vw);
+}
+@media (max-width: 362px) {
+  #zoom {
+    flex-direction: row;
+  }
+  #zoom [data-do='focus'] {
+    display: none;
+  }
+}
+@container rui-frame (max-height: 485px) and (min-width: 560px) {
+  #mail {
+    display: block;
+    width: min(32%, 278px);
+    pointer-events: none;
+  }
+  #mail .rui-tool-title,
+  #mayor {
+    display: none;
+  }
+  #mail #letter {
+    margin: 0;
+    padding: 6px;
+    line-height: 1.42;
+    font-size: 12px;
+  }
+  #marks span {
+    font-size: 12px;
+  }
+}
+@media (forced-colors: active) {
+  .cap:before,
+  .close:after {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+  .max:before {
+    background: ButtonFace;
+    border-color: ButtonText;
+  }
+  #tools button[aria-pressed='true'] {
+    border: 2px dashed Highlight;
+  }
+}

@@ -1,0 +1,97 @@
+/* Compact title strip and beveled buttons of the OICQ 2000 contact panel. */
+.rui-window[data-app=qq],.rui-window[data-app=oicq-message] {
+  --rui-face:#d4d0c8;
+  --rui-light:#e8e6de;
+  --rui-font:Tahoma,SimSun,"宋体","Noto Serif CJK SC",sans-serif;
+}
+.rui-window[data-app=qq].oi-pinned {z-index:45!important}
+.oi-pinned ~ .rui-window[data-app=oicq-message].is-active {z-index:46!important}
+#desktop .rui-window[data-app=qq] :is(.rui-titlebar,.rui-btn) {color:#111}
+#desktop .rui-window[data-app=qq] .rui-titlebar {flex-basis:23px;padding:0 2px;gap:1px}
+#desktop .rui-window[data-app=qq] .rui-title {font:bold 13px Tahoma,Arial,sans-serif;letter-spacing:.5px;color:white}
+#desktop .rui-window[data-app=qq] .rui-titlebar>svg {display:none}
+#desktop .rui-window[data-app=qq] .rui-titlebar button {width:20px;height:19px;margin:0;min-width:0;min-height:0}
+#desktop .oi-pin svg {width:16px;height:16px}
+.oi-pin[aria-pressed=false] svg {transform:rotate(35deg)}
+.oi-main,.oi-dialog {font:14px/1.25 var(--rui-font);display:flex;flex-direction:column}
+.oi-main {position:relative;user-select:none;--lavender:#8383bd}
+.oi-main .rui-btn,.oi-dialog .rui-btn {min-width:0;min-height:0;font:inherit;padding:3px 5px}
+.oi-main button svg,.oi-dialog button svg {flex:none}
+.oi-tabs {display:flex;flex:none;padding:2px 0}
+.oi-tabs button.rui-btn {width:32px;height:30px;box-shadow:none}
+.oi-tabs button.rui-btn:hover {box-shadow:var(--rui-raised)}
+.oi-tabs button.rui-btn[aria-pressed=true] {background:repeating-conic-gradient(white 0 25%,silver 0 50%) 0 0/2px 2px;box-shadow:var(--rui-inset)}
+.oi-body {background:var(--lavender);display:flex;min-height:154px;flex:1;flex-direction:column;box-shadow:var(--rui-inset);padding:1px}
+.oi-body>button.rui-btn {width:100%;flex:none;height:30px;letter-spacing:1px}
+.oi-listbox {display:flex;min-height:0;flex:1}
+.oi-contacts {flex:1;min-width:0;padding:2px;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+.oi-friend {font:14px var(--rui-font);color:#090721;background:none;display:flex;align-items:center;gap:6px;width:100%;height:31px;border:0;text-align:left;padding:0 4px}
+.oi-friend.oi-away svg {filter:grayscale(1);opacity:.74}
+.oi-friend:is(:hover,:focus-visible,[aria-pressed=true]) {background:navy;color:white}
+.oi-friend:focus-visible {outline:1px dotted white;outline-offset:-2px}
+.oi-large .oi-friend {flex-direction:column;justify-content:center;gap:3px;height:65px}
+.oi-scroll {display:flex;flex-direction:column;justify-content:space-between;padding:4px 3px}
+.oi-scroll .rui-btn {width:21px;height:21px;font:11px Arial;padding:0}
+.oi-scroll button:disabled {visibility:hidden}
+.oi-tools {display:grid;flex:none;grid-template-columns:34px 1fr 42px;padding-top:2px;grid-auto-rows:31px}
+.oi-tools button:nth-child(2),.oi-tools button:nth-child(4) {grid-column:span 2;justify-content:flex-start;gap:16px;padding-left:10px}
+.oi-tools button:nth-child(5) {grid-column:span 2}
+.oi-tools button:last-child {position:relative}
+.oi-tools [data-presence="1"]::after,.oi-tools [data-presence="2"]::after {content:'z';position:absolute;right:5px;top:2px;color:navy;font:bold 13px Arial}
+.oi-tools [data-presence="2"]::after {content:'?'}
+.oi-tools [data-presence="3"] svg {filter:grayscale(1)}
+.oi-tools .oi-logo {height:23px;width:85px}
+.oi-menu {box-shadow:var(--rui-raised),2px 2px #0005;position:absolute;z-index:1;background:var(--rui-face);padding:4px;right:3px}
+.oi-menu button.rui-btn {display:flex;justify-content:flex-start;width:100%;box-shadow:none}
+.oi-menu button.rui-btn:is(:hover,:focus) {background:navy!important;color:white!important;outline:0}
+.oi-dialog {padding:6px!important;gap:5px}
+.oi-dialog fieldset {border:2px groove #f6f5ee;margin:0;min-width:0;padding:4px 7px 7px}
+.oi-dialog legend {padding:0 4px}
+.oi-info>div {display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.oi-info b {font-weight:400;box-shadow:var(--rui-inset);padding:4px 6px;flex:auto;background:#cac7be}
+.oi-info .oi-avatar {padding:2px;margin-left:auto}
+.oi-history,.oi-page {display:flex;flex-direction:column;flex:1;min-height:88px;gap:5px}
+.oi-dialog .rui-well {padding:7px;flex:1;overflow:auto;font:14px/1.4 var(--rui-font);min-height:52px}
+.oi-dialog .messages p {margin:0 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.oi-dialog .messages span {display:block;color:#0000a8;font-size:13px}
+.oi-dialog .messages .oi-mine {color:green}
+.oi-write {display:flex;align-items:center;gap:4px}
+.oi-write small {margin-left:auto;color:#47433d}
+.oi-write button.rui-btn {padding:1px 4px;height:24px}
+.oi-dialog textarea.rui-field {resize:none;flex:0 0 84px;font-size:15px;width:100%;line-height:1.4}
+.oi-actions {display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;padding:2px 15px 2px 0}
+.oi-actions button {min-height:29px!important;min-width:82px!important}
+.oi-actions button:first-child:not(:only-child) {margin-right:auto}
+.oi-page .rui-well>.rui-btn {width:100%;justify-content:flex-start;background:white;box-shadow:none;padding:5px}
+.oi-page .rui-well>.rui-btn:is(:hover,:focus) {background:navy;color:white}
+.oi-dialog .oi-about,.oi-dialog .oi-profile {text-align:center}
+.oi-about>div {background:#ffcf14;display:flex;justify-content:center;align-items:center;gap:5px;padding:8px 0;margin:4px auto 12px;max-width:240px}
+.oi-about .oi-logo {width:145px}
+.oi-about .oi-logo g {fill:black}
+.oi-timeline {max-width:380px;margin:auto;text-align:left}
+.oi-timeline h3 {font-size:14px;color:navy;border-bottom:1px solid silver;padding-bottom:3px;margin:0 0 8px}
+.oi-timeline p {margin:6px 0}
+.oi-timeline b {margin-right:8px;white-space:nowrap}
+@media (pointer:coarse),(max-width:560px){
+  #desktop .rui-window[data-app=qq] .rui-titlebar {flex-basis:42px}
+  #desktop .rui-window[data-app=qq] .rui-titlebar button {width:34px;height:35px}
+  #desktop .rui-window[data-app=qq] .rui-titlebar .oi-pin {display:none}
+  .oi-tabs button.rui-btn,.oi-scroll button.rui-btn {width:42px;height:40px}
+  .oi-body>button.rui-btn,.oi-menu button.rui-btn {height:40px}
+  .oi-friend {height:39px}
+  .oi-tools {grid-auto-rows:42px;grid-template-columns:43px 1fr 45px}
+  .oi-tools button:nth-child(2),.oi-tools button:nth-child(4) {gap:6px}
+  .oi-actions button {min-height:40px!important}
+  .oi-write {flex-wrap:wrap}
+  .oi-write button.rui-btn {height:34px}
+}
+#desktop .tray .oi-tray[hidden] {display:none}
+.oi-tray[data-presence="3"] svg {filter:grayscale(1)}
+.oi-page+.oi-actions button {min-width:68px!important}
+@media (pointer:coarse),(max-width:560px) {
+  #desktop .rui-window[data-app=qq] .rui-title {font:700 12px Arial;letter-spacing:0;margin:0 2px}
+  #desktop .tray .oi-tray {display:none}
+  .oi-page+.oi-actions {display:grid;grid-template-columns:repeat(2,1fr);padding-right:14px}
+  .oi-page+.oi-actions button {margin:0!important}
+  .oi-page+.oi-actions button:only-child {grid-column:2}
+}
