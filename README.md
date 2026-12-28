@@ -16,7 +16,7 @@
   <a href="skills/bevelbay/SKILL.md">Docs</a>
 </p>
 
-[![Watch the BevelBay Skill desktop demo, 38 seconds](docs/previews/bevelbay-en.png)](docs/previews/bevelbay-en.mp4)
+https://github.com/user-attachments/assets/b06cb91c-ae62-47e9-bd79-30dfd88ba281
 
 <a id="quick-start"></a>
 

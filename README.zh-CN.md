@@ -16,7 +16,7 @@
   <a href="skills/bevelbay/SKILL.md">文档</a>
 </p>
 
-[![播放 BevelBay Skill 桌面演示，时长 38 秒](docs/previews/bevelbay-zh-CN.png)](docs/previews/bevelbay-zh-CN.mp4)
+https://github.com/user-attachments/assets/09d5b446-6572-4a4a-8eb5-ca0199d29f2a
 
 <a id="快速开始"></a>
 
