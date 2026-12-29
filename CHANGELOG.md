@@ -4,6 +4,37 @@
 
 ## English
 
+### 1.1.0
+
+- [Install BevelBay](docs/install.md) from the command line or offline. The source package can check for an existing copy before it writes any files.
+- The shorter Skill entry separates building a new page from editing an existing one. [Upgrading from 1.0](docs/releases/1.1.0.md#english) leaves the styles and scripts in your apps unchanged.
+- In the Yi OS 98 demo, type an address or a search term into the browser. The source package also includes the updated English and Chinese recordings.
+
+### 1.1.0-rc.1 · Internal release candidate
+
+- [Install or upgrade BevelBay](docs/releases/1.1.0-rc.1.md#english) from a local archive. This candidate includes the shorter Skill entry, project installation checks and bilingual setup guides.
+- The Yi OS 98 browser now accepts addresses and search terms. The source archive includes updated English and Chinese demo videos.
+
+### 1.1.0-alpha.5 · Internal preview
+
+- [Repeat the same request in fresh chats](docs/releases/1.1.0-alpha.5.md#english) to check when the assistant finds BevelBay and whether later edits survive a selective undo. This checkpoint keeps the alpha.4 Skill unchanged.
+
+### 1.1.0-alpha.4 · Internal preview
+
+- [Build a page or edit an existing one](docs/releases/1.1.0-alpha.4.md#english). The shorter Skill entry leaves design choices open for new pages and keeps changes to existing projects within the requested scope.
+
+### 1.1.0-alpha.3 · Internal preview
+
+- [Install BevelBay and build your first app](docs/install.md). The [updated checker](docs/releases/1.1.0-alpha.3.md#english) shows where to find the Skill after a successful offline install or file comparison.
+
+### 1.1.0-alpha.2 · Internal preview
+
+- [Test BevelBay in a coding assistant](docs/releases/1.1.0-alpha.2.md#english). Check separately whether the client lists the Skill, reads its instructions and delivers a page that works offline.
+
+### 1.1.0-alpha.1 · Internal preview
+
+- [Check for conflicts before installing offline](docs/releases/1.1.0-alpha.1.md#english). The source package can now install a fresh copy of BevelBay without overwriting an existing one.
+
 ### 1.0.0
 
 - The [website](website/README.md) replaces the demo desktop. Old file manager and inbox links open standalone examples.
@@ -278,6 +309,37 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 1.1.0
+
+- 支持[命令行和离线安装](docs/install.zh-CN.md)。源码包内的工具可以在写入前检查已有副本。
+- 精简了 Skill 入口，分别说明如何从零创作和局部修改。[从 1.0 升级](docs/releases/1.1.0.md#简体中文)时，已有应用的样式和脚本可以继续用。
+- 在 Yi OS 98 的浏览器中可以输入网址或搜索词。源码包同时收录新版中英文演示视频。
+
+### 1.1.0-rc.1 · 内部候选版
+
+- [从本地包安装或升级](docs/releases/1.1.0-rc.1.md#简体中文)。本版收录精简后的 Skill 入口、项目安装检查工具和双语安装指南。
+- Yi OS 98 浏览器可以输入网址或搜索词。源码包收录新版中英文演示视频。
+
+### 1.1.0-alpha.5 · 内部预览
+
+- [在新对话里重复同一个需求](docs/releases/1.1.0-alpha.5.md#简体中文)，分别检查助手能否自行找到 BevelBay，以及撤回指定步骤时能否保留后续修改。本次沿用 alpha.4 的 Skill。
+
+### 1.1.0-alpha.4 · 内部预览
+
+- [新建页面与修改已有项目](docs/releases/1.1.0-alpha.4.md#简体中文)分别提供指引。新版入口更短。新建时可自行设计未指定的细节，续改时先核对手改和影响范围。
+
+### 1.1.0-alpha.3 · 内部预览
+
+- [安装 BevelBay，做第一个应用](docs/install.zh-CN.md)。离线安装或文件比对成功后，[新版检查工具](docs/releases/1.1.0-alpha.3.md#简体中文)会提示如何找到 Skill。
+
+### 1.1.0-alpha.2 · 内部预览
+
+- [在编程助手中测试 BevelBay](docs/releases/1.1.0-alpha.2.md#简体中文)。分别核对客户端是否列出 Skill、是否读取指引，以及交付的页面能否离线使用。
+
+### 1.1.0-alpha.1 · 内部预览
+
+- [离线安装前先检查冲突](docs/releases/1.1.0-alpha.1.md#简体中文)。新版源码包里的工具支持首次安装，遇到已有副本会停下，不会覆盖。
 
 ### 1.0.0
 
