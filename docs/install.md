@@ -12,10 +12,10 @@ For offline installation, use the [matching source package](#existing-projects-a
 npx skills add syhasnoname/bevelbay
 ```
 
-To pin BevelBay **v1.1.0**, run this **instead** once the tag is public.
+To pin BevelBay **v1.2.0**, run this **instead** once the tag is public.
 
 ```sh
-npx skills add syhasnoname/bevelbay@v1.1.0 --skill bevelbay
+npx skills add syhasnoname/bevelbay@v1.2.0 --skill bevelbay
 ```
 
 We tested the default branch and the `v1.0.0` tag with `skills@1.13.1` on Node.js 22.21.1. This installer requires Node.js 22.20.0 or later.
@@ -46,9 +46,11 @@ Copy only `counter/` outside the project and open `index.html` offline. Click �
 
 Back up edits outside the client’s search paths before comparing and merging. Verify your ZIP against the matching `SHA256SUMS`. Extract it to a fresh directory outside the project, never over an installation.
 
-**Manual install.** Download `bevelbay-<version>.zip` from the [latest release](https://github.com/syhasnoname/bevelbay/releases/latest). For a first install with no conflicts, copy the whole `bevelbay/` folder to your client’s project-level Skill directory. Check for `bevelbay/SKILL.md`.
+**Manual install.** Once the 1.2.0 release files are public, download `bevelbay-1.2.0.zip` from the [release page](https://github.com/syhasnoname/bevelbay/releases/tag/v1.2.0). For a first install with no conflicts, copy the whole `bevelbay/` folder to your client’s project-level Skill directory. Check for `bevelbay/SKILL.md`.
 
-**Offline installation.** Use `bevelbay-1.1.0-source.zip`. The v1.0.0 checker only compares files. Run Python 3.9+ from the extracted `bevelbay-1.1.0/` directory. Replace `PROJECT` with the absolute path to an existing project.
+**Offline installation from source.** Once available, extract `bevelbay-1.2.0-source.zip` from the same release. Run Python 3.9+ from the extracted `bevelbay-1.2.0/` directory. Replace `PROJECT` with the absolute path to an existing project. The v1.0.0 checker only compares files.
+
+Upgrading from 1.1.0? Read the [upgrade and rollback notes](releases/1.2.0.md#english) first. Check your installed Skill and the files your page loads separately.
 
 The default parent is `.agents/skills`. To use another, add the same option to every command, for example `--skills-dir .cursor/skills`. Omit the final `bevelbay/`.
 

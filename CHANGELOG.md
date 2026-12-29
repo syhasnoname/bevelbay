@@ -4,6 +4,16 @@
 
 ## English
 
+### 1.2.0
+
+- [Open the CobaltXP desktop](docs/releases/1.2.0.md#english) and switch between Files and Bay Mail without losing your place in a message. CobaltXP also supports single-level menu bars and single-selection trees.
+- Teal98 keeps keyboard focus visible in radio groups. In both themes, lists show which row has focus even after a mouse click.
+- [Upgrading from 1.1.0](docs/install.md#existing-projects-and-offline-installation)? Check the XP styles your page loads, including the updated `collections.css`.
+
+### 1.2.0-rc.1 · Internal candidate
+
+- [Try the CobaltXP desktop](docs/releases/1.2.0-rc.1.md#english) with Files and Bay Mail. Both themes now distinguish a focused list row from a selection that remains after focus moves away.
+
 ### 1.1.0
 
 - [Install BevelBay](docs/install.md) from the command line or offline. The source package can check for an existing copy before it writes any files.
@@ -309,6 +319,16 @@
 - Introduced the Retro UI desktop, Start menu, taskbar, photo album, native form styles and standalone settings example.
 
 ## 简体中文
+
+### 1.2.0
+
+- 在 [CobaltXP 桌面](docs/releases/1.2.0.md#简体中文)上切换文件管理器和海湾信箱，回到邮件时保留阅读位置。CobaltXP 也支持单层菜单栏和单选目录树。
+- Teal98 单选组的焦点圈会跟随键盘选择移动。两套主题的列表在点击获得焦点时也会标出当前行。
+- [从 1.1.0 升级](docs/install.zh-CN.md#已有项目与离线安装)时，请核对页面实际加载的 XP 样式，尤其是同名的 `collections.css`。
+
+### 1.2.0-rc.1 · 内部候选版
+
+- 在 [CobaltXP 桌面](docs/releases/1.2.0-rc.1.md#简体中文)试用文件管理器和海湾信箱。两套主题的列表都用虚线标出当前焦点，移焦后保留选择。
 
 ### 1.1.0
 

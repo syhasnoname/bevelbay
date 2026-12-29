@@ -12,10 +12,10 @@
 npx skills add syhasnoname/bevelbay
 ```
 
-要固定到 BevelBay **v1.1.0**，请在标签公开后改用下面这条。两条只选一条。
+要固定到 **v1.2.0**，请在标签公开后改用下面这条。两条只选一条。
 
 ```sh
-npx skills add syhasnoname/bevelbay@v1.1.0 --skill bevelbay
+npx skills add syhasnoname/bevelbay@v1.2.0 --skill bevelbay
 ```
 
 我们在 Node.js 22.21.1 上用 `skills@1.13.1` 实测了默认分支和 `v1.0.0` 标签的安装。该版安装工具要求 Node.js 22.20.0 或更高版本。
@@ -46,9 +46,11 @@ npx skills add syhasnoname/bevelbay@v1.1.0 --skill bevelbay
 
 用同版 `SHA256SUMS` 核对压缩包，解压到项目外的新目录。不要往已有安装目录里解压。发现手改时，把原副本备份到客户端搜索路径之外，比对后再决定如何合并。
 
-**手动安装**　可从[最新正式版](https://github.com/syhasnoname/bevelbay/releases/latest)下载 `bevelbay-<版本号>.zip`。首次安装且确认无冲突后，把完整的 `bevelbay/` 文件夹复制到客户端的项目级 Skill 目录，核对其中的 `SKILL.md`。
+**手动安装**　v1.2.0 发行附件公开后，从[发行页](https://github.com/syhasnoname/bevelbay/releases/tag/v1.2.0)下载 `bevelbay-1.2.0.zip`。首次安装且确认无冲突后，把完整的 `bevelbay/` 文件夹复制到客户端的项目级 Skill 目录，核对其中的 `SKILL.md`。
 
-**离线安装**　使用 `bevelbay-1.1.0-source.zip`。v1.0.0 的检查工具只支持文件比对。在解压后的 `bevelbay-1.1.0/` 目录中运行 Python 3.9 或更高版本。把 `PROJECT` 换成已有项目的绝对路径。
+**使用源码包离线安装**　同版附件公开后，解压 `bevelbay-1.2.0-source.zip`。在 `bevelbay-1.2.0/` 目录中运行 Python 3.9 或更高版本。把 `PROJECT` 换成已有项目的绝对路径。v1.0.0 的检查工具只支持文件比对。
+
+从 1.1.0 升级时，请先看[迁移和回滚说明](releases/1.2.0.md#简体中文)，分别核对安装目录和页面里的资源。
 
 默认父目录为 `.agents/skills`。换目录时每条命令都加同一参数，例如 `--skills-dir .cursor/skills`，末尾不加 `bevelbay/`。
 
