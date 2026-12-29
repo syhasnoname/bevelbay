@@ -16,13 +16,27 @@
   <a href="skills/bevelbay/SKILL.md">Docs</a>
 </p>
 
-https://github.com/user-attachments/assets/b06cb91c-ae62-47e9-bd79-30dfd88ba281
+https://github.com/user-attachments/assets/9019995c-a06d-43e7-aaa0-17369d522a20
 
 <a id="quick-start"></a>
 
 ## <img src="docs/previews/teal98-folder.png" width="26" alt=""> Install the BevelBay Skill
 
-Open your project in your preferred AI coding assistant and send this prompt.
+Choose one installation method.
+
+### Command line
+
+Run this command from the project root.
+
+```sh
+npx skills add syhasnoname/bevelbay
+```
+
+Select your coding assistant and choose **Project** as the installation scope.
+
+### Ask your coding assistant to install the latest stable release
+
+Open the project in your assistant and send this prompt.
 
 ```text
 Install skills/bevelbay for this project only.
@@ -32,24 +46,23 @@ installed, stop without overwriting anything.
 Check for bevelbay/SKILL.md and report the install path and version.
 ```
 
-<details>
-<summary>Install manually</summary>
+### Manual installation
 
-Download `bevelbay-<version>.zip` from the [latest release](https://github.com/syhasnoname/bevelbay/releases/latest). Unzip it and place the `bevelbay` folder in the directory your assistant uses for project-level skills.
+Download `bevelbay-<version>.zip` from the [latest stable release](https://github.com/syhasnoname/bevelbay/releases/latest). Unzip it and place the `bevelbay` folder in your assistant’s project-level skills directory.
 
-In Codex, for example, the installed file should be at `.agents/skills/bevelbay/SKILL.md`.
+For example, in Codex you should find `.agents/skills/bevelbay/SKILL.md`.
 
-</details>
+[Installation guide](docs/install.md)
 
 ## <img src="docs/previews/teal98-about.png" width="26" alt=""> Start building
 
-In a **new chat** in the same project, finish the prompt with your own idea.
+Start a **new chat** in the same project and tell the AI what you want to build.
 
 ```text
 Use $bevelbay and the Teal98 theme to build …
 ```
 
-If your assistant doesn’t recognize `$bevelbay`, ask it to read the installed `bevelbay/SKILL.md` file first.
+In Claude Code or Cursor, type `/` and select `bevelbay` instead.
 
 ---
 

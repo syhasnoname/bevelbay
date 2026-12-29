@@ -16,13 +16,27 @@
   <a href="skills/bevelbay/SKILL.md">文档</a>
 </p>
 
-https://github.com/user-attachments/assets/09d5b446-6572-4a4a-8eb5-ca0199d29f2a
+https://github.com/user-attachments/assets/d8ef0d54-4df8-4c1c-8371-11e9ed8cdcb6
 
 <a id="快速开始"></a>
 
 ## <img src="docs/previews/teal98-folder.png" width="26" alt=""> 安装 BevelBay Skill
 
-在你常用的 AI 编程助手中打开项目，发送以下指令。
+任选一种方式安装。
+
+### 命令行安装
+
+在项目根目录运行以下命令。
+
+```sh
+npx skills add syhasnoname/bevelbay
+```
+
+选择你的编程助手，安装范围选 **Project**。
+
+### 让编程助手安装最新正式版
+
+在编程助手中打开项目，发送以下指令。
 
 ```text
 请从 GitHub 仓库 syhasnoname/bevelbay 的最新正式版标签
@@ -31,24 +45,23 @@ https://github.com/user-attachments/assets/09d5b446-6572-4a4a-8eb5-ca0199d29f2a
 安装后确认能找到 bevelbay/SKILL.md，并告诉我安装路径和版本号。
 ```
 
-<details>
-<summary>手动安装</summary>
+### 手动安装
 
 从[最新正式版](https://github.com/syhasnoname/bevelbay/releases/latest)下载 `bevelbay-<版本号>.zip`，将解压后的 `bevelbay` 文件夹放入编程助手的项目级 Skill 目录。
 
 以 Codex 为例，安装后应能找到 `.agents/skills/bevelbay/SKILL.md`。
 
-</details>
+[安装指南](docs/install.zh-CN.md)
 
 ## <img src="docs/previews/teal98-about.png" width="26" alt=""> 开始创作
 
-在同一项目里**新开对话**，把省略号换成你的想法。
+在同一项目中**新开对话**，告诉 AI 你的想法。
 
 ```text
 用 $bevelbay 的 Teal98 主题做一款……
 ```
 
-如果助手不识别 `$bevelbay`，可以让它先读安装目录里的 `bevelbay/SKILL.md`。
+使用 Claude Code 或 Cursor 时，输入 `/` 选择 `bevelbay`。
 
 ---
 
