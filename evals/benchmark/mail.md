@@ -6,7 +6,7 @@ The [fixed task](mail.json) starts with an existing bilingual mail search page. 
 
 ## Set up one batch
 
-Download [the 0.4.0 Skill](https://github.com/syhasnoname/bevelbay/releases/download/v0.4.0/bevelbay-0.4.0.zip) to the directory one level above the source root. The recorder checks the ZIP’s SHA-256 and creates the batch and work directories for you. Use Python 3.9+ and Node 20+. Run all commands from the source root, including `npm ci` and `npm run browsers` before the browser check.
+[Build the benchmark Skill](README.md#build-the-benchmark-skill) before you start. The recorder checks the ZIP’s SHA-256 and creates the batch and work directories for you. Use Python 3.9+ and Node 20+. Run all commands from the source root, including `npm ci` and `npm run browsers` before the browser check.
 
 Save both `environment.json` and `prefix.txt` in the source root. Use your actual settings in `environment.json` as shown below. Use a new suite ID whenever the conditions change.
 
@@ -20,7 +20,7 @@ Set the browser version to the installed build. Keep a note of other tool versio
 ```sh
 tool=evals/benchmark
 batch=../mail-results
-python3 "$tool/capture.py" init "$batch" ../bevelbay-0.4.0.zip environment.json prefix.txt
+python3 "$tool/capture.py" init "$batch" ../bevelbay-0.4.0/dist/bevelbay-0.4.0.zip environment.json prefix.txt
 run=01
 work=../mail-work-01
 python3 "$tool/capture.py" record "$batch" "$run" "$work" start

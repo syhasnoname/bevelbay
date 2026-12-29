@@ -6,7 +6,7 @@ A shipping desk uses a native dropdown. Ask your assistant to replace it with a 
 
 ## Prepare one batch
 
-Use the source tree, Python 3.9+, Bash and a Node version supported by the [host lockfile](harbor/package-lock.json). We used Node 22.21.1, npm 10.9.4, Vite 7.3.1 and React 18.3.1. Only this exercise installs React and Vite. The [0.4.0 Skill](https://github.com/syhasnoname/bevelbay/releases/tag/v0.4.0) is pinned by digest. A byte-identical ZIP works too. Adjust the archive path below.
+Use the source tree, Python 3.9+, Bash and a Node version supported by the [host lockfile](harbor/package-lock.json). We used Node 22.21.1, npm 10.9.4, Vite 7.3.1 and React 18.3.1. Only this exercise installs React and Vite. [Build the benchmark Skill](README.md#build-the-benchmark-skill) before you start. The recorder checks its SHA-256.
 
 Create `environment.json` with the actual settings, exact browser version, a new suite and unique worker IDs. The version below is an example. Keep the run numbers. Use the same model, effort, tools and browser for all three trials. Keep a separate copy of the input digest.
 
@@ -24,7 +24,7 @@ npm ci --ignore-scripts
 npm run browsers
 tools=evals/benchmark
 batch=records/harbor
-python3 -B "$tools/record_harbor.py" init "$batch" dist/bevelbay-0.4.0.zip environment.json prefix.txt
+python3 -B "$tools/record_harbor.py" init "$batch" ../bevelbay-0.4.0/dist/bevelbay-0.4.0.zip environment.json prefix.txt
 ```
 
 ## Record the turns

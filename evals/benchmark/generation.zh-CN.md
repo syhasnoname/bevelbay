@@ -2,11 +2,11 @@
 
 [English](generation.md) · **简体中文** · [题面与检查项](generation.json) · [计分格式](README.zh-CN.md)
 
-用 Python 3.9+ 转换已完成评审的批次。两题都从空站点和 [0.4.0 Skill](https://github.com/syhasnoname/bevelbay/releases/download/v0.4.0/bevelbay-0.4.0.zip) 开始。`prints` 评估从零生成（A），`sounds` 评估从零生成并组合组件（A+B）。两组分开统计。每道已知题的三次试用不足以推断陌生项目的表现。
+用 Python 3.9+ 转换已完成评审的批次。两题都从空站点和 [v0.4.0 固定题安装包](README.zh-CN.md#准备固定题的-skill-包) 开始。`prints` 评估从零生成（A），`sounds` 评估从零生成并组合组件（A+B）。两组分开统计。每道已知题的三次试用不足以推断陌生项目的表现。
 
 ## 记录六个独立会话
 
-如果使用文末的命令行工具，只需在项目上一级目录准备 `environment.json`、`prefix.txt` 和安装包，由 `init` 创建 `../batch` 并写入文件。下面说明如何手工准备批次，以及每个会话需要记录哪些内容。
+如果使用文末的命令行工具，只需在项目上一级目录准备 `environment.json`、`prefix.txt`，按上方链接准备安装包，由 `init` 创建 `../batch` 并写入文件。下面说明如何手工准备批次，以及每个会话需要记录哪些内容。
 
 1. 在各工作区之外新建 `BATCH` 目录。将 `generation.json` 原样复制为 `task.json`，将安装包复制为 `skill.zip`。在 `prefix.txt` 保存共用操作要求，明确 `site/index.html` 可离线打开，只允许改 `site/`，保留安装目录原样，不查看外部答案或访问网络。不要向受试方提供判据和其他试次的产物。
 2. 参照下例将实际设置写入 `environment.json`。每批使用唯一的 `suite`。发题前冻结这四个文件。在 `inputs.sha256` 中为每个文件写一行，依次为小写 SHA-256、两个空格、文件名和 LF。另存一份可信摘要。
@@ -93,7 +93,7 @@ python3 -B "$tool/score.py" BATCH/session.json --json
 
 ```sh
 rec=evals/benchmark/record_apps.py
-python3 -B "$rec" init ../batch ../bevelbay-0.4.0.zip ../environment.json ../prefix.txt
+python3 -B "$rec" init ../batch ../bevelbay-0.4.0/dist/bevelbay-0.4.0.zip ../environment.json ../prefix.txt
 python3 -B "$rec" record ../batch prints 01 start ../prints01
 python3 -B "$rec" record ../batch prints 01 first ../prints01 --reply ../reply.txt
 python3 -B "$rec" template ../batch prints 01 > ../batch/runs/prints/01/review.json

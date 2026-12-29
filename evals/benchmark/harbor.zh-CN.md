@@ -6,7 +6,7 @@
 
 ## 准备一批试用
 
-使用源码、Python 3.9 或更高版本、Bash 和符合[宿主锁文件](harbor/package-lock.json)要求的 Node。实测使用 Node 22.21.1、npm 10.9.4、Vite 7.3.1 和 React 18.3.1。只有这道练习需要安装 React 和 Vite。工具会核对 [0.4.0 Skill](https://github.com/syhasnoname/bevelbay/releases/tag/v0.4.0) 的摘要，也可用字节一致的 ZIP。请按实际存放位置调整路径。
+使用源码、Python 3.9 或更高版本、Bash 和符合[宿主锁文件](harbor/package-lock.json)要求的 Node。实测使用 Node 22.21.1、npm 10.9.4、Vite 7.3.1 和 React 18.3.1。只有这道练习需要安装 React 和 Vite。先[准备固定题的 Skill 包](README.zh-CN.md#准备固定题的-skill-包)，记录工具会核对安装包的 SHA-256。
 
 新建 `environment.json`，填写真实环境和浏览器完整版本号。示例版本号仅作参考。使用新批次名和三个不同的试用编号。保留 01、02、03 的顺序。三个会话使用相同的模型、推理强度、工具和浏览器。另存一份输入摘要。
 
@@ -24,7 +24,7 @@ npm ci --ignore-scripts
 npm run browsers
 tools=evals/benchmark
 batch=records/harbor
-python3 -B "$tools/record_harbor.py" init "$batch" dist/bevelbay-0.4.0.zip environment.json prefix.txt
+python3 -B "$tools/record_harbor.py" init "$batch" ../bevelbay-0.4.0/dist/bevelbay-0.4.0.zip environment.json prefix.txt
 ```
 
 ## 逐轮记录

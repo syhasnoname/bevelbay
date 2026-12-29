@@ -6,7 +6,7 @@
 
 ## 准备一批试用
 
-下载 [0.4.0 Skill](https://github.com/syhasnoname/bevelbay/releases/download/v0.4.0/bevelbay-0.4.0.zip)，放在项目上一级目录。请在项目根目录执行下方命令，由记录工具校验压缩包并创建批次目录和工作目录。需要 Python 3.9 及以上版本、Node 20 及以上版本。浏览器检查前在项目根目录运行 `npm ci` 和 `npm run browsers`。
+先[准备固定题的 Skill 包](README.zh-CN.md#准备固定题的-skill-包)。请在项目根目录执行下方命令，由记录工具校验压缩包并创建批次目录和工作目录。需要 Python 3.9 及以上版本、Node 20 及以上版本。浏览器检查前在项目根目录运行 `npm ci` 和 `npm run browsers`。
 
 在项目根目录创建 `environment.json`，按实际情况填写模型、推理档位、浏览器名称和版本等信息。可另存工具版本、语言和隔离方式。条件变化时更换批次编号。
 
@@ -20,7 +20,7 @@
 ```sh
 tool=evals/benchmark
 batch=../mail-results
-python3 "$tool/capture.py" init "$batch" ../bevelbay-0.4.0.zip environment.json prefix.txt
+python3 "$tool/capture.py" init "$batch" ../bevelbay-0.4.0/dist/bevelbay-0.4.0.zip environment.json prefix.txt
 run=01
 work=../mail-work-01
 python3 "$tool/capture.py" record "$batch" "$run" "$work" start

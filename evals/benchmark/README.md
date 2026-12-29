@@ -73,6 +73,18 @@ Reports group by source, track, suite, task, areas, model, effort, manual edit s
 
 The scorer verifies paths and the package digest. Reviewers must verify the evidence contents, session provenance and task-specific judgments separately. Reports include identifiers and evidence paths. Remove private data and review what can be shared before publishing.
 
+## Build the benchmark Skill
+
+The app generation, mail filter and Harbor tasks all use the same v0.4.0 Skill. If you already have the original `bevelbay-0.4.0.zip`, use its path in each recorder’s `init` command.
+
+Otherwise, download the [source ZIP for the v0.4.0 tag](https://github.com/syhasnoname/bevelbay/archive/refs/tags/v0.4.0.zip). Extract the `bevelbay-0.4.0/` folder alongside your current project without overwriting an existing folder. From your current project root, run the older build script with Python 3.9 or later.
+
+```sh
+python3 -B ../bevelbay-0.4.0/scripts/pack.py --candidate
+```
+
+All three recorders use the resulting `../bevelbay-0.4.0/dist/bevelbay-0.4.0.zip` and check it against the original SHA-256. Keep this file for offline runs. If the check fails, make sure you supplied the built Skill ZIP instead of the source ZIP.
+
 ## Run the fixed tasks
 
 - [Build an app from scratch and combine components](generation.md). The print calculator and the sound archive each start in an empty directory. The [recorder](record_apps.py) saves originals and one optional correction separately.

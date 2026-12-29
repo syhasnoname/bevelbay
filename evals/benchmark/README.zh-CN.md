@@ -73,6 +73,18 @@ python3 evals/benchmark/test_score.py -v
 
 计分器核对路径和包摘要。证据内容、会话来源与题目判定需要另行复核。报告含编号和证据路径，对外分享前请清除私有信息，确认可公开的范围。
 
+## 准备固定题的 Skill 包
+
+应用生成、邮件搜索和港口取件台共用同一份 v0.4.0 安装包。已有原版 `bevelbay-0.4.0.zip` 的话，直接把各题 `init` 命令中的 ZIP 路径换成它的实际位置。
+
+首次准备时，下载 [v0.4.0 标签的源码 ZIP](https://github.com/syhasnoname/bevelbay/archive/refs/tags/v0.4.0.zip)，将其中的 `bevelbay-0.4.0/` 解压到当前项目旁边，避免覆盖已有目录。回到当前项目根目录，用 Python 3.9 或更高版本运行旧版打包脚本。
+
+```sh
+python3 -B ../bevelbay-0.4.0/scripts/pack.py --candidate
+```
+
+三道题的记录工具都读取生成的 `../bevelbay-0.4.0/dist/bevelbay-0.4.0.zip`，并核对原版的 SHA-256。请保留这份安装包，后续可离线复用。若校验失败，先检查是否误用了源码 ZIP。
+
 ## 使用固定题
 
 - [从零生成应用与组合组件](generation.zh-CN.md)。冲印计价器和声音档案馆都从空目录开始。[记录工具](record_apps.py)分别保存首稿和最多一次纠错。
