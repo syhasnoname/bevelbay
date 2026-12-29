@@ -39,6 +39,7 @@ test-results/
 !/evals/benchmark/
 !/evals/benchmark/README.md
 !/evals/benchmark/README.zh-CN.md
+!/evals/benchmark/clients.md
 !/evals/benchmark/score.py
 !/evals/benchmark/test_score.py
 !/evals/benchmark/mail.md
