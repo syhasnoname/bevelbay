@@ -19,7 +19,7 @@ Before writing, check the existing host.
 
 1. Trace the button and keyboard handler to the actual `dialog` passed to `confirmAction`. Check unique DOM IDs and their references. Use the instance's own list, details and translations. Leave the document title and language alone. Page order, matching labels and repeated record IDs cannot establish ownership.
 2. Check permission for the main area and dialog separately. For a joint restyle, one existing theme root must enclose just that tool and its adjacent, dedicated dialog. Keep their order. Never stack or nest roots, theme the whole host or put the root on the dialog itself.
-3. Check loaded files by full path. For a title or status bar, include the chosen theme's `tools.css` between `theme.css` and `collections.css`. Keep existing imports, order and layout. Don't reload cached scripts, rebind handlers or add standalone page assets or a switch.
+3. Check loaded files by full path. For a title, action row or status bar, include the chosen theme's `tools.css` between `theme.css` and `collections.css`. Keep existing imports, order and layout. Don't reload cached scripts, rebind handlers or add standalone page assets or a switch.
 
 **Stop before any write**, even a temporary patch or file copy, if the main area alone is authorized but the root includes its dialog. Do the same for external, shared or unidentified dialogs, missing support, conflicting hand edits or instances that interfere with one another. Explain the smallest adjustment needed. Get approval before splitting a root or changing page-wide code. If the target dialog is open, wait for the user to finish, then recheck. Never force it closed or move it.
 
@@ -36,7 +36,7 @@ Switch languages with a duplicate name selected. Match `aria-activedescendant` t
 
 Add classes to the elements you already have. Preserve IDs, labels, handlers, routing, data sources and manual edits. Reuse any existing list and keep the app's query, sort order and selected ID intact. Remove only the layout rules the new classes replace.
 
-This Teal98 layout uses just `theme.css` and [tools.css](../assets/themes/teal98/tools.css). If adding a list or dialog, load `collections.css` next. The app handles search, refresh and the count. For a simple dropdown use a [native select](controls.md).
+This Teal98 layout uses just `theme.css` and [tools.css](../assets/themes/teal98/tools.css). For [CobaltXP](cobaltxp.md), use `.rui-theme-cobaltxp` and both XP sheets. Check older copies of [tools.css](../assets/themes/cobaltxp/tools.css) for `.rui-action-row` first. If adding a list or dialog, load `collections.css` next. The app handles search, refresh and the count. For a single-choice dropdown use a native `select.rui-select` and the same theme’s `forms.css`.
 
 ```html
 <section class="rui98 rui-panel">
@@ -53,7 +53,7 @@ This Teal98 layout uses just `theme.css` and [tools.css](../assets/themes/teal98
 </section>
 ```
 
-- If a language button sits beside the `h1`, put `rui-tool-title` on the enclosing `header`. When a dialog opens, apply `background: var(--rui-title-inactive-bg)` only to the title of the tool that opened it. Restore the background on close. Avoid page-wide dialog selectors.
+- If a language button sits beside the `h1`, put `rui-tool-title` on the enclosing `header`. In Teal98, when a dialog opens, apply `background: var(--rui-title-inactive-bg)` only to the title of the tool that opened it. Restore the background on close. Avoid page-wide dialog selectors.
 - Keep `role="search"` for searches. A row of ordinary buttons needs only `rui-action-row`. Let controls wrap in Tab order. Leave out `role="toolbar"` and arrow-key navigation.
 - Apply `rui-status-cell` to a text-only `span` or `output` directly inside the status bar. Keep buttons alongside the cells. Announce just the value that changes. The app controls how the input and count grow, whether buttons have equal widths and when to hide hints.
 
@@ -61,7 +61,7 @@ Try long English words and Chinese labels in a 320 px container. Check that text
 
 ## Connect a list to existing records
 
-Give the empty list container an accessible name. Keep a unique, nonempty string ID for each record across edits, filters and translations. Titles, URLs and row positions can change or repeat. Show a second line to distinguish similar items. Keep links and action buttons outside the listbox. In a Teal98 desktop window, create the list in `mount` and call `list.destroy()` on teardown.
+Give the empty list container an accessible name. Keep a unique, nonempty string ID for each record across edits, filters and translations. Titles, URLs and row positions can change or repeat. Show a second line to distinguish similar items. Keep links and action buttons outside the listbox. In a [desktop](desktop.md) window, create the list in `mount` and call `list.destroy()` on teardown.
 
 ```html
 <section class="rui98">

@@ -5,7 +5,7 @@ const {pathToFileURL} = require('node:url');
 const {engine,launch,viewport} = require('./browser.cjs');
 const assets = resolve(process.argv[2] || join(__dirname,'../skills/bevelbay'), 'assets');
 const url = path => pathToFileURL(join(assets,path)).href;
-const styles = ['theme','tools','collections','tree'].map(name=>'themes/teal98/'+name+'.css')
+const sheetsFor = theme => ['theme','tools','collections','tree'].map(name=>'themes/'+theme+'/'+name+'.css')
   .concat('examples/inbox.css','examples/inbox-art.css');
 const scripts = ['locales/language.js','components/list.js','components/tree.js',
   'examples/inbox-data.js','examples/inbox.js'];
@@ -93,19 +93,20 @@ async function heldEnter(app, target) {
   await trace.dispose();
 }
 
-async function openExample(page, locale) {
-  await page.goto(url('examples/inbox.html')+'?lang='+locale);
+async function openExample(page, locale, theme) {
+  const {entry,styles,exampleScripts} = theme;
+  await page.goto(url(entry)+'?lang='+locale);
   const sheets = await page.locator('link[rel=stylesheet]').evaluateAll(els=>els.map(el=>el.href));
   const files = await page.locator('script[src]').evaluateAll(els=>els.map(el=>el.src));
   assert.deepEqual(sheets,styles.map(url));
-  assert.deepEqual(files.sort(),scripts.map(url).sort());
+  assert.deepEqual(files.sort(),exampleScripts.map(url).sort());
   assert.equal(await page.locator('html').getAttribute('lang'),locale);
   await settle(page);
   return controls(page,'#inbox');
 }
 
-async function standalone(page) {
-  const app = await openExample(page,'en');
+async function standalone(page, locale, theme) {
+  const app = await openExample(page,'en',theme);
   const {root,list,tree,article,button,key} = app;
   await panes(app,true,true,true);
   for (const role of ['tree','listbox','article']) assert.equal(await root.getByRole(role,{name:/\S/}).count(),1);
@@ -163,8 +164,18 @@ async function standalone(page) {
   assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
 }
 
-async function phone(page, locale) {
-  const app = await openExample(page,locale);
+async function pointerToKeys(page, locale, theme) {
+  const {list,key} = await openExample(page,locale,theme);
+  await list.locator('[data-id="M-01"]').click();
+  await key('ArrowDown');
+  await selected(list,'M-02');
+  await focus(list);
+  assert.equal(await list.locator('[aria-selected=true]').evaluate(el=>getComputedStyle(el).outlineStyle),
+    'dotted','The selected message needs a focus ring after a click followed by an arrow key');
+}
+
+async function phone(page, locale, theme) {
+  const app = await openExample(page,locale,theme);
   const {root,list,article,button,key} = app;
   await panes(app,false,true,false);
   const small = await page.locator('button:visible,[role=option]:visible').evaluateAll(els=>
@@ -201,8 +212,8 @@ async function phone(page, locale) {
   await selected(list,'M-03');
 }
 
-async function host(page,locale='en',height=407) {
-  await page.setContent('<!doctype html><body class="rui98" style="margin:0">'+
+async function host(page,{rootClass,styles},locale='en',height=407) {
+  await page.setContent('<!doctype html><body class="'+rootClass+'" style="margin:0">'+
     '<input id="outside" aria-label="Search"><div id="a"></div><div id="b"></div>');
   for (const path of styles) await page.addStyleTag({path:join(assets,path)});
   for (const path of scripts) await page.addScriptTag({path:join(assets,path)});
@@ -225,8 +236,8 @@ async function resize(app,width) {
 }
 
 const scroll = el => el.evaluate(node=>node.scrollTop);
-async function changes(page) {
-  const app = await host(page);
+async function changes(page,locale,theme) {
+  const app = await host(page,theme);
   const {root,list,article,key,button} = app;
   await page.evaluate(()=>{
     const b = document.getElementById('b');
@@ -329,8 +340,8 @@ async function shortcuts(el,key) {
   await focus(el);
 }
 
-async function reflow(page,locale) {
-  const app = await host(page,locale,locale==='en'?407:230);
+async function reflow(page,locale,theme) {
+  const app = await host(page,theme,locale,locale==='en'?407:230);
   const {tree,list,article,key} = app;
   await list.focus();
   await key('End');
@@ -388,20 +399,20 @@ async function reflow(page,locale) {
   await focus(article);
 }
 
-async function run(browser,name,width,height,touch,test,locale) {
+async function run(browser,theme,name,width,height,touch,test,locale) {
   const page = await browser.newPage({...viewport(width,height,touch),locale:locale==='en'?'zh-CN':'en'});
   page.setDefaultTimeout(3500);
   const errors = [];
-  const allowed = [...styles,...scripts,'examples/inbox.html'].map(url);
+  const allowed = [...theme.styles,...theme.exampleScripts,theme.entry].map(url);
   page.on('pageerror',e=>errors.push(e.message));
   page.on('requestfailed',req=>errors.push(req.url()));
   page.on('request',req=>{ if (!allowed.includes(req.url().split('?')[0])) errors.push(req.url()); });
   try {
-    await test(page,locale);
+    await test(page,locale,theme);
     assert.deepEqual(errors,[]);
-    console.log(engine,name,'passed');
+    console.log(engine,theme.entry,name,'passed');
   } catch (error) {
-    console.error(engine,name,errors,error);
+    console.error(engine,theme.entry,name,errors,error);
     process.exitCode = 1;
   } finally { await page.close(); }
 }
@@ -409,11 +420,20 @@ async function run(browser,name,width,height,touch,test,locale) {
 (async()=>{
   const browser = await launch();
   try {
-    await run(browser,'inbox keyboard',1180,760,false,standalone,'en');
-    await run(browser,'inbox 320 touch',320,568,true,phone,'zh-CN');
-    await run(browser,'inbox 360 touch',360,640,true,phone,'en');
-    await run(browser,'inbox data and remount',1180,900,false,changes,'en');
-    await run(browser,'inbox reflow',1180,760,false,reflow,'en');
-    await run(browser,'inbox short reflow',1180,760,false,reflow,'zh-CN');
+    for (const theme of [
+      {entry:'examples/inbox.html',rootClass:'rui98',styles:sheetsFor('teal98'),exampleScripts:scripts},
+      {entry:'examples/inbox-xp.html',rootClass:'rui-theme-cobaltxp',styles:sheetsFor('cobaltxp'),
+        exampleScripts:[...scripts,'themes/cobaltxp/icons.js']}
+    ]) {
+      await run(browser,theme,'inbox keyboard',1180,760,false,standalone,'en');
+      if (theme.rootClass === 'rui-theme-cobaltxp') {
+        await run(browser,theme,'inbox pointer to keys',1180,760,false,pointerToKeys,'en');
+      }
+      await run(browser,theme,'inbox 320 touch',320,568,true,phone,'zh-CN');
+      await run(browser,theme,'inbox 360 touch',360,640,true,phone,'en');
+      await run(browser,theme,'inbox data and remount',1180,900,false,changes,'en');
+      await run(browser,theme,'inbox reflow',1180,760,false,reflow,'en');
+      await run(browser,theme,'inbox short reflow',1180,760,false,reflow,'zh-CN');
+    }
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

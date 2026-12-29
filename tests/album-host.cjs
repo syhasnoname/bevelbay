@@ -105,6 +105,9 @@ async function interaction(page, site, mode) {
   };
   await normalTabs();
   await get('#help').click();
+  // Keep the pointer off controls while keyboard focus scrolls the page.
+  // WebKit may otherwise update :hover between protected-state snapshots.
+  await page.mouse.move(1, 1);
   await get('#shared-note').fill('shared');
   await note.fill('  surf\n海湾手记  ');
   await note.evaluate(n => n.setSelectionRange(2,6,'backward'));
@@ -191,6 +194,7 @@ async function interaction(page, site, mode) {
   assert.equal(await get('#personal .photo-id').textContent(),'P-02');
   await get('#shared .viewer').press('ArrowLeft');
   assert.equal(await get('#shared-note').inputValue(),'shared');
+  await page.mouse.move(1, 1);
   await note.focus();
   await note.evaluate(n => n.setSelectionRange(1,4,'backward'));
   const after = await protectedState(page);

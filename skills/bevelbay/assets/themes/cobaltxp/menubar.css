@@ -1,0 +1,125 @@
+/* CobaltXP · Single-level menus. Load after theme.css. */
+.rui-theme-cobaltxp .rui-menubar {
+  container: rui-menubar / inline-size;
+  box-sizing: border-box;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  background: var(--rui-face);
+  color: var(--rui-text);
+}
+.rui-theme-cobaltxp .rui-menubar:where(:not([hidden])) { display: flex; }
+.rui-theme-cobaltxp .rui-menubar > .rui-menu-group {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+.rui-theme-cobaltxp .rui-menubar > .rui-menu-group > button,
+.rui-theme-cobaltxp .rui-menubar > .rui-menu-group > .rui-menu > button {
+  appearance: none;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: var(--rui-xp-menu-target, 26px);
+  margin: 0;
+  padding: 3px 9px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: var(--rui-text);
+  background: transparent;
+  font: 400 13px/18px var(--rui-font);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+  touch-action: manipulation;
+  cursor: default;
+}
+.rui-theme-cobaltxp .rui-menubar > .rui-menu-group > button {
+  min-width: var(--rui-xp-menu-target, 0px);
+  height: 100%;
+}
+@media (hover: hover) {
+  .rui-theme-cobaltxp .rui-menubar > .rui-menu-group > button:enabled:hover {
+    background: #cfe0f7;
+    border-color: #6c94c3;
+  }
+}
+.rui-theme-cobaltxp .rui-menubar > .rui-menu-group > button:enabled:is(:active, [aria-expanded="true"]) {
+  background: var(--rui-selection);
+  border-color: #184e98;
+  color: white;
+}
+
+/* menubar.js positions the popup inside the visible part of the host. */
+.rui-theme-cobaltxp .rui-menubar > .rui-menu-group > .rui-menu {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  left: 0;
+  box-sizing: border-box;
+  width: 182px;
+  max-width: 100cqi;
+  max-height: calc(100vh - 8px);
+  overflow: auto;
+  padding: 2px;
+  scroll-padding: 2px;
+  border: 1px solid #53759d;
+  background: linear-gradient(to right, #f8f7ef, #e7e4d5 23px, #d5d1c2 23px 24px, white 24px);
+  box-shadow: 2px 3px 4px #172e544d;
+}
+.rui-theme-cobaltxp .rui-menubar > .rui-menu-group > .rui-menu > button {
+  width: 100%;
+  text-align: start;
+  padding-inline: 28px 8px;
+}
+/* Pointer entry and keyboard focus can be on different rows. Highlight one. */
+.rui-theme-cobaltxp .rui-menubar .rui-menu > button:focus-visible,
+.rui-theme-cobaltxp .rui-menubar .rui-menu:where(:not(:hover)) > button:focus,
+.rui-theme-cobaltxp .rui-menubar .rui-menu:where(:not(:has(> button:focus-visible))) > button:hover {
+  background: var(--rui-selection);
+  color: white;
+}
+.rui-theme-cobaltxp .rui-menubar > .rui-menu-group > button:disabled,
+.rui-theme-cobaltxp .rui-menubar .rui-menu > button:is(:disabled, [aria-disabled="true"]) {
+  background: transparent;
+  color: var(--rui-disabled-text);
+  opacity: 1;
+}
+.rui-theme-cobaltxp .rui-menubar .rui-menu > button[aria-disabled="true"]:focus-visible,
+.rui-theme-cobaltxp .rui-menubar .rui-menu:where(:not(:hover)) > button[aria-disabled="true"]:focus {
+  background: #e6ebf2;
+  border-color: #91a0b2;
+}
+.rui-theme-cobaltxp .rui-menubar > .rui-menu-group > button:focus-visible,
+.rui-theme-cobaltxp .rui-menubar .rui-menu > button:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: -3px;
+}
+@media (pointer: coarse), (max-width: 480px) {
+  .rui-theme-cobaltxp .rui-menubar { --rui-xp-menu-target: 44px; }
+}
+@container rui-menubar (max-width: 480px) {
+  .rui-theme-cobaltxp .rui-menubar > .rui-menu-group { --rui-xp-menu-target: 44px; }
+}
+@media (forced-colors: active) {
+  .rui-theme-cobaltxp .rui-menubar > .rui-menu-group > .rui-menu {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .rui-theme-cobaltxp .rui-menubar > .rui-menu-group > button:enabled[aria-expanded="true"],
+  .rui-theme-cobaltxp .rui-menubar .rui-menu > button:focus:enabled:not([aria-disabled="true"]) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: HighlightText;
+  }
+  .rui-theme-cobaltxp .rui-menubar > .rui-menu-group > button:disabled,
+  .rui-theme-cobaltxp .rui-menubar .rui-menu > button:is(:disabled, [aria-disabled="true"]) {
+    color: GrayText;
+  }
+  .rui-theme-cobaltxp .rui-menubar > .rui-menu-group > button:focus-visible,
+  .rui-theme-cobaltxp .rui-menubar .rui-menu > button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+}

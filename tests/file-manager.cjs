@@ -4,9 +4,10 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { engine, launch, viewport } = require('./browser.cjs');
 const root = path.resolve(process.argv[2] || 'skills/bevelbay');
-const entry = pathToFileURL(root.endsWith('.html') ? root : path.join(root, 'assets/examples/files.html'));
+const entries = root.endsWith('.html') ? [root] : ['files.html', 'files-xp.html'].map(
+  file => path.join(root, 'assets/examples', file));
 
-async function check(browser, width, height, locale, touch) {
+async function check(browser, file, width, height, locale, touch) {
   const page = await browser.newPage(viewport(width, height, touch));
   page.setDefaultTimeout(4000);
   const errors = [];
@@ -34,10 +35,18 @@ async function check(browser, width, height, locale, touch) {
       el.toDataURL() === window.BevelBay.createAlbumScene(2).toDataURL()));
   }
   try {
-    await page.goto(entry.href + '?lang=' + locale);
+    await page.goto(pathToFileURL(file).href + '?lang=' + locale);
     await list.waitFor();
     assert.deepEqual(errors, []);
     assert.equal(await selected(), 'P-01');
+    if (!touch && path.basename(file) === 'files-xp.html') {
+      await act(list.locator('[data-id="P-01"]'));
+      await page.keyboard.press('ArrowDown');
+      assert.equal(await selected(), 'P-02');
+      assert(await list.evaluate(el => el === document.activeElement &&
+        getComputedStyle(el.querySelector('[aria-selected=true]')).outlineStyle === 'dotted'),
+        'The selected file needs a focus ring after a click followed by an arrow key');
+    }
     await act(list.locator('[data-id="P-03"]'));
     await act(fileMenu);
     await act(menuOpen);
@@ -81,7 +90,7 @@ async function check(browser, width, height, locale, touch) {
     assert.equal(await selected(), 'T-04');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     assert.deepEqual(errors, []);
-    console.log('PASS File Manager', engine, width, locale, touch ? 'touch' : 'mouse');
+    console.log('PASS', path.basename(file), engine, width, locale, touch ? 'touch' : 'mouse');
   } finally {
     await page.close();
   }
@@ -90,10 +99,12 @@ async function check(browser, width, height, locale, touch) {
 (async () => {
   const browser = await launch();
   try {
-    await check(browser, 1280, 800, 'en', false);
-    await check(browser, 768, 720, 'zh-CN', false);
-    await check(browser, 360, 740, 'zh-CN', true);
-    await check(browser, 320, 568, 'en', true);
+    for (const file of entries) {
+      await check(browser, file, 1280, 800, 'en', false);
+      await check(browser, file, 768, 720, 'zh-CN', false);
+      await check(browser, file, 360, 740, 'zh-CN', true);
+      await check(browser, file, 320, 568, 'en', true);
+    }
   } finally {
     await browser.close();
   }

@@ -36,6 +36,7 @@
   });
 
   const form = document.getElementById('album-preferences');
+  const theme = form.closest('.rui-theme-cobaltxp') ? 'CobaltXP' : 'Teal98';
   const { automatic, seconds, order } = form.elements;
   const strip = form.querySelector('.preferences-photos');
   const photos = [...strip.children];
@@ -120,7 +121,7 @@
 
   BevelBay.bindLanguage(document.querySelector('.rui-language'), locale => {
     text = messages[locale];
-    document.title = text.title + ' · BevelBay Teal98';
+    document.title = text.title + ' · BevelBay ' + theme;
     for (const node of document.querySelectorAll('.preferences-demo [data-copy]')) {
       node.textContent = text[node.dataset.copy];
     }

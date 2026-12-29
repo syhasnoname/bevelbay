@@ -93,6 +93,12 @@ def public_rows(doc, assets, providers):
             uses = set(re.findall(MEMBER, assets[script])) - {api}
             require(uses <= providers.keys(), f'{script}: missing providers {sorted(uses - providers.keys())}')
             dependencies = {providers[k] for k in uses if not providers[k].startswith('locales/')}
+            if api == 'createDesktop':
+                # The default provider is Teal98. XP supplies a separate callback.
+                require('icon' in uses and 'iconProvider' in assets[script],
+                        f'{script}: desktop requires its icon provider')
+                dependencies.remove(providers['icon'])
+                dependencies.add('icons.js')
             require(scripts and scripts[-1] == script and set(scripts[:-1]) == dependencies,
                     f'{need}: required scripts before {script}: {sorted(dependencies)}')
             if api.startswith('create'):
@@ -118,7 +124,9 @@ def public_rows(doc, assets, providers):
             if '/' not in path:
                 path = local(base, path)
             require(matches == {path}, f'{need}: {root} expected {path}, found {sorted(matches)}')
-            rules.setdefault(root, []).append((classes, api, path, scripts, example))
+            sources = [local(base, p) if p == 'icons.js' else p for p in scripts]
+            require(set(sources) <= assets.keys(), f'{need}: missing theme scripts')
+            rules.setdefault(root, []).append((classes, api, path, sources, example))
 
     expected = {k for k, p in providers.items() if p.startswith('components/')}
     require(expected <= entries, f'Missing component APIs: {sorted(expected - entries)}')
@@ -129,10 +137,10 @@ def public_rows(doc, assets, providers):
             require(not missing, f'{path}: unlisted controls {sorted(missing)}')
     covered = {path for group in rules.values() for _, _, path, _, _ in group}
     require(covered == sheets.keys(), f'Unlisted CSS: {sorted(sheets.keys() - covered)}')
-    # A taskbar toggle or an XP toolbar state does not supply a plain XP toggle.
+    # A toolbar alone cannot supply a state for an ordinary toggle.
     pressed = '.rui-btn[aria-pressed="true"]'
     teal, xp = themes['Teal98'][1], themes['CobaltXP'][1]
-    require(pressed in sheets[teal] and pressed not in sheets[xp]
+    require(pressed in sheets[teal] and pressed in sheets[xp]
             and '.rui-toolbar > button' + pressed in sheets[local(xp, 'toolbar.css')],
             'Recheck ordinary vs toolbar pressed states')
     return rules
@@ -173,10 +181,20 @@ def check_example(name, assets, providers, rules):
             app = p.startswith('examples/')
     source = '\n'.join([html] + [assets[p] for p in page.scripts if p.startswith('examples/')])
     used = set(re.findall(MEMBER, source))
-    for key in used:
-        require(providers.get(key) in page.scripts, f'{name}: missing provider for {key}')
     roots = page.classes.intersection(rules)
     require(len(roots) == 1, f'{name}: expected one initial theme')
+    # App templates can introduce components not present in the initial HTML.
+    for names in re.findall(r'\bclass="([^"]+)"', source):
+        page.classes.update('.' + x for x in names.split() if x.startswith('rui-'))
+    if ('createDesktop' in used or 'mountFiles' in used) and '.rui-theme-cobaltxp' in roots:
+        require(re.search(r'\biconProvider:\s*(ui|BevelBay)\.xpIcon\b', source),
+                f'{name}: pass the XP icon provider to the desktop or file manager')
+    # Shared example code can select one icon provider at mount time. A lone
+    # icon reference (including the older XP bookmark example) is still exact.
+    if {'icon', 'xpIcon'} <= used:
+        used.remove('icon' if '.rui-theme-cobaltxp' in page.classes else 'xpIcon')
+    for key in used:
+        require(providers.get(key) in page.scripts, f'{name}: missing provider for {key}')
     # The paired form also activates a second, preloaded root via classList.replace.
     roots.update('.' + k for k in re.findall(r"const rootClass = '([\w-]+)'", source))
     require(roots <= rules.keys(), f'{name}: unknown theme')

@@ -5,7 +5,6 @@ const { pathToFileURL } = require('node:url');
 const { engine, launch, viewport } = require('./browser.cjs');
 
 const root = path.resolve(process.argv[2] || path.join(__dirname, '../skills/bevelbay'));
-const entry = pathToFileURL(path.join(root, 'assets/examples/index.html')).href;
 const button = (scope, name) => scope.getByRole('button', { name });
 
 async function checkLayout(page) {
@@ -47,7 +46,9 @@ async function checkLongTitle(bar) {
   assert(result, 'Long title should truncate on one line before window controls');
 }
 
-async function run(browser, width, height, touch = false) {
+async function run(browser, theme, width, height, touch = false) {
+  const file = theme === 'CobaltXP' ? 'index-xp.html' : 'index.html';
+  const entry = pathToFileURL(path.join(root, 'assets/examples', file)).href;
   const page = await browser.newPage(viewport(width, height, touch));
   page.setDefaultTimeout(3500);
   const errors = [];
@@ -68,7 +69,7 @@ async function run(browser, width, height, touch = false) {
   };
   await page.goto(entry + '?lang=zh-CN');
   assert.deepEqual(errors, []);
-  assert.match(await page.title(), /BevelBay.*Teal98/);
+  assert.match(await page.title(), new RegExp('BevelBay.*' + theme));
   await album.waitFor();
   if (!touch) await app('about').waitFor();
   await checkLayout(page);
@@ -137,17 +138,19 @@ async function run(browser, width, height, touch = false) {
   await checkScene(2);
   assert.deepEqual(errors, []);
   await page.close();
-  console.log('PASS starter desktop', width, height, touch ? 'touch' : 'mouse + keyboard');
+  console.log('PASS starter desktop', theme, width, height, touch ? 'touch' : 'mouse + keyboard');
 }
 
 (async () => {
   const browser = await launch();
   try {
     console.log(engine, browser.version());
-    await run(browser, 1280, 800);
-    await run(browser, 768, 1024);
-    await run(browser, 360, 740, true);
-    await run(browser, 320, 568, true);
+    for (const theme of ['Teal98', 'CobaltXP']) {
+      await run(browser, theme, 1280, 800);
+      await run(browser, theme, 768, 1024);
+      await run(browser, theme, 360, 740, true);
+      await run(browser, theme, 320, 568, true);
+    }
   } finally {
     await browser.close();
   }

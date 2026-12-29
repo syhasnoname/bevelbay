@@ -6,7 +6,7 @@ body.bb-inbox-page {
   margin: 0;
   height: 100%;
   min-height: 236px;
-  background: var(--rui-desk);
+  background: var(--rui-desk, #3979bd);
 }
 .bb-inbox-page .bb-inbox-window {
   display: grid;
@@ -22,7 +22,7 @@ body.bb-inbox-page {
 .bb-inbox-page #language { min-width: 36px; padding-block: 3px; }
 .bb-inbox-page #inbox { min-width: 0; min-height: 0; }
 
-.rui98 .bb-inbox {
+:is(.rui98, .rui-theme-cobaltxp) .bb-inbox {
   container: bb-inbox / size;
   width: 100%;
   height: 100%;
@@ -47,16 +47,16 @@ body.bb-inbox-page {
   --columns: min(44cqw, clamp(256px, 35cqw, 320px)) minmax(0, 1fr);
 }
 .bb-inbox .rui-action-row { padding: 6px 4px 5px; }
-.bb-inbox [data-action] { min-width: 78px; min-height: 30px; }
-.bb-inbox [data-action="folders"] { min-width: 92px; }
-.bb-inbox [data-action="read"] { min-width: 84px; }
+.bb-inbox button[data-action] { min-width: 78px; min-height: 30px; }
+.bb-inbox button[data-action="folders"] { min-width: 92px; }
+.bb-inbox button[data-action="read"] { min-width: 84px; }
 .bb-inbox [data-action="prev"] { position: relative; margin-left: 12px; }
 .bb-inbox [data-action="prev"]::before {
   content: "";
   position: absolute;
   inset: 3px auto 3px -10px;
-  border-left: 1px solid var(--rui-shadow);
-  border-right: 1px solid var(--rui-white);
+  border-left: 1px solid var(--rui-shadow, #b6b29e);
+  border-right: 1px solid var(--rui-white, white);
 }
 .bb-inbox [data-action="folders"]::before {
   content: "";
@@ -139,11 +139,11 @@ body.bb-inbox-page {
   font: 15px/1.5 var(--rui-font);
 }
 /* Keep the desktop's returned-focus indicator off the scrolling text. */
-.rui98 .bb-inbox :is(.rui-tree, .rui-list).rui-focus-returned:focus {
+:is(.rui98, .rui-theme-cobaltxp) .bb-inbox :is(.rui-tree, .rui-list).rui-focus-returned:focus {
   outline: 1px solid var(--rui-selection);
   outline-offset: -2px;
 }
-.bb-inbox article:focus-visible, .rui98 .bb-inbox article.rui-focus-returned:focus {
+.bb-inbox article:focus-visible, :is(.rui98, .rui-theme-cobaltxp) .bb-inbox article.rui-focus-returned:focus {
   outline: 1px dotted var(--rui-selection);
   outline-offset: 0;
 }
@@ -170,6 +170,42 @@ body.bb-inbox-page {
 .bb-inbox[data-columns="1"] .rui-statusbar { grid-template-columns: 1.2fr 1fr; gap: 4px; }
 .bb-inbox[data-columns="1"] .bb-info { gap: 3px; }
 
+/* The stand-alone XP panel shares the blue rim of the desktop window. */
+.rui-theme-cobaltxp.bb-inbox-page .bb-inbox-window {
+  border: 0;
+  background: var(--rui-face);
+  box-shadow: inset 0 0 0 1px #003eb6, inset 0 0 0 3px #126bfc,
+    inset 0 0 0 4px #003eb6, 2px 3px 5px #00245a40;
+}
+.rui-theme-cobaltxp.bb-inbox-page .rui-tool-title {
+  margin: -4px -4px 0;
+  padding: 5px 6px 3px 8px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(#1269ed, #3998ff 9%, #0873fb 17%, #0057d9 44%, #0060e5 78%, #0047bf);
+  box-shadow: inset 0 2px 1px #7fc2ff, inset 2px 0 1px #ffffff45, inset -2px 0 1px #062b8b40;
+}
+.rui-theme-cobaltxp.bb-inbox-page h1 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.rui-theme-cobaltxp.bb-inbox-page h1 svg { flex: none; }
+.rui-theme-cobaltxp .bb-inbox [data-action]:where(:not([hidden])) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.rui-theme-cobaltxp .bb-inbox [data-action="folders"]::before {
+  border-color: #995109;
+  border-radius: 2px;
+  background: linear-gradient(#fff8c6, #ffe57c 28%, #ffc438 75%, #f69918);
+  box-shadow: -4px -3px 0 -2px #ffda58, -4px -3px 0 -1px #995109;
+}
+.rui-theme-cobaltxp .bb-inbox h2 { color: #003c87; }
+.rui-theme-cobaltxp .bb-inbox .rui-status-cell { padding-inline: 5px; }
+
 /* In a tall desktop frame the grip shares the last status cell. */
 @container rui-frame (min-height: 302px) {
   .rui-window.is-resizable > .rui-content:has(> .bb-inbox) { --rui-resize-gutter: 0px; }
@@ -184,11 +220,11 @@ body.bb-inbox-page {
 
 @media (pointer: coarse), (max-width: 480px) {
   .bb-inbox-page #language { min-width: 44px; min-height: 44px; }
-  .bb-inbox [data-action] { min-height: 44px; }
+  .bb-inbox button[data-action] { min-height: 44px; }
   .bb-inbox .rui-list > .rui-option { min-height: 54px; }
 }
 @container bb-inbox (max-width: 480px) {
-  .bb-inbox [data-action] { min-width: min(104px, 45%); min-height: 44px; }
+  .bb-inbox button[data-action] { min-width: min(104px, 45%); min-height: 44px; }
   .bb-inbox .bb-inbox-panes { margin-top: 2px; }
   .bb-inbox .rui-list > .rui-option { min-height: 54px; }
   .bb-inbox h2 { justify-content: space-between; }
@@ -207,7 +243,9 @@ body.bb-inbox-page {
   .rui-window.is-resizable .bb-inbox article.rui-well { padding-block: 7px; }
 }
 @media (forced-colors: active) {
-  .bb-inbox article:focus-visible, .rui98 .bb-inbox article.rui-focus-returned:focus {
+  .rui-theme-cobaltxp.bb-inbox-page .bb-inbox-window { outline: 1px solid CanvasText; }
+  .rui-theme-cobaltxp.bb-inbox-page .rui-tool-title { background: Canvas; }
+  .bb-inbox article:focus-visible, :is(.rui98, .rui-theme-cobaltxp) .bb-inbox article.rui-focus-returned:focus {
     outline: 2px solid Highlight;
   }
   .bb-inbox [data-action]::before { display: none; }

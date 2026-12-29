@@ -8,9 +8,11 @@
 
 ## 独立页面
 
-在本地打开 [examples/files.html](../assets/examples/files.html) 即可试用双语版。它额外加载 [locales/language.js](../assets/locales/language.js) 处理页面语言切换。保留挂载点外的标题栏。
+离线打开 [Teal98](../assets/examples/files.html) 或 [CobaltXP](../assets/examples/files-xp.html)。两页均放在 `assets/examples/` 下，保留相对路径，无需桌面文件。使用 [language.js](../assets/locales/language.js) 切换页面语言，标题栏留在挂载点外。
 
-单语版可把下面的页面保存在 `assets/` 副本中。按相对目录复制引用的资源，保留 [MIT 许可和署名](../LICENSE)。样式和普通脚本按下列顺序各加载一次。在 `.rui98` 内为每个实例准备独立的容器，设置宽高。
+单语版可把下面的页面保存在 `assets/` 副本中。按相对目录复制引用的资源，保留 [MIT 许可和署名](../LICENSE)。样式和普通脚本按下列顺序各加载一次。下例用 Teal98，在 `.rui98` 内为每个实例准备独立的容器，设置宽高。
+
+**改用 XP 时**，把下文所有 `themes/teal98/` 路径换成 `themes/cobaltxp/`，包括 `icons.js`。将 `rui98` 换为 `rui-theme-cobaltxp`，首次调用 `mountFiles` 时在 `locale` 旁加上 `iconProvider: BevelBay.xpIcon,`。先确认函数存在，缺省时用的是 Teal98 的 `BevelBay.icon`。旧版 `files.css` 可能没有 XP 规则，`files.js` 也可能不支持这个选项。动手前核对实际副本，获准后再升级。
 
 ```html
 <!doctype html>
@@ -51,14 +53,16 @@ const manager = BevelBay.mountFiles(document.querySelector('#files'), {
 
 ## 接入已有桌面
 
-沿用[原桌面](desktop.zh-CN.md)及其主题、图标和桌面资源。按上例中的相对顺序补齐缺少的资源。相册已加载 `scenes.js` 时直接复用。确认 `files` 这个 ID 尚未占用后，在原有的[应用注册](extend.zh-CN.md)位置注册一次。第二行会立即打开窗口，可按需省略。
+[XP 桌面](../assets/examples/index-xp.html)已将 `BevelBay.fileManager` 传给 `createHome`。已注册 `files` 时，只需调用 `desk.open('files')`。`files-data.js` 中的 `fileManager` 会把 `iconProvider: desk.icon` 传给 `mountFiles`。自定义注册时保留该选项，旧项目也要核对这段代码。
+
+新增注册时沿用[原桌面](desktop.zh-CN.md)及其主题、图标和桌面资源。按上例中的相对顺序补齐缺少的资源。相册已加载 `scenes.js` 时直接复用。确认 `files` 这个 ID 尚未占用后，在原有的[应用注册](extend.zh-CN.md)位置注册一次。第二行会立即打开窗口，可按需省略。
 
 ```js
 desk.register(BevelBay.fileManager);
 desk.open('files');
 ```
 
-如果宿主已把 `BevelBay.fileManager` 作为额外应用传给 `createHome`，直接用 `desk.open('files')` 打开，跳过注册。桌面适配器把内容挂载到窗口内，沿用已有标题栏和语言切换。关闭或最小化窗口会保留实例。需要自定义数据或回调时，在宿主注册处参考[注册对象](../assets/examples/files-data.js)调整 `mount(container, desk)`，返回挂载得到的实例，让桌面转发各项生命周期调用。
+桌面适配器把内容挂载到窗口内，沿用已有标题栏和语言切换。关闭或最小化窗口会保留实例。需要自定义数据或回调时，在宿主注册处参考[注册对象](../assets/examples/files-data.js)调整 `mount(container, desk)`，返回挂载得到的实例，让桌面转发各项生命周期调用。
 
 ## 原地更新
 

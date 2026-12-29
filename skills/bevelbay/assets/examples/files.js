@@ -59,7 +59,8 @@
 
   ui.mountFiles = function mountFiles(root, options = {}) {
     if (instances.has(root)) return instances.get(root);
-    const {data = ui.fileSample(), currentId = 'summer', onOpen} = options;
+    const {data = ui.fileSample(), currentId = 'summer', onOpen, iconProvider = ui.icon} = options;
+    if (typeof iconProvider !== 'function') throw new TypeError('Load icons or pass an iconProvider function');
     let model = prepare(data);
     let folder = model.folders.get(currentId) || model.first;
     let locale = options.locale === 'zh-CN' ? 'zh-CN' : 'en';
@@ -144,7 +145,7 @@
       nodes: labels(model), currentId: folder?.id ?? null, onActivate: enter
     });
     root.append(app);
-    toggle.prepend(ui.icon('folder', 16));
+    toggle.prepend(iconProvider('folder', 16));
     const list = ui.createList(listRoot, {
       emptyText: () => folder ? t.empty : t.noFolder,
       onChange() {

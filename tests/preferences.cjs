@@ -6,12 +6,20 @@ const { engine, launch, viewport } = require('./browser.cjs');
 
 const root = path.resolve(process.argv[2] || path.join(__dirname, '../skills/bevelbay'));
 const asset = file => pathToFileURL(path.join(root, 'assets', file)).href;
-const entry = asset('examples/preferences.html');
-const allowed = new Set([entry, asset('examples/preferences.css'), asset('examples/preferences.js'),
-  asset('themes/teal98/theme.css'), asset('themes/teal98/forms.css'), asset('locales/language.js'),
-  entry + '?lang=en', entry + '?lang=zh-CN']);
-
-async function open(browser, width, height, touch, locale) {
+async function open(browser, theme, width, height, touch, locale) {
+  const xp = theme === 'CobaltXP';
+  const name = xp ? 'preferences-xp' : 'preferences';
+  const entry = asset('examples/' + name + '.html');
+  const base = 'themes/' + theme.toLowerCase() + '/';
+  const sheets = [base + 'theme.css', base + 'forms.css'];
+  const scripts = ['locales/language.js', 'examples/preferences.js'];
+  if (xp) {
+    sheets.push(base + 'tools.css');
+    scripts.push('examples/album-meadow.js');
+  }
+  sheets.push('examples/' + name + '.css');
+  const allowed = new Set([entry, ...sheets.map(asset), ...scripts.map(asset),
+    entry + '?lang=en', entry + '?lang=zh-CN']);
   const page = await browser.newPage({...viewport(width, height, touch), locale});
   page.setDefaultTimeout(3500);
   const errors = [];
@@ -20,6 +28,14 @@ async function open(browser, width, height, touch, locale) {
   page.on('request', req => { if (!allowed.has(req.url())) errors.push(req.url()); });
   await page.clock.install({ time: new Date('2025-01-01T00:00:00Z') });
   await page.goto(entry);
+  assert.deepEqual(await page.evaluate(() => [...document.styleSheets].map(s => s.href)), sheets.map(asset));
+  assert.deepEqual(await page.evaluate(() => [...document.scripts].map(s => s.src).sort()), scripts.map(asset).sort());
+  const selector = xp ? '.rui-theme-cobaltxp' : '.rui98';
+  if (xp) {
+    assert.equal(await page.locator('.rui98').count(), 0);
+    assert.equal(await page.locator('footer.rui-action-row button.rui-btn').count(), 2);
+  }
+  assert(await page.locator('#album-preferences').evaluate((f, root) => !!f.closest(root), selector));
   assert.deepEqual(errors, []);
   await page.clock.pauseAt(new Date('2025-01-01T00:01:00Z'));
 
@@ -45,12 +61,12 @@ async function open(browser, width, height, touch, locale) {
       ? 'Photo ' + number + ', ' + current : '第 ' + number + ' 张，' + current);
     assert(await page.getByText(number + ' / 3', { exact: true }).isVisible());
   }
-  return {page, errors, press, button, status, checkLayout, checkPreview};
+  return {entry, page, errors, press, button, status, checkLayout, checkPreview};
 }
 
-async function run(browser, width, height, touch = false) {
-  const {page, errors, press, button, status, checkLayout, checkPreview} =
-    await open(browser, width, height, touch, 'zh-CN');
+async function run(browser, theme, width, height, touch = false) {
+  const {entry, page, errors, press, button, status, checkLayout, checkPreview} =
+    await open(browser, theme, width, height, touch, 'zh-CN');
   const automatic = page.getByRole('checkbox', { name: '自动放映' });
   const seconds = page.getByRole('combobox', { name: '间隔' });
   const order = name => page.getByRole('radio', { name });
@@ -132,15 +148,16 @@ async function run(browser, width, height, touch = false) {
   }
   assert.deepEqual(errors, []);
   await page.close();
-  console.log('PASS preferences zh-CN', width, height, touch ? 'touch' : 'mouse + keyboard');
+  console.log('PASS', theme, 'preferences zh-CN', width, height, touch ? 'touch' : 'mouse + keyboard');
 }
 
-async function runBilingual(browser, width, height, touch = false) {
-  const {page, errors, press, button, status, checkLayout, checkPreview} =
-    await open(browser, width, height, touch, 'en-US');
+async function runBilingual(browser, theme, width, height, touch = false) {
+  const {entry, page, errors, press, button, status, checkLayout, checkPreview} =
+    await open(browser, theme, width, height, touch, 'en-US');
   const language = page.locator('button.rui-language');
   if (touch) {
-    const size = await language.boundingBox();
+    // Firefox can lose a fraction of a pixel when Playwright subtracts the two edges.
+    const size = await language.evaluate(el => el.getBoundingClientRect().toJSON());
     assert(size.width >= 44 && size.height >= 44, 'Language switch should be easy to tap');
   }
   const tips = page.locator('#preferences-tips');
@@ -153,7 +170,7 @@ async function runBilingual(browser, width, height, touch = false) {
   async function checkLanguage(lang) {
     const en = lang === 'en';
     assert.equal(await page.locator('html').getAttribute('lang'), lang);
-    assert.equal(await page.title(), (en ? 'Album Settings' : '相册设置') + ' · BevelBay Teal98');
+    assert.equal(await page.title(), (en ? 'Album Settings' : '相册设置') + ' · BevelBay ' + theme);
     assert.equal(await page.locator('h1').innerText(), en ? 'Summer Album' : '夏日相册');
     assert(await page.getByRole('checkbox', {name: en ? 'Autoplay' : '自动放映'}).isVisible());
     assert(await page.getByRole('combobox', {name: en ? 'Interval' : '间隔'}).isVisible());
@@ -232,16 +249,18 @@ async function runBilingual(browser, width, height, touch = false) {
   }
   assert.deepEqual(errors, []);
   await page.close();
-  console.log('PASS preferences en + language switching', width, height);
+  console.log('PASS', theme, 'preferences en + language switching', width, height);
 }
 
 (async () => {
   const browser = await launch();
   try {
     console.log(engine, browser.version());
-    for (const [width, height, touch] of [[1280, 800, false], [360, 740, true], [320, 568, true]]) {
-      await run(browser, width, height, touch);
-      await runBilingual(browser, width, height, touch);
+    for (const theme of ['Teal98', 'CobaltXP']) {
+      for (const [width, height, touch] of [[1280, 800, false], [360, 740, true], [320, 568, true]]) {
+        await run(browser, theme, width, height, touch);
+        await runBilingual(browser, theme, width, height, touch);
+      }
     }
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

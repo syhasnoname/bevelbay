@@ -8,13 +8,17 @@ For styling alone, keep ordinary buttons individually tabbable. Add a toolbar on
 
 | Interaction | Files |
 | --- | --- |
-| Ordinary buttons | Keep the host layout. Teal98's [`rui-action-row`](collections.md) layout adds `tools.css` |
-| Choose one value | [Native `select`](controls.md). Teal98 styles it with `forms.css` |
-| Single-level menu bar | Teal98 base styles plus [menubar.css](../assets/themes/teal98/menubar.css) and [menubar.js](../assets/components/menubar.js) |
+| Ordinary buttons | Keep the host layout. For the optional [`rui-action-row`](collections.md) layout, add the chosen theme’s `tools.css` |
+| Choose one value | Native single-line `select.rui-select` with `forms.css` from [Teal98](controls.md) or [CobaltXP](cobaltxp.md) |
+| Single-level menu bar | Load `theme.css` then `menubar.css` from [Teal98](../assets/themes/teal98/menubar.css) or [CobaltXP](../assets/themes/cobaltxp/menubar.css), plus [menubar.js](../assets/components/menubar.js) |
 | [Teal98 toolbar](../assets/examples/toolbar.html) inside `.rui98` | [theme.css](../assets/themes/teal98/theme.css) → [toolbar.css](../assets/themes/teal98/toolbar.css) and [toolbar.js](../assets/components/toolbar.js) |
 | [CobaltXP toolbar](../assets/examples/toolbar-xp.html) inside `.rui-theme-cobaltxp` | [theme.css](../assets/themes/cobaltxp/theme.css) → [toolbar.css](../assets/themes/cobaltxp/toolbar.css) and the same `toolbar.js` |
 
-Reuse files by full path. Load component styles after the matching base theme and before app styles. Load each script once per page. Mount when the markup and script are ready. If an older package lacks XP toolbar styles, leave the page intact and report the gap. Avoid mixing themes. Each bar works alone without a desktop, icons or a list.
+Reuse files by full path. Load component styles after the matching base theme and before app styles. Load each script once per page. Mount when the markup and script are ready. If an older package lacks the required XP style rules, leave the page intact and report the gap. Avoid mixing themes. Each bar works alone without a desktop, icons, a tree or a list.
+
+**Bay Journal** combines both bars with a [tree](tree.md). Open [Teal98](../assets/examples/navigation.html) or [CobaltXP](../assets/examples/navigation-xp.html) offline. Browse with the arrow keys, press Enter to open a stop, then use the toolbar to mark it as a favorite. Switch languages and remove it from the Favorites menu. Both bars use the same command ID.
+
+The pages share [layout](../assets/examples/navigation.css) and [app logic](../assets/examples/navigation.js). The demo also uses `tools.css`, theme icons, [language helper](../assets/locales/language.js) and [scenes](../assets/examples/scenes.js). Skip these extras for the controls alone.
 
 ## Standalone toolbar
 
@@ -71,7 +75,7 @@ Choose **Favorite** on B, advance to C and return. B should still be marked. The
 
 ## Bay Album
 
-For thumbnails, reordering and notes, open [Teal98](../assets/examples/bay-album.html) or [CobaltXP](../assets/examples/bay-album-xp.html) offline. Append `?lang=en` or `?lang=zh-CN` to set the initial language. Each page starts fresh on reload. For just the three commands, use the toolbar above. For a slideshow window, use the [Teal98 desktop](../assets/examples/index.html). For preferences, see the [settings forms](../assets/examples/album-pair.html).
+For thumbnails, reordering and notes, open [Teal98](../assets/examples/bay-album.html) or [CobaltXP](../assets/examples/bay-album-xp.html) offline. Append `?lang=en` or `?lang=zh-CN` to set the initial language. Each page starts fresh on reload. For just the three commands, use the toolbar above. For a slideshow window, open the [Teal98](../assets/examples/index.html) or [XP desktop](../assets/examples/index-xp.html). For preferences, see the [settings forms](../assets/examples/album-pair.html).
 
 Copy one entry with its relative paths intact. Keep that theme's `theme.css`, `tools.css` and `toolbar.css`, then [bay-album.css](../assets/examples/bay-album.css). Both entries load [language.js](../assets/locales/language.js), [toolbar.js](../assets/components/toolbar.js) and [scenes.js](../assets/examples/scenes.js) before [bay-album.js](../assets/examples/bay-album.js). Check for the album files in older packages.
 
@@ -81,7 +85,7 @@ Copy one entry with its relative paths intact. Keep that theme's `theme.css`, `t
 
 ## Share a command across two bars
 
-This Teal98 page also runs from `assets/`. For just one bar, omit the other bar's stylesheet, entire outer `div` and script tag with `src`. The same app code works in all three cases.
+This Teal98 page also runs from `assets/`. For XP, change the stylesheet directory to `themes/cobaltxp/` throughout and replace `rui98` on `main` with `rui-theme-cobaltxp`. For just one bar, omit the other bar's stylesheet, entire outer `div` and script tag with `src`. The same app code works in all three cases.
 
 ```html
 <!doctype html>

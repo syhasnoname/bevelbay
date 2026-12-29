@@ -1,12 +1,12 @@
 # Bay Mail
 
-[简体中文](inbox.zh-CN.md) · [Open the standalone inbox](../assets/examples/inbox.html)
+[简体中文](inbox.zh-CN.md) · [Teal98](../assets/examples/inbox.html) · [CobaltXP](../assets/examples/inbox-xp.html)
 
 Bay Mail is an offline, read-only inbox. It uses local messages and never sends, fetches or marks them as read. For an existing search page, add just an [inline reading pane](reading.md) and preserve its shortcuts. For a preview that replaces the file list, use [File Manager](files.md).
 
 ## Try it offline
 
-Open `assets/examples/inbox.html` with `?lang=en` or `?lang=zh-CN`. The Skill ZIP includes the app and its registration object. The layout follows the inbox container's width.
+Open either standalone page with `?lang=en` or `?lang=zh-CN`. The Skill ZIP includes the app and its registration object. The layout follows the inbox container's width.
 
 | Width | What to try |
 | --- | --- |
@@ -20,25 +20,27 @@ In side-by-side layouts, **Read** focuses the article. Scroll halfway through M-
 
 Keep the [MIT license](../LICENSE) and paths under `assets/`. The bilingual page loads these files in order.
 
-- Styles in `themes/teal98/` — `theme.css`, `tools.css`, `collections.css`, `tree.css`. Then load `examples/inbox.css` and the decorative `examples/inbox-art.css`.
+- Styles from either `themes/teal98/` or `themes/cobaltxp/` — `theme.css`, `tools.css`, `collections.css`, `tree.css`. Then load `examples/inbox.css` and the decorative `examples/inbox-art.css`.
 - Scripts — `locales/language.js`, `components/tree.js`, `components/list.js`, [examples/inbox-data.js](../assets/examples/inbox-data.js), [examples/inbox.js](../assets/examples/inbox.js).
 
-For this example, give each `root` a width and height inside `.rui98`. Keep the title and language switch outside it. Set `locale` to `en` or `zh-CN` at first mount.
+The XP page inserts `themes/cobaltxp/icons.js` immediately after `language.js` for the title’s `BevelBay.xpIcon('inbox', 20)`. A custom `mountInbox` needs no icon script. Check older copies for XP rules in the app styles and for the theme files you need. Ask before replacing shared files.
+
+Give each `root` a width and height inside `.rui98` or `.rui-theme-cobaltxp`, matching the chosen styles. Keep the title and language switch outside it. Set `locale` to `en` or `zh-CN` at first mount.
 
 ```js
 const data = BevelBay.inboxSample();
 const inbox = BevelBay.mountInbox(root, {data, locale, currentId: data.currentId});
 ```
 
-With your own `data` and language handling, omit `inbox-data.js`, `language.js` and their calls. Skipping `inbox-art.css` leaves five stylesheets and three scripts. No desktop files are needed.
+With your own `data` and language handling, replace the `inboxSample()` call and omit `inbox-data.js`, `language.js` and the page header. Skipping `inbox-art.css` leaves five stylesheets and three scripts. No desktop files are needed.
 
 ## Add Bay Mail to an existing desktop
 
-Reuse the [desktop](desktop.md), its taskbar, title bar and language switch. Keep existing apps and manual edits. For older copies, merge the new inbox icon in `icons.js` and resizing support in `desktop.js` and `desktop.css`. Load each file once.
+The [XP desktop](../assets/examples/index-xp.html) already registers `inbox`. Use only `desk.open('inbox')` there. For a new registration, reuse the [desktop](desktop.md), its taskbar, title bar and language switch. Keep existing apps and manual edits. For older copies, merge the new inbox icon in `icons.js` and resizing support in `desktop.js` and `desktop.css`. Load each file once.
 
-If your project uses the homepage starter, compare your styles with the updated [home.css](../assets/examples/home.css). Merge the narrow-screen rules for the active taskbar button, including the English Bay Mail label and the minimum width for Chinese labels. Keep your custom styles. Standalone inboxes and custom desktops do not need `home.css`.
+If your project uses the Teal98 homepage starter, compare your styles with the updated [home.css](../assets/examples/home.css). Merge the narrow-screen rules for the active taskbar button, including the English Bay Mail label and the minimum width for Chinese labels. Keep your custom styles. Standalone inboxes and custom desktops do not need `home.css`.
 
-Paths below are relative to the [homepage starter](../assets/examples/index.html). Add missing styles after the theme and before app overrides. For the envelope and stamp artwork, add `inbox-art.css` after `inbox.css`.
+Paths below are relative to the [Teal98 starter](../assets/examples/index.html). For XP, change the three theme paths to `../themes/cobaltxp/`. Add missing styles after the theme and before app overrides. For the envelope and stamp artwork, add `inbox-art.css` after `inbox.css`.
 
 ```html
 <link rel="stylesheet" href="../themes/teal98/tools.css">

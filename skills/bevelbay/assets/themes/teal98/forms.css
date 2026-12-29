@@ -48,7 +48,7 @@
   vertical-align: middle;
 }
 
-/* 强制颜色下保留系统的选择标记、下拉箭头、进度和焦点绘制。 */
+/* 强制颜色下保留系统的选择标记、下拉箭头和进度。 */
 @media not all and (forced-colors: active) {
   .rui98 :is(input.rui-check:where([type="checkbox"]), input.rui-radio:where([type="radio"]),
     select.rui-select:where(:not([multiple], [size]:not([size="0"], [size="1"]))), progress.rui-progress) {
@@ -87,7 +87,9 @@
     inset: 30%;
     border-radius: 50%;
   }
-  .rui98 :is(input.rui-check[type="checkbox"], input.rui-radio[type="radio"]):focus-visible {
+  /* WebKit 用方向键移动单选焦点时可能不匹配 :focus-visible。 */
+  .rui98 input.rui-radio[type="radio"]:focus,
+  .rui98 input.rui-check[type="checkbox"]:focus-visible {
     outline: 1px dotted var(--rui-text);
     outline-offset: 2px;
   }
@@ -167,8 +169,16 @@
     .rui98 :is(input.rui-check[type="checkbox"], input.rui-radio[type="radio"]) {
       border: 12px solid transparent;
     }
-    .rui98 :is(input.rui-check[type="checkbox"], input.rui-radio[type="radio"]):focus-visible {
+    .rui98 input.rui-radio[type="radio"]:focus,
+    .rui98 input.rui-check[type="checkbox"]:focus-visible {
       outline-offset: -9px;
     }
+  }
+}
+
+@media (forced-colors: active) {
+  .rui98 input.rui-radio[type="radio"]:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
   }
 }

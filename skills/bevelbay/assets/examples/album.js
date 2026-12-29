@@ -73,7 +73,8 @@
     const files = find('#' + id + '-files');
     const play = find('.rui-album-tools [data-play]');
     const next = find('.rui-album-tools [data-step="1"]');
-    find('.rui-album-tools button').prepend(ui.icon('folder', 20));
+    const icon = desk.icon ?? ui.icon;
+    find('.rui-album-tools button').prepend(icon('folder', 20));
     const t = key => desk.t(key, strings);
     const scenes = ['breeze', 'sunset', 'stars'].map((key, index) => {
       const canvas = ui.createAlbumScene(index);

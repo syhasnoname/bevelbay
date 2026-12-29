@@ -1,12 +1,12 @@
 # 海湾信箱
 
-[English](inbox.md) · [打开独立信箱](../assets/examples/inbox.html)
+[English](inbox.md) · [Teal98](../assets/examples/inbox.html) · [CobaltXP](../assets/examples/inbox-xp.html)
 
 需要浏览文件夹、连续阅读邮件时，可以用海湾信箱。示例离线展示本地只读数据，无需账号，不收发邮件，也不保存已读状态。已有搜索页只需加[内联阅读区](reading.zh-CN.md)，保留原快捷键。需要打开预览后替换文件列表时，参考[文件管理器](files.zh-CN.md)。
 
 ## 离线试用
 
-打开 `assets/examples/inbox.html`，在地址末尾加 `?lang=zh-CN` 或 `?lang=en`。Skill 压缩包提供信箱资源和注册对象。布局取决于信箱容器的实际宽度。
+打开任一独立页，在地址末尾加 `?lang=zh-CN` 或 `?lang=en`。Skill 压缩包提供信箱资源和注册对象。布局取决于信箱容器的实际宽度。
 
 | 容器宽度 | 试一试 |
 | --- | --- |
@@ -20,25 +20,27 @@
 
 保留 [MIT 许可](../LICENSE)和 `assets/` 下的相对路径。双语页面按以下顺序加载文件。
 
-- 先加载 `themes/teal98/` 下的 `theme.css`、`tools.css`、`collections.css`、`tree.css`，再加载 `examples/inbox.css` 和装饰样式 `examples/inbox-art.css`。
+- 先加载 `themes/teal98/` 或 `themes/cobaltxp/` 下的 `theme.css`、`tools.css`、`collections.css`、`tree.css`，再加载 `examples/inbox.css` 和装饰样式 `examples/inbox-art.css`。
 - 脚本依次为 `locales/language.js`、`components/tree.js`、`components/list.js`、[examples/inbox-data.js](../assets/examples/inbox-data.js)、[examples/inbox.js](../assets/examples/inbox.js)。
 
-在 `.rui98` 内为每个实例分别准备有宽高的挂载容器 `root`，页面标题与语言按钮放在容器外。首次挂载时将 `locale` 设为 `en` 或 `zh-CN`。
+XP 独立页在 `language.js` 后紧接着加载 `themes/cobaltxp/icons.js`，用 `BevelBay.xpIcon('inbox', 20)` 绘制标题图标。自行调用 `mountInbox` 无需图标脚本。旧项目先核对应用样式里的 XP 规则和实际主题文件，获准后再替换共享文件。
+
+按所选样式，在 `.rui98` 或 `.rui-theme-cobaltxp` 内为每个实例分别准备有宽高的挂载容器 `root`，页面标题与语言按钮放在容器外。首次挂载时将 `locale` 设为 `en` 或 `zh-CN`。
 
 ```js
 const data = BevelBay.inboxSample();
 const inbox = BevelBay.mountInbox(root, {data, locale, currentId: data.currentId});
 ```
 
-自备 `data` 和语言切换逻辑时，可省去 `inbox-data.js`、`language.js` 和对应调用。若也省去装饰样式 `inbox-art.css`，只需五个样式表和三个脚本，无需桌面文件。
+自备 `data` 和语言切换逻辑时，用自己的数据替换 `inboxSample()` 调用，省去 `inbox-data.js`、`language.js` 和独立页标题栏。若也省去装饰样式 `inbox-art.css`，只需五个样式表和三个脚本，无需桌面文件。
 
 ## 在已有桌面中加信箱
 
-沿用原[桌面](desktop.zh-CN.md)、任务栏、窗口标题栏和语言按钮，保留其他应用和用户手改。旧版项目按需合并 `icons.js` 的信箱图标，以及 `desktop.js` 和 `desktop.css` 的窗口缩放支持。每个文件只加载一次。
+[XP 桌面](../assets/examples/index-xp.html)已注册 `inbox`，只需调用 `desk.open('inbox')`。新增注册时沿用原[桌面](desktop.zh-CN.md)、任务栏、窗口标题栏和语言按钮，保留其他应用和用户手改。旧版项目按需合并 `icons.js` 的信箱图标，以及 `desktop.js` 和 `desktop.css` 的窗口缩放支持。每个文件只加载一次。
 
-如果项目沿用主页示例，请对照新版 [home.css](../assets/examples/home.css)，合并窄屏下活动任务按钮的样式，包括英文信箱名称的显示规则和中文按钮的最小宽度。保留自定义样式。独立信箱和自定义桌面无需引入 `home.css`。
+如果项目沿用 Teal98 主页示例，请对照新版 [home.css](../assets/examples/home.css)，合并窄屏下活动任务按钮的样式，包括英文信箱名称的显示规则和中文按钮的最小宽度。保留自定义样式。独立信箱和自定义桌面无需引入 `home.css`。
 
-以下路径相对于[主页示例](../assets/examples/index.html)。在主题之后、应用覆盖样式之前补齐缺少的样式表。需要信封和邮票装饰时，在 `inbox.css` 后加载 `inbox-art.css`。
+以下路径相对于 [Teal98 主页示例](../assets/examples/index.html)。XP 的三处主题路径改用 `../themes/cobaltxp/`。在主题之后、应用覆盖样式之前补齐缺少的样式表。需要信封和邮票装饰时，在 `inbox.css` 后加载 `inbox-art.css`。
 
 ```html
 <link rel="stylesheet" href="../themes/teal98/tools.css">

@@ -33,14 +33,16 @@ def verify(folder, files_only):
                  "test_harbor_rules.py", "test_harbor.py", "test_holdout.py", "test_paired.py"]:
         subprocess.run([sys.executable, "-B", project / "evals/benchmark" / test], check=True)
     for script in ["evals/benchmark/test_layout.cjs", "tests/layout-modes.cjs", "tests/brand.cjs", "tests/portable.cjs", "tests/starter-desktop.cjs",
-                   "tests/locales.cjs", "tests/forms.cjs", "tests/layout-guard.cjs", "tests/preferences.cjs",
-                   "tests/cobaltxp.cjs", "tests/album-pair.cjs",
-                   "tests/states.cjs", "tests/scope.cjs", "tests/collections.cjs", "tests/confirm-focus.cjs", "tests/cobalt-collections.cjs",
+                   "tests/xp-desktop.cjs", "tests/locales.cjs", "tests/forms.cjs", "tests/layout-guard.cjs", "tests/preferences.cjs",
+                   "tests/cobaltxp.cjs", "tests/xp-foundations.cjs", "tests/album-pair.cjs",
+                   "tests/states.cjs", "tests/scope.cjs", "tests/collections.cjs", "tests/teal-focus.cjs",
+                   "tests/confirm-focus.cjs", "tests/cobalt-collections.cjs",
                    "tests/tools.cjs", "tests/bookmarks.cjs", "tests/dual-bookmarks.cjs",
                    "tests/bookmark-host.cjs", "tests/commands.cjs", "tests/ime.cjs", "tests/toolbar.cjs", "tests/bay-album.cjs",
                    "tests/album-host.cjs",
-                   "tests/photo-desk.cjs", "tests/tree.cjs", "tests/folders.cjs",
+                   "tests/photo-desk.cjs", "tests/tree.cjs", "tests/folders.cjs", "tests/xp-navigation.cjs",
                    "tests/files.cjs", "tests/file-manager.cjs", "tests/mail-search.cjs", "tests/inbox.cjs", "tests/inbox-desktop.cjs",
+                   "tests/xp-apps.cjs",
                    "evals/check-delivery.cjs"]:
         subprocess.run(["node", project / script, root], check=True)
 

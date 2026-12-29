@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bay Journal · CobaltXP</title>
+  <link rel="stylesheet" href="../themes/cobaltxp/theme.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/tools.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/menubar.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/toolbar.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/tree.css">
+  <link rel="stylesheet" href="navigation.css">
+  <script defer src="../themes/cobaltxp/icons.js"></script>
+  <script defer src="../locales/language.js"></script>
+  <script defer src="../components/menubar.js"></script>
+  <script defer src="../components/toolbar.js"></script>
+  <script defer src="../components/tree.js"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="navigation.js"></script>
+</head>
+<body class="journal-page">
+  <main class="journal rui-theme-cobaltxp rui-panel">
+    <header class="rui-tool-title">
+      <h1><span data-copy="title"></span></h1>
+      <button class="rui-btn" type="button" id="language"></button>
+    </header>
+    <div class="rui-menubar" id="menubar" aria-label="Journal menu">
+      <div class="rui-menu-group">
+        <button type="button" id="go" data-copy="go"></button>
+        <div class="rui-menu" hidden>
+          <button type="button" data-command="prev" data-copy="prev"></button>
+          <button type="button" data-command="next" data-copy="next"></button>
+          <button type="button" data-command="first" data-copy="first"></button>
+          <button type="button" data-command="last" data-copy="last"></button>
+        </div>
+      </div>
+      <div class="rui-menu-group">
+        <button type="button" id="favorites" data-copy="favorites"></button>
+        <div class="rui-menu" hidden>
+          <button type="button" data-command="favorite"></button>
+          <button type="button" data-command="next-favorite" data-copy="nextFavorite"></button>
+        </div>
+      </div>
+    </div>
+    <div class="rui-toolbar" id="toolbar" aria-label="Journal tools">
+      <button type="button" class="rui-btn" data-command="prev"><i aria-hidden="true"></i><span data-copy="prev"></span></button>
+      <button type="button" class="rui-btn" data-command="next"><i aria-hidden="true"></i><span data-copy="next"></span></button>
+      <button type="button" class="rui-btn" data-command="favorite" aria-pressed="false"><i aria-hidden="true"></i><span data-copy="favorite"></span></button>
+    </div>
+    <div class="journal-pages">
+      <section>
+        <h2 id="route"><span data-copy="route"></span></h2>
+        <div id="tree" aria-labelledby="route" aria-describedby="hint"></div>
+        <p id="hint" data-copy="hint"></p>
+      </section>
+      <article id="entry" aria-labelledby="place">
+        <header>
+          <h2 id="place"></h2>
+          <time></time>
+        </header>
+        <div class="rui-well" id="photo" role="img"></div>
+        <p id="note"></p>
+      </article>
+    </div>
+    <footer class="rui-statusbar">
+      <output class="rui-status-cell" id="position"></output>
+      <output class="rui-status-cell" id="saved"></output>
+    </footer>
+  </main>
+</body>
+</html>

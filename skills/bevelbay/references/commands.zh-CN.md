@@ -8,13 +8,17 @@
 
 | 交互 | 所需文件 |
 | --- | --- |
-| 普通按钮组 | 沿用宿主布局。Teal98 的 [`rui-action-row`](collections.zh-CN.md) 布局另加 `tools.css` |
-| 下拉选择一个值 | [原生 `select`](controls.zh-CN.md)。Teal98 用 `forms.css` 换肤 |
-| 单层菜单栏 | Teal98 基础样式加 [menubar.css](../assets/themes/teal98/menubar.css) 和 [menubar.js](../assets/components/menubar.js) |
+| 普通按钮组 | 沿用宿主布局。两款主题都可按需加 `tools.css` 用 [`rui-action-row`](collections.zh-CN.md) 排列按钮 |
+| 下拉选择一个值 | 原生单行 `select.rui-select`，用 [Teal98](controls.zh-CN.md) 或 [CobaltXP](cobaltxp.zh-CN.md) 的 `forms.css` |
+| 单层菜单栏 | 从 [Teal98](../assets/themes/teal98/menubar.css) 或 [CobaltXP](../assets/themes/cobaltxp/menubar.css) 依次加载 `theme.css`、`menubar.css`，另加 [menubar.js](../assets/components/menubar.js) |
 | [Teal98 工具栏](../assets/examples/toolbar.html)，祖先 `.rui98` | [theme.css](../assets/themes/teal98/theme.css) → [toolbar.css](../assets/themes/teal98/toolbar.css) 和 [toolbar.js](../assets/components/toolbar.js) |
 | [CobaltXP 工具栏](../assets/examples/toolbar-xp.html)，祖先 `.rui-theme-cobaltxp` | [theme.css](../assets/themes/cobaltxp/theme.css) → [toolbar.css](../assets/themes/cobaltxp/toolbar.css) 和同一份 `toolbar.js` |
 
-按完整路径复用已有资源。组件样式放在同主题基础样式之后、应用样式之前。脚本整页只加载一次，标记和脚本就绪后挂载。旧包若缺 XP 工具栏样式，保留原页并说明缺口，不混用另一主题的样式。两栏都能单用，无需桌面、图标或列表。
+按完整路径复用已有资源。组件样式放在同主题基础样式之后、应用样式之前。脚本整页只加载一次，标记和脚本就绪后挂载。旧包若缺所需 XP 样式规则，保留原页并说明缺口，不混用另一主题的样式。两栏都能单用，无需桌面、图标、树或列表。
+
+**海湾游记**把两栏与[目录树](tree.zh-CN.md)组合在一起。离线打开 [Teal98](../assets/examples/navigation.html) 或 [CobaltXP](../assets/examples/navigation-xp.html)。用方向键浏览，按回车打开一站，在工具栏收藏。切换语言后，从收藏夹菜单取消收藏。两个入口共用同一个命令 ID。
+
+两页共用[布局](../assets/examples/navigation.css)和[应用逻辑](../assets/examples/navigation.js)。示例另用 `tools.css`、同主题图标、[语言助手](../assets/locales/language.js)和[场景脚本](../assets/examples/scenes.js)，单用导航控件无需这些文件。
 
 ## 独立工具栏
 
@@ -71,7 +75,7 @@ render();
 
 ## 海湾相册
 
-需要缩略图、重排和手记时，离线打开 [Teal98](../assets/examples/bay-album.html) 或 [CobaltXP](../assets/examples/bay-album-xp.html)。网址末尾加 `?lang=en` 或 `?lang=zh-CN` 可指定初始语言。两页各自保存当前状态，刷新后重置。只需三个命令时用上面的工具栏。要在窗口里放映照片，见[桌面相册](../assets/examples/index.html)。修改相册设置，见[两张表单](../assets/examples/album-pair.html)。
+需要缩略图、重排和手记时，离线打开 [Teal98](../assets/examples/bay-album.html) 或 [CobaltXP](../assets/examples/bay-album-xp.html)。网址末尾加 `?lang=en` 或 `?lang=zh-CN` 可指定初始语言。两页各自保存当前状态，刷新后重置。只需三个命令时用上面的工具栏。要在窗口里放映照片，打开 [Teal98](../assets/examples/index.html) 或 [XP 桌面](../assets/examples/index-xp.html)。修改相册设置，见[两张表单](../assets/examples/album-pair.html)。
 
 复制一个入口并保留相对路径。依次加载同主题的 `theme.css`、`tools.css`、`toolbar.css` 和 [bay-album.css](../assets/examples/bay-album.css)。两页都在 [language.js](../assets/locales/language.js)、[toolbar.js](../assets/components/toolbar.js)、[scenes.js](../assets/examples/scenes.js) 之后加载 [bay-album.js](../assets/examples/bay-album.js)。旧包先核对相册文件是否齐全。
 
@@ -81,7 +85,7 @@ render();
 
 ## 两个入口共用命令
 
-这个 Teal98 页面同样放在 `assets/` 副本中。只用其中一栏时，删去另一栏的样式引用、整个外层 `div` 和带 `src` 的脚本标签。三种接法共用同一段应用代码。
+这个 Teal98 页面同样放在 `assets/` 副本中。改用 XP 时，把各样式路径的目录换成 `themes/cobaltxp/`，将 `main` 的 `rui98` 换为 `rui-theme-cobaltxp`。只用其中一栏时，删去另一栏的样式引用、整个外层 `div` 和带 `src` 的脚本标签。三种接法共用同一段应用代码。
 
 ```html
 <!doctype html>

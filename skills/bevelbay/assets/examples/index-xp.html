@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Summer Desktop · BevelBay CobaltXP</title>
+  <link rel="stylesheet" href="../themes/cobaltxp/theme.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/tools.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/collections.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/menubar.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/toolbar.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/tree.css">
+  <link rel="stylesheet" href="../themes/cobaltxp/desktop.css">
+  <link rel="stylesheet" href="album.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="home-xp.css">
+  <link rel="stylesheet" href="files.css">
+  <link rel="stylesheet" href="inbox.css">
+  <link rel="stylesheet" href="inbox-art.css">
+</head>
+<body style="margin:0">
+  <canvas data-meadow aria-hidden="true"></canvas>
+  <main class="rui-theme-cobaltxp" id="desktop" style="height:100vh;height:100dvh" aria-label="Personal desktop"></main>
+  <script src="../locales/language.js"></script>
+  <script src="../themes/cobaltxp/icons.js"></script>
+  <script src="../components/desktop.js"></script>
+  <script src="../components/list.js"></script>
+  <script src="../components/menubar.js"></script>
+  <script src="../components/toolbar.js"></script>
+  <script src="../components/tree.js"></script>
+  <script src="album-meadow.js"></script>
+  <script src="scenes.js"></script>
+  <script src="album.js"></script>
+  <script src="home.js"></script>
+  <script src="files-data.js"></script>
+  <script src="files.js"></script>
+  <script src="inbox-data.js"></script>
+  <script src="inbox.js"></script>
+  <script>
+    const root = document.querySelector('#desktop');
+    const locale = BevelBay.pageLocale();
+    function updatePage(language) {
+      document.documentElement.lang = language;
+      document.title = language === 'en' ? 'BevelBay · CobaltXP Summer Desktop' : 'BevelBay · CobaltXP 夏日桌面';
+      root.setAttribute('aria-label', language === 'en' ? 'Personal desktop' : '个人桌面');
+    }
+    updatePage(locale);
+    const desk = BevelBay.createHome(root, {
+      name: { en: 'Xiaoman', 'zh-CN': '小满' },
+      bio: {
+        en: 'I live by the sea, take slow trains and draw pixel art.',
+        'zh-CN': '住在海边，喜欢坐慢车。\n偶尔也画点像素画。'
+      },
+      message: {
+        en: 'I drew the same coast three times. Look for a sailboat at noon, a tram at sunset and a lighthouse after dark.',
+        'zh-CN': '我把同一片海画了三次。中午看帆船，傍晚等电车，天黑后去找远处的灯塔。'
+      }
+    }, [BevelBay.fileManager, BevelBay.bayMail], {
+      locale, iconProvider: BevelBay.xpIcon, languageButton: true, onLocaleChange: updatePage
+    });
+  </script>
+</body>
+</html>

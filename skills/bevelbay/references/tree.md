@@ -6,9 +6,14 @@ Use a tree for expandable folders or categories. For a flat set of records where
 
 ## Start with three files
 
-Load [theme.css](../assets/themes/teal98/theme.css) once, then [tree.css](../assets/themes/teal98/tree.css). Give an empty container inside `.rui98` an accessible name. Load [tree.js](../assets/components/tree.js) before mounting. The component supplies `.rui-tree`, the rows, folder symbols and keyboard behavior. No list, desktop, icon script or language helper is required. Keep the [MIT license and credit](../LICENSE) with copied files.
+Use one theme root. Load its base once, then its tree stylesheet.
 
-Save this HTML in a copy of `assets/` and open it locally. The app supplies the folders and notes. The tree has no file system access.
+- Teal98 · `.rui98` · [theme.css](../assets/themes/teal98/theme.css) → [tree.css](../assets/themes/teal98/tree.css)
+- CobaltXP · `.rui-theme-cobaltxp` · [theme.css](../assets/themes/cobaltxp/theme.css) → [tree.css](../assets/themes/cobaltxp/tree.css)
+
+Give an empty container inside the root an accessible name. Load [tree.js](../assets/components/tree.js) before mounting. The script builds the rows and handles keys. The stylesheet supplies folder symbols. No menu, list, desktop, icon script or language helper is required. If an older kit lacks the matching CSS, stop before editing and explain the gap. Keep the [MIT license and credit](../LICENSE) with copied files.
+
+Save this HTML in a copy of `assets/` and open it locally. For XP, change both stylesheet directories and the theme class on `main` as above. The app supplies the folders and notes. The tree has no file system access.
 
 ```html
 <!doctype html>
@@ -63,11 +68,11 @@ render();
 </html>
 ```
 
-Tab to **Read note** and press Enter. Press Shift+Tab to return to the tree. Press Down to browse **Winter**. The **Summer** path and note stay visible. Press Left twice to reach and collapse **Coast**. The note stays visible. Press Right to expand, End to reach **Winter**, then Enter. The path changes, the note clears and **Read note** becomes disabled. See [Album Folders](../assets/examples/folders.html) for a bilingual example.
+Tab to **Read note** and press Enter. Press Shift+Tab to return to the tree. Press Down to browse **Winter**. The **Summer** path and note stay visible. Press Left twice to reach and collapse **Coast**. The note stays visible. Press Right to expand, End to reach **Winter**, then Enter. The path changes, the note clears and **Read note** becomes disabled. See [Album Folders](../assets/examples/folders.html) for a bilingual example or [Bay Journal](../assets/examples/navigation-xp.html) for a tree with commands in XP.
 
 ## Keep browsing separate from entering
 
-- The tree has one Tab stop. Focus stays on the container and `aria-activedescendant` tracks the visible cursor. Up, Down, Home and End move among visible rows without wrapping. Right expands or visits the first child. Left collapses or visits the parent. Clicking a plus or minus moves the cursor to that row and toggles the branch. Collapsing an ancestor can hide the current folder without changing the app's path or contents.
+- The tree has one Tab stop. Focus stays on the container and `aria-activedescendant` tracks the visible cursor. Up, Down, Home and End move among visible rows without wrapping. Right expands or visits the first child. Left collapses or visits the parent. Clicking the expand or collapse control moves the cursor to that row and toggles the branch. Collapsing an ancestor can hide the current folder without changing the app's path or contents.
 - The read-only properties `tree.activeId` and `tree.currentId` identify the cursor and the folder the app accepted, respectively. Clicking a name or pressing Enter once calls `onActivate(id)` after moving the cursor. The example accepts every request. In an existing app, check the target first. To decline, return without calling `tree.setCurrent(id)`. Avoid a second click or Enter handler.
 - Pass the host's current folder ID as `currentId` at mount. Its ancestors open automatically. If omitted or `null`, the cursor starts on the first root with no current folder. An empty tree has neither.
 - To reveal the current folder again, call `tree.setCurrent(tree.currentId)` and, if the user wants to move focus there, `tree.focus()`. Use `tree.setCurrent(null)` to clear the current folder while keeping the cursor. Programmatic changes do not fire the callback. When the host changes folders, update the tree and refresh the app's content together.

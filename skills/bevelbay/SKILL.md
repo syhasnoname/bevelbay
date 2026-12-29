@@ -1,6 +1,6 @@
 ---
 name: bevelbay
-description: "Use BevelBay for Windows 98 or Windows XP style on the web. Answer questions, build retro web apps and tools, or restyle a single control or region. 适用于 Win98 或 Windows XP 风格的复古网页应用和小工具，包括选型咨询、新建、局部换肤和续改。Teal98 and CobaltXP both support forms, single-selection lists, confirmations and toolbars. Desktops, menus and trees are Teal98 only. 两款主题均支持表单、单选列表、确认框和工具栏，只有 Teal98 支持桌面、菜单和目录树。Skip unrelated copy edits, OS support, image generation and other retro styles. 不用于无关改字、系统排障、绘图或其他复古风格。"
+description: "Use BevelBay for Windows 98 or Windows XP style on the web. Answer questions, build retro web apps and tools, or restyle a single control or region. 适用于 Win98 或 Windows XP 风格的复古网页应用和小工具，包括选型咨询、新建、局部换肤和续改。Teal98 and CobaltXP support forms, single-selection lists, confirmations, toolbars, menu bars, trees and desktops. 两款主题均支持表单、单选列表、确认框、工具栏、菜单栏、目录树和桌面。Skip unrelated copy edits, OS support, image generation and other retro styles. 不用于无关改字、系统排障、绘图或其他复古风格。"
 ---
 
 # BevelBay
@@ -23,16 +23,17 @@ Use one independent theme root per region. Never stack or nest roots. Reuse comp
 ### Controls and tools
 
 - Teal98 (`.rui98`) · [Controls](references/controls.md) · [局部换肤](references/controls.zh-CN.md) · [Settings](assets/examples/preferences.html)
-- [CobaltXP](references/cobaltxp.md) (`.rui-theme-cobaltxp`) · [XP 表单与工具](references/cobaltxp.zh-CN.md) · [Separate roots](assets/examples/album-pair.html). Check descendant labels. Ordinary XP toggles need visible state beyond `aria-pressed`.
+- [CobaltXP](references/cobaltxp.md) (`.rui-theme-cobaltxp`) · [XP 表单与工具](references/cobaltxp.zh-CN.md) · [XP settings · 相册设置](assets/examples/preferences-xp.html) · [Separate roots](assets/examples/album-pair.html). Check descendant labels and older CSS for missing rules.
 - [Tool layouts, lists and confirmations](references/collections.md) · [工具布局、列表与确认](references/collections.zh-CN.md) · [Print queue](assets/examples/print-queue.html). Capture the selected ID and recheck it before acting. Plan [return focus](references/collections.md#combine-selection-and-confirmation) ([回焦](references/collections.zh-CN.md#组合列表与确认框)) for each outcome. `trigger` applies to both.
-- Use [toolbars](references/commands.md) ([工具栏](references/commands.zh-CN.md)) only when one Tab stop and arrow navigation are authorized. [Existing rows](references/commands.md#bay-photo-club) · [局部接入](references/commands.zh-CN.md#海湾摄影社) · [IME](references/commands.md#toolbars-and-input-methods) · [输入法](references/commands.zh-CN.md#工具栏与输入法)
+- Ordinary toggles use `theme.css` and app-managed `aria-pressed`. Keep individual Tab stops. Use [toolbars](references/commands.md) ([工具栏](references/commands.zh-CN.md)) only when one Tab stop and arrow navigation are authorized. [Existing rows](references/commands.md#bay-photo-club) · [局部接入](references/commands.zh-CN.md#海湾摄影社) · [IME](references/commands.md#toolbars-and-input-methods) · [输入法](references/commands.zh-CN.md#工具栏与输入法)
 - Standalone bookmarks [Teal98](assets/examples/bookmarks.html) · [CobaltXP](assets/examples/bookmarks-xp.html) or [Bay Album](references/commands.md#bay-album) · [海湾相册](references/commands.zh-CN.md#海湾相册).
+- [Menu bars](references/commands.md) · [菜单栏](references/commands.zh-CN.md) and [trees](references/tree.md) · [目录树](references/tree.zh-CN.md) work independently. Bay Journal · 海湾游记 [Teal98](assets/examples/navigation.html) · [CobaltXP](assets/examples/navigation-xp.html).
 
-### Teal98 navigation and apps
+### Desktops and apps
 
-- [Reading pane](references/reading.md) · [阅读区](references/reading.zh-CN.md) for existing results without new dependencies. [Bay Mail](references/inbox.md) · [海湾信箱](references/inbox.zh-CN.md) for a read-only inbox.
-- [Tree](references/tree.md) · [目录树](references/tree.zh-CN.md), [menu bar](references/commands.md) · [菜单栏](references/commands.zh-CN.md) or [File Manager](references/files.md) · [文件管理器](references/files.zh-CN.md) with preview.
-- [Desktop](references/desktop.md) · [桌面](references/desktop.zh-CN.md) · [Starter](assets/examples/index.html). [Register an app](references/extend.md) · [追加应用](references/extend.zh-CN.md) once. Reuse existing desktops and paths, including `RetroUI`.
+- [Desktop](references/desktop.md) · [桌面](references/desktop.zh-CN.md) · [Teal98 personal desktop](assets/examples/index.html) · [CobaltXP with Files and Bay Mail](assets/examples/index-xp.html). Pass `iconProvider: BevelBay.xpIcon` for XP. [Register an app](references/extend.md) · [追加应用](references/extend.zh-CN.md) once. Reuse existing desktops and paths, including `RetroUI`.
+- [Reading pane](references/reading.md) · [阅读区](references/reading.zh-CN.md) for existing results without new dependencies.
+- Standalone apps · 独立应用 · [Bay Mail](references/inbox.md) · [海湾信箱](references/inbox.zh-CN.md) for a read-only inbox, [File Manager](references/files.md) · [文件管理器](references/files.zh-CN.md) with preview. Both themes work without desktop files.
 
 ## Protect existing work
 

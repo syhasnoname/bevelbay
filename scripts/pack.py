@@ -62,6 +62,10 @@ def skill_files():
                  "examples/album-settings.css", "examples/album-meadow.js",
                  "themes/teal98/tools.css", "themes/teal98/collections.css",
                  "themes/teal98/menubar.css", "themes/teal98/toolbar.css",
+                 "themes/cobaltxp/menubar.css", "themes/cobaltxp/tree.css", "themes/cobaltxp/icons.js",
+                 "themes/cobaltxp/desktop.css", "examples/index-xp.html", "examples/home-xp.css",
+                 "examples/navigation.html", "examples/navigation-xp.html",
+                 "examples/navigation.css", "examples/navigation.js",
                  "components/menubar.js", "components/toolbar.js", "themes/cobaltxp/toolbar.css",
                  "examples/toolbar.html", "examples/toolbar-xp.html",
                  "examples/toolbar-demo.css", "examples/toolbar-demo.js",
@@ -69,10 +73,10 @@ def skill_files():
                  "examples/bay-album.css", "examples/bay-album.js",
                  "themes/teal98/tree.css", "components/tree.js",
                  "examples/folders.html", "examples/folders.css", "examples/folders.js",
-                 "examples/files.html", "examples/files.css", "examples/files-data.js", "examples/files.js",
+                 "examples/files.html", "examples/files-xp.html", "examples/files.css", "examples/files-data.js", "examples/files.js",
                  "examples/commands.html", "examples/commands.css", "examples/commands.js",
                  "components/list.js", "components/confirm.js",
-                 "examples/inbox.html", "examples/inbox.css", "examples/inbox-art.css",
+                 "examples/inbox.html", "examples/inbox-xp.html", "examples/inbox.css", "examples/inbox-art.css",
                  "examples/inbox-data.js", "examples/inbox.js",
                  "examples/mail-search.html", "examples/mail-search.css", "examples/mail-search.js",
                  "examples/bookmarks-xp.html", "examples/bookmarks-xp.css",
@@ -80,7 +84,8 @@ def skill_files():
                  "examples/states.html", "examples/states.css", "examples/states.js",
                  "components/desktop.css", "components/desktop.js", "locales/language.js", "examples/index.html",
                  "examples/home.css", "examples/home.js", "examples/album.css", "examples/album.js", "examples/scenes.js",
-                 "examples/preferences.html", "examples/preferences.css", "examples/preferences.js"]:
+                 "examples/preferences.html", "examples/preferences.css", "examples/preferences.js",
+                 "examples/preferences-xp.html", "examples/preferences-xp.css"]:
         if "assets/" + name not in files:
             raise FileNotFoundError(name)
     return files

@@ -8,9 +8,11 @@ For a smaller change, keep the existing renderer, routing, data, selection and m
 
 ## Standalone page
 
-Open [examples/files.html](../assets/examples/files.html) offline for the bilingual version. It also loads [locales/language.js](../assets/locales/language.js) for the page switch. Keep its header outside the mount point.
+Open [Teal98](../assets/examples/files.html) or [CobaltXP](../assets/examples/files-xp.html) offline. Neither needs desktop files. Keep these pages in `assets/examples/` with the relative paths shown there. Both use [language.js](../assets/locales/language.js) for the page switch. Keep the header outside the mount point.
 
-For a single language, save this page in a copy of `assets/`. Copy the linked resources in their relative folders and keep the [MIT license and credit](../LICENSE). Load the styles and ordinary scripts once in the order shown. Give each instance a dedicated container with width and height inside `.rui98`.
+For a single language, save this page in a copy of `assets/`. Copy the linked resources in their relative folders and keep the [MIT license and credit](../LICENSE). Load the styles and ordinary scripts once in the order shown. Give each instance a dedicated container with width and height inside `.rui98` for Teal98.
+
+**For XP**, replace every `themes/teal98/` path below with `themes/cobaltxp/`, including `icons.js`. Replace `rui98` with `rui-theme-cobaltxp` and add `iconProvider: BevelBay.xpIcon,` alongside `locale` in the first `mountFiles` call. Check the function exists. The default is `BevelBay.icon` for Teal98. Older kits may lack XP rules in `files.css` or provider support in `files.js`. Check loaded copies before editing and ask before upgrading.
 
 ```html
 <!doctype html>
@@ -51,14 +53,16 @@ const manager = BevelBay.mountFiles(document.querySelector('#files'), {
 
 ## Existing desktop
 
-Reuse the [desktop](desktop.md), including its theme, icons and desktop files. Add only missing resources from the page above, in the same relative order. Reuse `scenes.js` if the album already loads it. In the existing [app registration](extend.md) code, register once if the ID `files` is free. Omit the second line to let the user open the window later.
+The [XP desktop](../assets/examples/index-xp.html) passes `BevelBay.fileManager` to `createHome`. Wherever `files` is already registered, use only `desk.open('files')`. The `fileManager` adapter in `files-data.js` passes `iconProvider: desk.icon` to `mountFiles`. Preserve this option in custom registrations. Check older adapters too.
+
+For a new registration, reuse the [desktop](desktop.md), including its theme, icons and desktop files. Add only missing resources from the page above, in the same relative order. Reuse `scenes.js` if the album already loads it. In the existing [app registration](extend.md) code, register once if the ID `files` is free. Omit the second line to let the user open the window later.
 
 ```js
 desk.register(BevelBay.fileManager);
 desk.open('files');
 ```
 
-If the host already passes `BevelBay.fileManager` to `createHome` as an extra app, skip registration and reuse `desk.open('files')`. The adapter mounts the content inside the desktop window. Keep the existing title bar and language switch. Closing or minimizing preserves the instance. For custom data or callbacks, adapt the [registration object](../assets/examples/files-data.js) at the host's registration point and return the handle from `mount(container, desk)` so the desktop can forward its lifecycle calls.
+The adapter mounts the content inside the desktop window. Keep the existing title bar and language switch. Closing or minimizing preserves the instance. For custom data or callbacks, adapt the [registration object](../assets/examples/files-data.js) at the host's registration point and return the handle from `mount(container, desk)` so the desktop can forward its lifecycle calls.
 
 ## Update without remounting
 
