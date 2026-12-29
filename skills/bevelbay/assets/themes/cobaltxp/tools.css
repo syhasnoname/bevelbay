@@ -1,4 +1,4 @@
-/* CobaltXP · optional title and status bar. Load after theme.css. */
+/* CobaltXP · optional title, action row and status bar. Load after theme.css. */
 .rui-theme-cobaltxp :is(.rui-tool-title, .rui-statusbar):where(:not([hidden])) {
   box-sizing: border-box;
   display: flex;
@@ -27,6 +27,20 @@
 }
 .rui-theme-cobaltxp .rui-tool-title > :is(svg, img, button) { flex: none; }
 .rui-theme-cobaltxp .rui-tool-title > button { text-shadow: none; }
+
+/* Independent controls keep their own Tab stops. The host can set their widths. */
+:where(.rui-theme-cobaltxp) .rui-action-row:where(:not([hidden])) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  min-width: 0;
+  gap: 7px;
+  padding: 8px;
+  border-bottom: 1px solid #b6b29e;
+  box-shadow: 0 1px white;
+  overflow-wrap: anywhere;
+}
 
 .rui-theme-cobaltxp .rui-statusbar {
   flex-wrap: wrap;

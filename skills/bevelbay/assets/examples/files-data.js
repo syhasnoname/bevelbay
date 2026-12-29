@@ -52,7 +52,7 @@
     label: desk => desk.locale === 'zh-CN' ? '文件管理器' : 'Files',
     title: desk => desk.locale === 'zh-CN' ? '文件管理器' : 'File Manager',
     mount(container, desk) {
-      return ui.mountFiles(container, {locale: desk.locale});
+      return ui.mountFiles(container, {locale: desk.locale, iconProvider: desk.icon});
     }
   };
 })();

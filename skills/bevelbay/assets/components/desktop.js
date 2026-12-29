@@ -30,6 +30,11 @@
 
   ui.createDesktop = function createDesktop(root, options = {}) {
     if (desktops.has(root)) return desktops.get(root);
+    // Bind once so loading another icon set cannot change an existing desktop.
+    const iconProvider = options.iconProvider ?? ui.icon;
+    if (typeof iconProvider !== 'function') {
+      throw new TypeError('Load the desktop icon script or pass an iconProvider function');
+    }
 
     // Each desktop owns its language. Pre-locale projects retain the Chinese UI.
     const messages = options.messages || {};
@@ -55,7 +60,7 @@
     function button(parent, className, action, label, icon, size) {
       const node = element(parent, 'button', className);
       node.type = 'button';
-      if (icon) node.append(ui.icon(icon, size));
+      if (icon) node.append(iconProvider(icon, size));
       if (label) element(node, 'span', '', label);
       listen(node, 'click', action);
       return node;
@@ -256,7 +261,7 @@
       frame.setAttribute('role', 'dialog');
       frame.setAttribute('aria-label', app.title);
       const title = element(frame, 'div', 'rui-titlebar');
-      title.append(ui.icon(app.icon, 20));
+      title.append(iconProvider(app.icon, 20));
       element(title, 'span', 'rui-title', app.title).title = app.title;
       function control(action, label, callback) {
         const node = button(title, 'rui-btn', callback);
@@ -432,6 +437,7 @@
 
     const desk = {
       get locale() { return locale; },
+      icon: iconProvider,
       t, setLocale, register, open, restore: open, minimize: id => hide(id, false), close: id => hide(id, true), destroy
     };
     desktops.set(root, desk);

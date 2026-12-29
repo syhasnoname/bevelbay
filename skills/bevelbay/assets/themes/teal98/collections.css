@@ -50,7 +50,8 @@
   outline: 1px solid var(--rui-selection);
   outline-offset: -2px;
 }
-.rui98 .rui-list:focus-visible > .rui-option[aria-selected="true"],
+/* After a click Firefox can keep :focus-visible off during arrow navigation. */
+.rui98 .rui-list:focus > .rui-option[aria-selected="true"],
 .rui98 .rui-list > .rui-option:focus-visible {
   outline: 1px dotted currentColor;
   outline-offset: -2px;

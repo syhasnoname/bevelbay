@@ -41,6 +41,24 @@
 .rui-theme-cobaltxp .rui-hint { color: #4d5055; }
 .rui-theme-cobaltxp .rui-error { color: #971a0b; font-weight: 700; }
 
+:where(.rui-theme-cobaltxp).rui-well,
+:where(.rui-theme-cobaltxp) .rui-well {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px;
+  border: 1px solid var(--rui-xp-line);
+  background: linear-gradient(#d6dce3 1px, white 1px);
+  font: 400 13px/18px var(--rui-font);
+  color: var(--rui-text);
+  overflow-wrap: anywhere;
+}
+:where(.rui-theme-cobaltxp).rui-well:focus-visible,
+:where(.rui-theme-cobaltxp) .rui-well:focus-visible {
+  outline: 2px solid var(--rui-selection);
+  outline-offset: -2px;
+}
+
 .rui-theme-cobaltxp .rui-field {
   min-height: 30px;
   padding: 5px 7px;
@@ -110,6 +128,28 @@
   opacity: 1;
 }
 
+/* Preserve the primary rim and let toolbar.css own its direct children. */
+:where(.rui-theme-cobaltxp) button.rui-btn[aria-pressed="true"] {
+  background: linear-gradient(#c5d9ef, #e4eef8);
+  box-shadow: inset 1px 2px 2px #7795b5;
+}
+:where(.rui-theme-cobaltxp) button.rui-btn.rui-primary:enabled[aria-pressed="true"]:where(:not(.rui-toolbar > button)) {
+  box-shadow: inset 0 0 0 1px #528ed5, inset 2px 3px 2px #7795b5;
+}
+@media (hover: hover) {
+  :where(.rui-theme-cobaltxp) button.rui-btn[aria-pressed="true"]:enabled:hover {
+    box-shadow: inset 0 0 0 1px #e89517, inset 1px 2px 3px #7795b5;
+  }
+}
+:where(.rui-theme-cobaltxp) button.rui-btn[aria-pressed="true"]:enabled:active {
+  background: #b4cce7;
+  box-shadow: inset 1px 2px 3px #49698f;
+}
+:where(.rui-theme-cobaltxp) button.rui-btn[aria-pressed="true"]:disabled {
+  background: #d8dfe5;
+  box-shadow: inset 1px 2px 2px #949ca5;
+}
+
 @media (pointer: coarse), (max-width: 480px) {
   .rui-theme-cobaltxp.rui-panel, .rui-theme-cobaltxp .rui-panel { padding: 12px; }
   .rui-theme-cobaltxp button.rui-btn { min-width: 44px; min-height: 44px; }
@@ -120,6 +160,8 @@
   .rui-theme-cobaltxp .rui-panel { border-color: CanvasText; background: Canvas; }
   .rui-theme-cobaltxp button.rui-btn { background: ButtonFace; }
   .rui-theme-cobaltxp button.rui-btn.rui-primary:enabled { border-style: double; border-width: 3px; padding: 1px 9px; }
+  :where(.rui-theme-cobaltxp) button.rui-btn[aria-pressed="true"] { border-style: dashed; }
+  .rui-theme-cobaltxp button.rui-btn.rui-primary:enabled[aria-pressed="true"]:where(:not(.rui-toolbar > button)) { border-block-style: dashed; }
   .rui-theme-cobaltxp button.rui-btn:enabled:active { border-color: Highlight; }
   .rui-theme-cobaltxp .rui-field:enabled[readonly] { border-style: dotted; }
   .rui-theme-cobaltxp .rui-field:enabled:read-write[aria-invalid="true"] { border-style: dashed; }

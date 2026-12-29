@@ -1,0 +1,416 @@
+/* CobaltXP desktop. Load after theme.css. The host supplies the desktop's size. */
+.rui-theme-cobaltxp .rui-desktop {
+  container: rui-desktop / size;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--rui-desk, #3979bd);
+  color: var(--rui-text);
+  font: 13px/18px var(--rui-font);
+}
+.rui-theme-cobaltxp .rui-workspace {
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+  overflow: hidden;
+}
+.rui-theme-cobaltxp .rui-desktop :is(.rui-window, .rui-resize, .rui-task, .rui-start-menu, .rui-language)[hidden] {
+  display: none;
+}
+.rui-theme-cobaltxp .rui-desktop :is(.rui-icons, .rui-titlebar, .rui-taskbar, .rui-start-menu) {
+  box-sizing: border-box;
+  user-select: none;
+}
+.rui-theme-cobaltxp .rui-desktop :is(.rui-icons, .rui-titlebar, .rui-taskbar) button {
+  box-sizing: border-box;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+  gap: 5px;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+  touch-action: manipulation;
+}
+.rui-theme-cobaltxp :is(.rui-icons, .rui-titlebar, .rui-taskbar) svg { flex: none; }
+.rui-theme-cobaltxp :is(.rui-titlebar, .rui-taskbar) span {
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+/* Shortcuts keep a common baseline for both one- and two-line labels. */
+.rui-theme-cobaltxp .rui-icons {
+  display: flex;
+  flex-flow: column wrap;
+  align-content: start;
+  height: 100%;
+  gap: 5px;
+  padding: 10px 4px;
+  overflow: auto;
+  color: white;
+}
+.rui-theme-cobaltxp .rui-desktop .rui-icons .rui-shortcut {
+  flex: none;
+  flex-direction: column;
+  width: 84px;
+  height: 76px;
+  padding-top: 3px;
+  font: 12px/16px var(--rui-font);
+  text-align: center;
+}
+.rui-theme-cobaltxp .rui-shortcut svg { filter: drop-shadow(1px 2px 1px #00224f7d); }
+.rui-theme-cobaltxp .rui-shortcut span {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0 3px;
+  color: white;
+  text-shadow: 1px 1px 1px #001338, 0 0 3px #001338;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  max-height: 32px;
+  overflow: hidden;
+}
+.rui-theme-cobaltxp .rui-shortcut:focus { outline: none; }
+.rui-theme-cobaltxp .rui-shortcut:focus span {
+  background: #1554b2;
+  outline: 1px dotted white;
+  text-shadow: none;
+}
+
+/* Four pixels around the client area. The title carries the upper bevel. */
+.rui-theme-cobaltxp .rui-window {
+  --xp-rim: #7396d5;
+  --xp-edge: #486eb4;
+  --xp-shine: #bcd8ff;
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border-radius: 9px 9px 3px 3px;
+  background: var(--rui-face);
+  box-shadow: inset 0 0 0 1px var(--xp-edge), inset 0 0 0 3px var(--xp-rim),
+    inset 0 0 0 4px var(--xp-edge), 2px 3px 5px #00245a40;
+}
+.rui-theme-cobaltxp .rui-window.is-active {
+  --xp-rim: #126bfc;
+  --xp-edge: #003eb6;
+  --xp-shine: #7fc2ff;
+}
+.rui-theme-cobaltxp .rui-window:focus { outline: none; }
+.rui-theme-cobaltxp .rui-window:is(:focus-visible, .rui-focus-returned:focus) {
+  outline: 1px dotted white;
+  outline-offset: -3px;
+}
+.rui-theme-cobaltxp .rui-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+.rui-theme-cobaltxp .rui-content .rui-focus-returned:focus {
+  outline: 1px dotted currentColor;
+  outline-offset: -4px;
+}
+.rui-theme-cobaltxp .rui-titlebar {
+  display: flex;
+  align-items: center;
+  flex: 0 0 37px;
+  gap: 3px;
+  margin: -4px -4px 0;
+  padding: 2px 5px 0 8px;
+  border: 1px solid var(--xp-edge);
+  border-radius: 9px 9px 0 0;
+  background: linear-gradient(#8eb6ef, #7097df 12%, #587cc3 52%, #5073b7);
+  box-shadow: inset 0 2px 1px var(--xp-shine), inset 2px 0 1px #ffffff45, inset -2px 0 1px #062b8b40;
+  color: white;
+  font: bold 14px/20px var(--rui-font);
+  touch-action: none;
+  cursor: move;
+}
+.rui-theme-cobaltxp .is-active > .rui-titlebar {
+  background: linear-gradient(#1269ed, #3998ff 9%, #0873fb 17%, #0057d9 44%, #0060e5 78%, #0047bf);
+}
+.rui-theme-cobaltxp .is-maximized > .rui-titlebar { cursor: default; }
+.rui-theme-cobaltxp .rui-title {
+  flex: 1;
+  margin-inline: 3px;
+  text-shadow: 1px 1px 1px #002f77;
+}
+.rui-theme-cobaltxp .rui-desktop .rui-titlebar button.rui-btn {
+  flex: none;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid white;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #97bcff, #4e8ffe 27%, #245eeb 64%, #1248db);
+  box-shadow: inset 1px 1px 1px #ffffff78, inset -2px -2px 2px #05219166, 1px 1px 1px #00237680;
+}
+.rui-theme-cobaltxp .rui-desktop .rui-titlebar button[data-action="close"] {
+  background: linear-gradient(135deg, #ffc5a0, #f6774c 28%, #e13c0e 65%, #c92d09);
+  box-shadow: inset 1px 1px 1px #ffddca99, inset -2px -2px 2px #8d160680, 1px 1px 1px #00237680;
+}
+.rui-theme-cobaltxp .rui-window:not(.is-active) > .rui-titlebar button { opacity: .78; }
+.rui-theme-cobaltxp .rui-titlebar i {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+}
+.rui-theme-cobaltxp .rui-titlebar [data-action="minimize"] > i { border-bottom: 3px solid; }
+.rui-theme-cobaltxp .rui-titlebar [data-action="maximize"] i { border: 2px solid; border-top-width: 3px; }
+.rui-theme-cobaltxp .is-maximized > .rui-titlebar [data-action="maximize"] i {
+  width: 10px;
+  height: 9px;
+  margin: 4px 4px 0 0;
+}
+.rui-theme-cobaltxp .is-maximized > .rui-titlebar [data-action="maximize"] i::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 6px;
+  top: -7px;
+  right: -6px;
+  border-top: 3px solid;
+  border-right: 2px solid;
+}
+.rui-theme-cobaltxp .rui-titlebar [data-action="close"] i::before,
+.rui-theme-cobaltxp .rui-titlebar [data-action="close"] i::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  left: -2px;
+  top: 5px;
+  border-top: 3px solid;
+  transform: rotate(45deg);
+}
+.rui-theme-cobaltxp .rui-titlebar [data-action="close"] i::after { transform: rotate(-45deg); }
+
+/* The task strip scrolls independently of the Start panel, language and clock. */
+.rui-theme-cobaltxp .rui-taskbar {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 6px;
+  padding: 4px 0 2px;
+  color: white;
+  background: linear-gradient(#174fbc, #549bff 6%, #2874eb 15%, #1559cc 70%, #1d62d5 89%, #1244ac);
+}
+.rui-theme-cobaltxp .rui-desktop .rui-taskbar button.rui-start {
+  flex: none;
+  gap: 4px;
+  height: 38px;
+  margin-block: -4px -2px;
+  padding: 1px 17px 0 9px;
+  border-radius: 0 14px 14px 0 / 0 50% 50% 0;
+  background: linear-gradient(#238637, #83d76e 8%, #46ac3b 20%, #22852a 63%, #329532 85%, #136423);
+  box-shadow: inset 0 2px 3px #d6ffad8c, inset -3px -2px 4px #0b580cba, 2px 0 3px #002866a8;
+  font: italic bold 17px/20px var(--rui-font);
+  text-shadow: 1px 1px 2px #0b4915;
+}
+.rui-theme-cobaltxp .rui-taskbar:lang(zh) button.rui-start span { font-style: normal; }
+.rui-theme-cobaltxp .rui-tasks {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rui-theme-cobaltxp .rui-desktop .rui-taskbar button.rui-task {
+  flex: 0 1 164px;
+  min-width: min(94px, 100%);
+  padding-inline: 7px;
+  border-radius: 4px;
+  background: linear-gradient(#5496fb, #2e77e3 32%, #2771db 84%, #2461c2);
+  box-shadow: inset 1px 1px 1px #acd6ff, inset -1px -1px 1px #093aa0, 1px 0 #073d99;
+  text-shadow: 1px 1px 1px #003085;
+}
+.rui-theme-cobaltxp .rui-desktop .rui-taskbar button.rui-task[aria-pressed="true"] {
+  flex-shrink: 0;
+  max-width: min(164px, 100%);
+  font-weight: bold;
+  background: linear-gradient(#103fa8, #1850b3 78%, #184aaa);
+  box-shadow: inset 2px 2px 3px #06296b, inset -1px -1px 1px #78a9ff;
+}
+.rui-theme-cobaltxp .rui-desktop .rui-taskbar button.rui-language {
+  flex: none;
+  width: 34px;
+  height: 32px;
+  border-radius: 3px;
+  justify-content: center;
+  font-weight: bold;
+  background: #1549b0;
+  box-shadow: inset 0 0 0 1px #83baff;
+}
+.rui-theme-cobaltxp .rui-clock {
+  display: flex;
+  align-items: center;
+  flex: none;
+  margin-block: -4px -2px;
+  padding: 1px 13px 0;
+  border-left: 1px solid #0d4792;
+  background: linear-gradient(#1394d8, #46c8ff 7%, #0587de 20%, #047acb 83%, #0963b4);
+  box-shadow: inset 2px 0 2px #67d8ff;
+  text-shadow: 1px 1px 1px #00477f;
+  font-variant-numeric: tabular-nums;
+}
+.rui-theme-cobaltxp .rui-start-menu {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  z-index: 1;
+  width: min(260px, 100%);
+  max-height: calc(100cqh - 100%);
+  overflow: auto;
+  padding: 5px;
+  color: var(--rui-text);
+  background: linear-gradient(#fff, #f3f8ff);
+  border: 2px solid #0b53b7;
+  border-top: 8px solid #247aea;
+  border-bottom: 5px solid #1765d0;
+  border-radius: 8px 8px 0 0;
+  box-shadow: inset 0 2px #ffb041, 2px -2px 6px #00296055;
+}
+.rui-theme-cobaltxp .rui-desktop .rui-start-menu .rui-menu-item {
+  width: 100%;
+  min-height: 44px;
+  padding: 5px 9px;
+  gap: 10px;
+  text-align: left;
+}
+.rui-theme-cobaltxp .rui-menu-item span { white-space: normal; overflow-wrap: anywhere; }
+.rui-theme-cobaltxp .rui-desktop .rui-start-menu .rui-menu-item:is(:focus, :hover) {
+  background: var(--rui-selection);
+  color: white;
+}
+
+/* Retain the frame container and gutter contract used by resizable apps. */
+.rui-theme-cobaltxp .rui-window.is-resizable {
+  container: rui-frame / size;
+  --rui-resize-size: 24px;
+}
+.rui-theme-cobaltxp .rui-window.is-resizable.is-maximized { --rui-resize-size: 0px; }
+.rui-theme-cobaltxp .rui-window.is-resizable > .rui-content {
+  margin-bottom: var(--rui-resize-gutter, var(--rui-resize-size));
+}
+.rui-theme-cobaltxp .rui-window > .rui-resize {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  box-sizing: border-box;
+  width: var(--rui-resize-size);
+  height: var(--rui-resize-size);
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: var(--rui-face);
+  color: #6c6b60;
+  touch-action: none;
+  cursor: nwse-resize;
+}
+.rui-theme-cobaltxp .rui-resize::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  box-shadow: -4px 0, -8px 0, 0 -4px, -4px -4px, 0 -8px;
+}
+.rui-theme-cobaltxp .rui-resize:focus-visible { outline: 1px dotted; outline-offset: -3px; }
+
+@media (hover: hover) {
+  .rui-theme-cobaltxp .rui-desktop :is(.rui-titlebar, .rui-taskbar) button.rui-btn:enabled:hover {
+    filter: brightness(1.12);
+  }
+}
+.rui-theme-cobaltxp .rui-desktop :is(.rui-titlebar, .rui-taskbar) button.rui-btn:enabled:active,
+.rui-theme-cobaltxp .rui-desktop .rui-taskbar button.rui-start[aria-expanded="true"] {
+  filter: brightness(.86);
+  box-shadow: inset 2px 2px 4px #001d6080;
+}
+.rui-theme-cobaltxp .rui-desktop :is(.rui-titlebar, .rui-taskbar) button:is(:focus-visible, .rui-focus-returned:focus) {
+  outline: 1px dotted white;
+  outline-offset: -4px;
+}
+@container rui-desktop (width <= 560px) {
+  .rui-theme-cobaltxp .rui-icons { flex-flow: row wrap; justify-content: space-evenly; padding: 6px 4px; }
+  .rui-theme-cobaltxp .rui-titlebar { flex-basis: 55px; font-size: 13px; }
+  .rui-theme-cobaltxp .rui-desktop .rui-titlebar button.rui-btn { width: 44px; height: 44px; }
+  .rui-theme-cobaltxp .rui-desktop .rui-taskbar button.rui-start { height: 50px; padding-inline: 6px 12px; font-size: 15px; }
+  .rui-theme-cobaltxp .rui-desktop .rui-taskbar button.rui-language { width: 44px; height: 44px; }
+  .rui-theme-cobaltxp .rui-desktop .rui-taskbar button.rui-task {
+    flex: 1 1 auto;
+    min-width: min(72px, 100%);
+    max-width: min(164px, 100%);
+    justify-content: center;
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  .rui-theme-cobaltxp .rui-task svg { display: none; }
+  .rui-theme-cobaltxp .rui-clock { padding-inline: 7px; }
+}
+@container rui-desktop (width <= 400px) {
+  .rui-theme-cobaltxp .rui-taskbar { gap: 4px; padding-right: 3px; }
+  .rui-theme-cobaltxp .rui-language:not([hidden]) ~ .rui-clock { display: none; }
+}
+@container rui-desktop (width < 350px) {
+  .rui-theme-cobaltxp .rui-titlebar > svg, .rui-theme-cobaltxp .rui-clock { display: none; }
+}
+@media (pointer: coarse) {
+  .rui-theme-cobaltxp .rui-titlebar { flex-basis: 55px; }
+  .rui-theme-cobaltxp .rui-desktop .rui-titlebar button.rui-btn { width: 44px; height: 44px; }
+  .rui-theme-cobaltxp .rui-desktop .rui-taskbar button.rui-start { height: 50px; }
+  .rui-theme-cobaltxp .rui-desktop .rui-taskbar button.rui-language { width: 44px; height: 44px; }
+  .rui-theme-cobaltxp .rui-window.is-resizable { --rui-resize-size: 44px; }
+}
+@media (forced-colors: active) {
+  .rui-theme-cobaltxp .rui-desktop { background: Canvas; }
+  .rui-theme-cobaltxp .rui-shortcut svg { filter: none; }
+  .rui-theme-cobaltxp .rui-shortcut span { color: CanvasText; }
+  .rui-theme-cobaltxp .rui-window { box-shadow: none; outline: 2px solid GrayText; outline-offset: -2px; }
+  .rui-theme-cobaltxp .rui-window.is-active { outline-color: Highlight; }
+  .rui-theme-cobaltxp .rui-window:is(:focus-visible, .rui-focus-returned:focus) { outline: 2px dotted Highlight; outline-offset: -3px; }
+  .rui-theme-cobaltxp .rui-titlebar { border-color: GrayText; }
+  .rui-theme-cobaltxp .is-active > .rui-titlebar { border-color: Highlight; border-bottom-width: 3px; }
+  .rui-theme-cobaltxp .rui-window:not(.is-active) > .rui-titlebar button { opacity: 1; }
+  .rui-theme-cobaltxp .rui-desktop :is(.rui-titlebar, .rui-taskbar) button.rui-btn {
+    background: ButtonFace;
+    border: 1px solid ButtonText;
+    filter: none;
+  }
+  .rui-theme-cobaltxp .rui-desktop .rui-taskbar button.rui-task[aria-pressed="true"],
+  .rui-theme-cobaltxp .rui-desktop .rui-taskbar button.rui-start[aria-expanded="true"] {
+    border: 3px double Highlight;
+  }
+  .rui-theme-cobaltxp .rui-desktop :is(.rui-icons, .rui-titlebar, .rui-taskbar) button:is(:focus-visible, .rui-focus-returned:focus) {
+    outline: 2px dotted Highlight;
+    outline-offset: -4px;
+  }
+  .rui-theme-cobaltxp .rui-start-menu { border-color: CanvasText; }
+  .rui-theme-cobaltxp .rui-desktop .rui-start-menu .rui-menu-item:is(:focus, :hover) {
+    border-left: 4px solid Highlight;
+  }
+  .rui-theme-cobaltxp .rui-resize::after { width: 12px; height: 12px; border: solid ButtonText; border-width: 0 3px 3px 0; }
+}
