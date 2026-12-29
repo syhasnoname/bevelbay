@@ -1766,3 +1766,100 @@ canvas {
     min-width: 0;
   }
 }
+
+.browser .ie-start {
+  box-sizing: border-box;
+  background: white;
+  width: 100%;
+  min-height: 100%;
+  color: #122956;
+  padding: clamp(20px, 8cqh, 48px) clamp(14px, 7cqw, 64px);
+  font:
+    15px/1.65 Tahoma,
+    Arial,
+    'Microsoft YaHei',
+    sans-serif;
+}
+.ie-start header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 3px double #7897aa;
+  padding-bottom: 15px;
+}
+.ie-start header canvas {
+  flex: none;
+}
+.ie-start h2 {
+  font:
+    bold italic clamp(23px, 5.4cqw, 44px)/1.15 Arial,
+    sans-serif;
+  color: #00358c;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.ie-start p {
+  margin: 17px 0 24px;
+}
+.ie-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 4cqw, 38px);
+}
+.ie-directory h3 {
+  font:
+    700 15px/1.7 Tahoma,
+    Arial,
+    sans-serif;
+  padding: 1px 9px;
+  color: #fff;
+  background: linear-gradient(90deg, #063887, #2975ac);
+  margin: 0 0 8px;
+}
+#desktop .ie-shortcut {
+  background: transparent;
+  color: #0000bb;
+  font:
+    15px Tahoma,
+    Arial,
+    sans-serif;
+  text-decoration: underline;
+  padding: 5px 8px;
+  border: none;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 38px;
+  cursor: pointer;
+  text-align: left;
+}
+#desktop .ie-shortcut:hover {
+  color: #b01020;
+  background: #f2f7ff;
+}
+#desktop .ie-shortcut:focus-visible {
+  outline: 1px dotted #000;
+}
+@container browser (max-width:460px) {
+  .ie-start header {
+    gap: 12px;
+  }
+  .ie-start header canvas {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  .ie-start p {
+    margin: 13px 0 17px;
+  }
+  #desktop .ie-shortcut {
+    padding: 4px 2px;
+    min-height: 44px;
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+@container browser (max-width:315px) {
+  .ie-directory {
+    grid-template-columns: 1fr;
+  }
+}

@@ -298,16 +298,16 @@
       <section id="get-started">
         <div class="how install-step">
           <h2><span class="step-number">01</span><span data-en="Install BevelBay">安装 BevelBay</span></h2>
-          <p data-en="Open your project in Codex and send these instructions to install the Skill.">在 Codex 里打开项目，发送这段指令安装 BevelBay Skill。</p>
-          <div class="launchers">
-            <button type="button" class="bb-key primary install-copy"><i data-icon="folder"></i><span data-en="Copy install instructions">复制安装指令</span></button>
-            <button type="button" class="preview-install" aria-expanded="false" aria-controls="install-text"><span>查看指令</span></button>
-          </div>
+          <p data-en="Run this in a terminal at your project root.">在项目根目录打开终端，运行以下命令。</p>
+          <div class="install-terminal"><div class="install-line">
+            <code id="install-text">npx skills add syhasnoname/bevelbay</code>
+            <button type="button" class="bb-key primary install-copy" data-en="Copy command">复制命令</button>
+          </div></div>
           <small class="install-feedback" role="status"></small>
-          <div id="install-text" hidden data-en="Use $skill-installer to install skills/bevelbay from the latest stable release tag of github.com/syhasnoname/bevelbay into this project’s .agents/skills/ directory only. If .agents/skills/bevelbay already exists, stop without overwriting it. Check that .agents/skills/bevelbay/SKILL.md exists and report the installed version.">请用 $skill-installer 从 GitHub 仓库 syhasnoname/bevelbay 的最新正式版标签安装 skills/bevelbay，安装位置仅限当前项目的 .agents/skills/ 目录。若 .agents/skills/bevelbay 已存在，请停止，不要覆盖。安装后确认 .agents/skills/bevelbay/SKILL.md 存在，并告诉我安装的版本。</div>
+          <div class="scope-tip"><span data-en="Select your coding assistant and choose ">选择你的编程助手，安装范围选 </span><strong>Project</strong><span data-en=" as the installation scope.">。</span></div>
           <div class="install-links">
             <a class="guide-link" href="https://github.com/syhasnoname/bevelbay/releases/latest" target="_blank" rel="noopener noreferrer" data-en="Manual download ↗">手动下载 ↗</a>
-            <a class="guide-link" data-doc target="_blank" rel="noopener noreferrer" data-en="Read the docs ↗" href="https://github.com/syhasnoname/bevelbay/blob/main/README.zh-CN.md">查看文档 ↗</a>
+            <a class="guide-link" data-install-guide target="_blank" rel="noopener noreferrer" data-en="Installation guide ↗" href="https://github.com/syhasnoname/bevelbay/blob/main/docs/install.zh-CN.md">安装指南 ↗</a>
           </div>
         </div>
         <div class="how create-step">

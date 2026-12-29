@@ -168,13 +168,36 @@ button:disabled{cursor:default}
 #bbShore .copy{background:var(--cream);color:var(--ink);font-weight:650;flex:none;padding:8px 15px;border:1px solid var(--ink);box-shadow:2px 2px var(--ink);min-height:42px}
 #bbShore .copy:active{translate:2px 2px;box-shadow:none}
 #bbShore .how .launchers{flex-wrap:wrap;align-items:center;gap:10px 20px}
-#bbShore .how .preview-install{font-weight:600;color:var(--brand);min-height:38px}
-#bbShore .preview-install::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-#bbShore .preview-install[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+#bbShore .install-terminal{container:installation / inline-size}
+#bbShore .install-line{display:flex;align-items:center;gap:12px;background:var(--ink);padding:7px 7px 7px 17px;border:2px solid var(--ink);box-shadow:4px 4px var(--ink),inset 0 0 0 1px #ffffff40}
+#bbShore .install-line::before{content:"";width:8px;height:8px;flex:none;border:solid #82e1bd;border-width:3px 3px 0 0;transform:rotate(45deg)}
+#bbShore .install-line #install-text{min-width:0;flex:1;color:#e0ffec;font:600 clamp(13px,3cqw,16px)/1.6 var(--mono);overflow-wrap:anywhere;user-select:all}
+#bbShore .install-line .install-copy{flex:none;font-size:14px;min-height:40px;padding:7px 12px}
+#bbShore .scope-tip{margin-top:18px;line-height:1.65;font-size:clamp(15px,1.2cqw,17px);text-wrap:balance}
+#bbShore .scope-tip strong{color:var(--brand);font-weight:750}
+#bbShore .install-step .install-links{margin-top:8px}
+@container installation (max-width:493px){
+ #bbShore .install-line{gap:9px;padding-inline:10px 5px}
+ #bbShore .install-line .install-copy{padding:5px 8px;font-size:13px}
+}
+@container installation (max-width:438px){
+ #bbShore .install-line #install-text{font-size:14px}
+}
+@container installation (max-width:354px){
+ #bbShore .install-line{display:grid;grid-template-columns:auto 1fr;padding:12px 12px 10px}
+ #bbShore .install-line::before{align-self:start;margin-top:6px}
+ #bbShore .install-line .install-copy{grid-column:2;justify-self:end;padding-inline:12px}
+}
+@container installation (min-width:320px) and (max-width:354px){
+ #bbShore .install-line #install-text{font-size:13px}
+}
+@container shore (max-width:354px){
+ #bbShore .install-step .install-links{column-gap:12px;font-size:13px}
+}
+@media(forced-colors:active){#bbShore .install-line #install-text{color:CanvasText}}
 #bbShore .install-links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:14px}
 #bbShore .how .guide-link{color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:36px}
 #bbShore .install-feedback:not(:empty){display:block;margin-top:14px;color:var(--brand);font-size:14px}
-#bbShore #install-text{margin-top:16px;background:white;padding:14px 16px;border:2px inset #acc1bb;font:15px/1.65 var(--mono);overflow-wrap:anywhere;user-select:all}
 #bbShore .site-end b{font:bold 19px Verdana,sans-serif;letter-spacing:-.06em}
 #bbShore .site-end a:first-of-type{margin-right:auto}
 @media (pointer:coarse){

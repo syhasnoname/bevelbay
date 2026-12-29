@@ -179,12 +179,6 @@
     promptFile.value=event.detail;
     showPrompt();
   });
-  function previewInstall(open){
-    instructions.hidden=!open;
-    const toggle=q('.preview-install');
-    toggle.setAttribute('aria-expanded',String(open));
-    q('span',toggle).textContent=open?tr('收起指令','Hide'):tr('查看指令','Preview');
-  }
   function translate(){
     root.lang=tr('zh-CN','en');
     if(document.documentElement.hasAttribute('data-bevelbay-site')){
@@ -195,7 +189,7 @@
     q('.language').setAttribute('aria-label',tr('English','简体中文'));
     all('[data-doc]').forEach(el=>el.href=doc+tr('/blob/main/README.zh-CN.md','#readme'));
     resetFeedback(installStatus);
-    previewInstall(!instructions.hidden);
+    q('[data-install-guide]').href=doc+tr('/blob/main/docs/install.zh-CN.md','/blob/main/docs/install.md');
     showPrompt();
     stage.setGalleryLanguage(lang);
     coast.sync();
@@ -208,10 +202,9 @@
     try{
       await navigator.clipboard.writeText(el.textContent);
       if(copyRequests.get(feedback)!==request)return;
-      feedback.textContent=el===instructions?tr('已复制，粘贴到 Codex 后发送。','Copied. Paste into Codex and send.'):tr('已复制','Copied');
+      feedback.textContent=el===instructions?tr('已复制，请粘贴到终端运行。','Copied. Paste it into your terminal and run it.'):tr('已复制','Copied');
     }catch{
       if(copyRequests.get(feedback)!==request)return;
-      if(el===instructions)previewInstall(true);
       const range=new Range();
       range.selectNodeContents(el);
       const selection=getSelection();
@@ -231,7 +224,6 @@
       translate();
     }else if(b.matches('.copy'))copy(prompt,promptStatus);
     else if(b.matches('.install-copy'))copy(instructions,installStatus);
-    else if(b.matches('.preview-install'))previewInstall(instructions.hidden);
     else if(d.style){skin=d.style;showTheme()}
     else if(d.sample&&active!==d.sample){
       stopSample();

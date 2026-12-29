@@ -45,48 +45,79 @@ async function checkAddressKeys(input, keyboard) {
   }
 }
 
-async function checkEmbeddedNavigation(desktop) {
+async function checkEmbeddedNavigation(page, desktop) {
   const target = 'https://www.baidu.com/';
   const input = desktop.locator('.address input');
-  const spy = await input.evaluateHandle(() => {
+  const frame = page.locator('.bb-yi-web iframe');
+  const home = desktop.locator('.ie-start');
+  const controls = desktop.locator('.ie-controls');
+  const press = name => controls.getByRole('button', {name}).click();
+  let loads = 0;
+  const local = route => route.fulfill({contentType: 'text/html', body: 'Local page ' + ++loads});
+  await page.route('https://**/*', local);
+  const spy = await page.evaluateHandle(() => {
     const calls = [], open = window.open;
-    const proto = HTMLIFrameElement.prototype;
-    const src = Object.getOwnPropertyDescriptor(proto, 'src');
-    let loads = 0;
-    // In Yi only, srcdoc takes precedence over the real URL so no request leaves the page.
-    Object.defineProperty(proto, 'src', {...src, set(url) {
-      this.srcdoc = 'Local page ' + ++loads;
-      src.set.call(this, url);
-    }});
-    Object.defineProperty(navigator, 'onLine', {configurable:true, value:true});
     window.open = (url, name) => { calls.push([url, name]); return null; };
-    return {calls, restore() {
-      window.open = open;
-      delete navigator.onLine;
-      Object.defineProperty(proto, 'src', src);
-    }};
+    return {calls, restore() { window.open = open; }};
   });
+  const online = await input.evaluateHandle(() => {
+    Object.defineProperty(navigator, 'onLine', {configurable:true, value:true});
+    return navigator;
+  });
+  async function loaded(number) {
+    await frame.contentFrame().getByText('Local page ' + number, {exact:true}).waitFor();
+    assert.doesNotMatch(await frame.getAttribute('sandbox'), /allow-popups/);
+    assert.equal(await frame.getAttribute('referrerpolicy'), 'no-referrer');
+  }
   try {
+    await home.waitFor();
+    assert.equal(await home.locator('.ie-shortcut').count(), 4);
     await input.fill('www.baidu.com');
+    assert.equal(await frame.count(), 0);
     const actions = [
       () => input.press('Enter'),
       () => desktop.locator('.address button').click(),
-      () => desktop.locator('.ie-controls').getByRole('button', {name:'刷新'}).click()
+      () => press('刷新')
     ];
     for (const [i, navigate] of actions.entries()) {
       await navigate();
-      assert.deepEqual(await spy.evaluate(s => s.calls), []);
-      const frame = desktop.locator('.ie-viewport iframe');
+      await loaded(i + 1);
       assert.equal(await frame.getAttribute('src'), target);
-      assert.doesNotMatch(await frame.getAttribute('sandbox'), /allow-popups/);
-      await frame.contentFrame().getByText('Local page ' + (i + 1), {exact:true}).waitFor();
       assert.match(await desktop.locator('.browser .rui-statusbar output').innerText(), /如未显示，请点「新标签页」/);
     }
-    await desktop.locator('.ie-controls .original').click();
-    assert.deepEqual(await spy.evaluate(s => s.calls), [[target, '_blank']]);
+    await input.fill('像素画 & Windows 98');
+    await input.press('Enter');
+    await loaded(4);
+    const search = new URL(await frame.getAttribute('src'));
+    assert.equal(search.origin + search.pathname, 'https://www.bing.com/search');
+    assert.equal(search.searchParams.get('q'), '像素画 & Windows 98');
+    await press('后退');
+    await loaded(5);
+    assert.equal(await frame.getAttribute('src'), target);
+    await press('前进');
+    await loaded(6);
+    assert.equal(await frame.getAttribute('src'), search.href);
+    await input.fill(new URL('file:/sample.txt').href);
+    await input.press('Enter');
+    await input.press('Escape');
+    assert.equal(await input.inputValue(), search.href);
+    assert.deepEqual(await spy.evaluate(s => s.calls), []);
+    await controls.locator('.original').click();
+    await page.waitForFunction(s => s.calls.length, spy);
+    assert.deepEqual(await spy.evaluate(s => s.calls), [[search.href, '_blank']]);
+    await press('主页');
+    await frame.waitFor({state:'detached'});
+    await home.getByText('Windows 98', {exact:true}).click();
+    await loaded(7);
+    assert.equal(loads, 7);
+    assert.equal(new URL(await frame.getAttribute('src')).searchParams.get('q'), 'Windows 98');
+    assert.equal(page.context().pages().length, 1);
   } finally {
+    await online.evaluate(nav => { delete nav.onLine; });
+    await online.dispose();
     await spy.evaluate(s => s.restore());
     await spy.dispose();
+    await page.unroute('https://**/*', local);
   }
 }
 
@@ -94,14 +125,25 @@ async function checkEmbeddedNavigation(desktop) {
 (async()=>{
   const b=await launch();
   try{
-    const p=await b.newPage({viewport:{width:1280,height:920},offline:entry.startsWith('file:'),hasTouch:true,reducedMotion:'reduce'});
+    // Firefox blocks routed requests in offline mode and cannot display the
+    // routed HTTPS subframe from file:. Serve the same bytes at a test origin.
+    const file = entry.startsWith('file:');
+    const routed = file && engine === 'firefox';
+    const start = routed ? 'https://yi98.example.test/' : entry;
+    const p=await b.newPage({viewport:{width:1280,height:920},offline:file && !routed,hasTouch:true,reducedMotion:'reduce'});
     p.setDefaultTimeout(6500);
     // The full-page suite covers real fullscreen. Keep this window resizable.
     await p.addInitScript(()=>{Element.prototype.requestFullscreen=async()=>{throw Error('Tab mode')}});
     const errors=[];
     p.on('pageerror',e=>{errors.push(e.message);console.error(e.message.slice(0,160))});
     await guardAudio(p,errors);
-    const host=s=>p.locator(s).first(), desktop=p.frameLocator('.bb-yi98 iframe');
+    if (routed) {
+      // guardAudio still rejects every other network request outside the mock pages.
+      await p.route(start, route => route.fulfill({
+        path: require('node:url').fileURLToPath(entry), contentType:'text/html; charset=utf-8'
+      }));
+    }
+    const host=s=>p.locator(s).first(), desktop=p.frameLocator('.bb-yi98 iframe.bb-app');
     const q=s=>desktop.locator(s).first(), click=s=>q(s).click();
     const open=async id=>{await click('.rui-start');await click('.rui-menu-item[data-app='+id+']')};
     const close=id=>click('.rui-window[data-app='+id+'] [data-action=close]');
@@ -123,7 +165,7 @@ async function checkEmbeddedNavigation(desktop) {
       await host('.bb-room:not(.bb-ready):not([inert])').waitFor();
       assert.equal(await p.evaluate(()=>document.activeElement.dataset.disk),'yi98');
     }
-    await p.goto(entry+'#bb-gallery');
+    await p.goto(start+'#bb-gallery');
     await host('[data-view=room]').waitFor();
     await shot('room');await boot();await shot('desktop');
     assert.ok(await q('.readme .paper').evaluate(el=>el.scrollHeight<=el.clientHeight+1),'README clipped');
@@ -141,7 +183,7 @@ async function checkEmbeddedNavigation(desktop) {
       await q('.rui-window[data-app='+id+'] .rui-content > *').waitFor({state:'attached'});
       if(id==='home'){
         await checkAddressKeys(q('.address input'),p.keyboard);
-        await checkEmbeddedNavigation(desktop);
+        await checkEmbeddedNavigation(p,desktop);
       }
       if(id==='notes'){
         await click('.pager button:last-child');
@@ -166,6 +208,7 @@ async function checkEmbeddedNavigation(desktop) {
         }
       }
       await close(id);
+      if(id==='home')await p.locator('.bb-yi-web').waitFor({state:'detached'});
     }
     await open('guest');
     await q('.guest textarea').fill('你好，海湾！');await click('.guest button');

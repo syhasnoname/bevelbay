@@ -46,10 +46,12 @@ window.mountDiskDesktop=function(portal,disk,lang,off){
     type:id+':'+action, lang, ...(action==='start'?disk.draft:{})
   },'*');
   notes.onclose=()=>send('resume');
+  const browser=id==='yi98' ? mountYiBrowser(desk, frame) : null;
   function receive(event){
     if(event.source!==frame.contentWindow)return;
     const msg=event.data;
     if(typeof msg?.type!=='string'||!msg.type.startsWith(id+':'))return;
+    if (browser && msg.type.startsWith('yi98:web-')) { browser.show(msg); return; }
     switch(msg.type.slice(id.length+1)){
       case 'ready':
         if(id==='yi98')disk.draft.visits=(disk.draft.visits||0)+1;
@@ -81,7 +83,101 @@ window.mountDiskDesktop=function(portal,disk,lang,off){
   portal.append(desk);
   return {
     focus(){ frame.focus({preventScroll:true});send('focus') },
-    quiet(){ send('stop') },
-    dispose(){ window.removeEventListener('message',receive);desk.remove() }
+    quiet(){ browser?.stop(); send('stop') },
+    dispose(){ browser?.stop(); window.removeEventListener('message',receive);desk.remove() }
   };
 };
+
+// Called only from the current Yi disk's source-checked message handler.
+function mountYiBrowser(desk, desktop) {
+  let layer,
+    web,
+    ended = false;
+  function destination(href) {
+    if (typeof href !== 'string') return;
+    try {
+      const u = new URL(href);
+      if (['https:', 'http:'].includes(u.protocol) && !u.username && !u.password) return u;
+    } catch {}
+  }
+  function remove() {
+    layer?.remove();
+    layer = web = null;
+  }
+  function show(message) {
+    if (ended || !desk.isConnected || !desktop.contentWindow) return;
+    if (message.type === 'yi98:web-remove') return remove();
+    const url = destination(message.href);
+    if (!url) return;
+    if (message.type === 'yi98:web-tab') {
+      if (
+        navigator.userActivation.isActive &&
+        !desk.closest('[inert]') &&
+        !desk.querySelector('dialog[open]')
+      )
+        window.open(url.href, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    if (message.type !== 'yi98:web-view') return;
+    if (
+      url.origin === location.origin ||
+      (location.protocol === 'https:' && url.protocol === 'http:')
+    )
+      return;
+    const { rect, scale, clips, active } = message;
+    if (!rect) {
+      if (layer) layer.hidden = true;
+      return;
+    }
+    const valid = (a) => Array.isArray(a) && a.length === 4 && a.every(Number.isFinite);
+    if (
+      !valid(rect) ||
+      ![1, 0.85, 0.72].includes(scale) ||
+      !Array.isArray(clips) ||
+      !clips.length ||
+      clips.length > 96 ||
+      !clips.every(valid)
+    )
+      return;
+    const [x, y, w, h] = rect;
+    if (w < 1 || h < 1 || w > desk.clientWidth + 2 || h > desk.clientHeight + 2) return;
+    if (web && web.src !== url.href) remove();
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.className = 'bb-yi-web';
+      layer.style.cssText = 'position:absolute;overflow:hidden;background:white';
+      web = document.createElement('iframe');
+      web.title = url.host;
+      web.referrerPolicy = 'no-referrer';
+      web.sandbox = 'allow-scripts allow-same-origin allow-forms';
+      web.allowFullscreen = true;
+      web.style.background = 'white';
+      web.src = url.href;
+      layer.append(web);
+      desk.append(layer);
+    }
+    layer.hidden = false;
+    Object.assign(layer.style, {
+      left: x + 'px',
+      top: y + 'px',
+      width: w + 'px',
+      height: h + 'px',
+      clipPath:
+        'path("' +
+        clips
+          .map(([l, t, r, b]) => 'M' + l + ' ' + t + 'H' + r + 'V' + b + 'H' + l + 'Z')
+          .join(' ') +
+        '")',
+      pointerEvents: active ? 'auto' : 'none',
+    });
+    web.inert = !active;
+    web.style.zoom = scale;
+  }
+  return {
+    show,
+    stop() {
+      ended = true;
+      remove();
+    },
+  };
+}

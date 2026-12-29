@@ -30,7 +30,7 @@ function createExplorer({ el, sites, node, button, icon }) {
   const field = node('div', 'address-field');
   const address = node('input', 'rui-field');
   label.htmlFor = address.id = 'address';
-  address.inputMode = 'url';
+  address.inputMode = 'search';
   address.autocomplete = 'off';
   address.autocapitalize = 'off';
   address.spellcheck = false;
@@ -56,22 +56,78 @@ function createExplorer({ el, sites, node, button, icon }) {
     address.focus();
     address.select();
   }
-  function getURL() {
-    const input = address.value.trim();
-    if (input) {
-      try {
-        const hasScheme = /^[a-z][a-z0-9+.-]*:/i.test(input) && !/^[^/\s:]+:\d+(?:[/?#]|$)/.test(input);
-        const url = new URL(hasScheme ? input : 'https://' + input.replace(/^\/\//, ''));
-        if (['https:', 'http:'].includes(url.protocol) && !url.username && !url.password) return url;
-      } catch {}
+  function searchAddress(term) {
+    const url = new URL('https://www.bing.com/search');
+    url.searchParams.set('q', term);
+    return url;
+  }
+
+  // Only submit sends a request. Never send invalid addresses or credentials to search.
+  function destination(value) {
+    const text = value.trim();
+    if (!text || /[\u0000-\u001f\\]/.test(text)) return;
+    const explicit = /^https?:\/\//i.test(text);
+    const withPort = /^(?:localhost|[^\s/:?#]+\.[^\s/:?#]+):\d+(?:[/?#]|$)/i.test(text);
+    if (!explicit && !withPort && /^[a-z][\w+.-]*:/i.test(text)) return;
+    const raw = text.replace(/^(?:https?:)?\/\//i, '');
+    const host = raw.split(/[/?#]/, 1)[0];
+    const looksLikeHost =
+      !/\s/.test(host) &&
+      (/^localhost(?::|$)/i.test(host) ||
+        host.startsWith('[') ||
+        /[^\s.。][.。．][^\s.。]/.test(host));
+    if (!explicit && !text.startsWith('//') && !looksLikeHost) {
+      if (text.includes('@') || /^[/?#]/.test(text)) return;
+      return searchAddress(text);
     }
+    if (!host || host.includes('@')) return;
+    try {
+      const url = new URL(explicit ? text : 'https://' + raw);
+      if (!url.username && !url.password && /^https?:$/.test(url.protocol)) return url;
+    } catch {}
+  }
+
+  function getURL() {
+    const url = destination(address.value);
+    if (url) return url;
     ready.textContent = '请输入 HTTP 或 HTTPS 网址';
     focus();
   }
   function openExternal() {
     const url = getURL();
-    if (url) window.open(url.href, '_blank', 'noopener,noreferrer');
+    if (!url) return;
+    if (parent !== window) parent.postMessage({ type: 'yi98:web-tab', href: url.href }, '*');
+    else window.open(url.href, '_blank', 'noopener,noreferrer');
   }
+
+  function startPage() {
+    const page = node('section', 'ie-start');
+    const banner = node('header');
+    banner.append(icon('web', 64), node('h2', '', 'Internet Explorer'));
+    const message = node('p', '', '在上方输入网址，或用必应搜索关键词。');
+    const groups = node('div', 'ie-directory');
+    function group(label, items) {
+      const col = node('section');
+      col.append(node('h3', '', label));
+      for (const [title, href, picture] of items) {
+        const item = button(title, () => visit(href), picture);
+        item.className = 'ie-shortcut';
+        col.append(item);
+      }
+      groups.append(col);
+    }
+    group(
+      '收藏夹',
+      Object.entries(sites).map(([picture, site]) => [site.title, site.url, picture]),
+    );
+    group(
+      '试试搜索',
+      ['Windows 98', '像素画'].map((term) => [term, searchAddress(term).href, 'web']),
+    );
+    page.append(banner, message, groups);
+    viewport.append(page);
+  }
+
   row.onsubmit = (e) => {
     e.preventDefault();
     const url = getURL();
@@ -264,6 +320,7 @@ function createExplorer({ el, sites, node, button, icon }) {
     title.textContent = site ? site.host + ' - Internet Explorer' : 'Internet Explorer';
     frame.setAttribute('aria-label', title.textContent);
     if (!site) {
+      startPage();
       ready.textContent = '请输入网址';
       focus();
       return;
@@ -282,13 +339,17 @@ function createExplorer({ el, sites, node, button, icon }) {
       ready.textContent = '当前离线，联网后请刷新';
       return;
     }
+    ready.textContent = '如未显示，请点「新标签页」';
+    if (parent !== window) {
+      cleanup = yiWebView(viewport, frame, node, site);
+      return;
+    }
     const view = node('iframe', 'ie-frame');
     view.title = site.host;
     view.allowFullscreen = true;
     view.referrerPolicy = 'no-referrer';
     view.sandbox = 'allow-scripts allow-same-origin allow-forms';
     if (/(^|\.)bilibili\.com$/.test(host)) view.classList.add('bili-page');
-    ready.textContent = '如未显示，请点「新标签页」';
     view.src = href;
     viewport.append(view);
   }
@@ -307,5 +368,100 @@ function createExplorer({ el, sites, node, button, icon }) {
         });
       }
     },
+  };
+}
+
+// Keep the independently embedded website aligned with Yi's local viewport.
+function yiWebView(viewport, frame, node, site) {
+  const slot = node('div', 'ie-frame');
+  if (/(^|\.)bilibili\.com$/.test(site.hostname)) slot.classList.add('bili-page');
+  viewport.append(slot);
+  const workspace = frame.closest('.rui-workspace');
+  const emit = (data) =>
+    parent.postMessage({ type: 'yi98:web-view', href: site.href, ...data }, '*');
+  let raf = 0,
+    last = '';
+  function queue() {
+    if (!raf) raf = requestAnimationFrame(update);
+  }
+  function update() {
+    raf = 0;
+    const box = slot.getBoundingClientRect();
+    const { left: x, top: y, width: w, height: h } = box;
+    const rect = (el) => {
+      const b = el.getBoundingClientRect();
+      return [b.left - x, b.top - y, b.right - x, b.bottom - y];
+    };
+    let pieces = [[0, 0, w, h]];
+    for (const el of [workspace, frame, viewport.parentElement, viewport]) {
+      const [l, t, r, b] = rect(el);
+      pieces = pieces.map(([a, c, d, e]) => [
+        Math.max(a, l),
+        Math.max(c, t),
+        Math.min(d, r),
+        Math.min(e, b),
+      ]);
+    }
+    // Cut away windows in front, taskbar menus and dropdowns. This also clips hit-testing.
+    function cut([l, t, r, b]) {
+      const rest = [];
+      for (const [x1, y1, x2, y2] of pieces) {
+        const a = Math.max(x1, l),
+          c = Math.max(y1, t),
+          d = Math.min(x2, r),
+          e = Math.min(y2, b);
+        if (a >= d || c >= e) {
+          rest.push([x1, y1, x2, y2]);
+          continue;
+        }
+        if (y1 < c) rest.push([x1, y1, x2, c]);
+        if (e < y2) rest.push([x1, e, x2, y2]);
+        if (x1 < a) rest.push([x1, c, a, e]);
+        if (d < x2) rest.push([d, c, x2, e]);
+      }
+      pieces = rest;
+    }
+    const z = Number(frame.style.zIndex);
+    const overlays = document.querySelectorAll(
+      '.rui-window:not([hidden]), .rui-start-menu:not([hidden]), .rui-menu:not([hidden]), .rui-taskbar, dialog[open]',
+    );
+    let active = frame.classList.contains('is-active');
+    for (const el of overlays) {
+      if (!el.getClientRects().length) continue;
+      const owner = el.closest('.rui-window');
+      if (owner && (el === frame || Number(owner.style.zIndex) < z)) continue;
+      if (el.matches('.rui-menu,.rui-start-menu,dialog')) active = false;
+      cut(rect(el));
+    }
+    pieces = pieces.filter(([l, t, r, b]) => l < r && t < b);
+    const scale = Number(getComputedStyle(slot).zoom) || 1;
+    const state = pieces.length
+      ? { rect: [x, y, w, h], scale, clips: pieces, active }
+      : { rect: null };
+    const value = JSON.stringify(state);
+    if (value !== last) {
+      last = value;
+      emit(state);
+    }
+  }
+  const resize = new ResizeObserver(queue);
+  for (const el of [workspace, frame, viewport, slot]) resize.observe(el);
+  const changes = new MutationObserver(queue);
+  changes.observe(document.getElementById('desktop'), {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class', 'hidden', 'style', 'open'],
+  });
+  document.addEventListener('scroll', queue, true);
+  window.addEventListener('resize', queue);
+  queue();
+  return () => {
+    cancelAnimationFrame(raf);
+    resize.disconnect();
+    changes.disconnect();
+    document.removeEventListener('scroll', queue, true);
+    window.removeEventListener('resize', queue);
+    parent.postMessage({ type: 'yi98:web-remove' }, '*');
   };
 }

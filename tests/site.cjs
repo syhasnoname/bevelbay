@@ -89,14 +89,50 @@ async function checkHome(page, base, locale, size) {
   await cabinet.waitFor({state:'hidden'});
   await page.waitForFunction(() => document.activeElement.matches('.cabinet-link'));
 
-  const instructions = page.locator('#install-text');
-  await page.locator('.preview-install').click();
+  const install = page.locator('#get-started .install-step');
+  const command = 'npx skills add syhasnoname/bevelbay';
+  const repo = 'https://github.com/syhasnoname/bevelbay';
+  const feedback = install.getByRole('status');
   for (const expected of [locale, locale === 'en' ? 'zh-CN' : 'en']) {
     if (expected !== locale) await page.locator('.language').click();
     assert.equal(await lang(), expected);
-    assert(await instructions.isVisible());
-    assert.match(await instructions.innerText(), expected === 'en' ? /latest stable release/ : /最新正式版/);
-    assert.match(await instructions.innerText(), /\.agents\/skills\/bevelbay\/SKILL\.md/);
+    const en = expected === 'en';
+    const code = install.locator('#install-text');
+    assert(await code.isVisible(), 'Show the command without a preview step');
+    assert.equal(await code.innerText(), command);
+    assert(await install.getByText(en ? 'Run this in a terminal at your project root.' : '在项目根目录打开终端，运行以下命令。').isVisible());
+    assert.equal(await install.locator('.scope-tip strong').innerText(), 'Project');
+    assert.equal(await feedback.textContent(), '');
+    for (const [name, target] of [
+      [en ? 'Installation guide' : '安装指南', '/blob/main/docs/install' + (en ? '' : '.zh-CN') + '.md'],
+      [en ? 'Manual download' : '手动下载', '/releases/latest']
+    ]) {
+      const link = install.getByRole('link', { name });
+      assert(await link.isVisible());
+      assert.equal(await link.getAttribute('href'), repo + target);
+    }
+
+    // Simulate success then refusal without touching the system clipboard.
+    await page.evaluate(() => {
+      const writes = [];
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+        writes, async writeText(text) {
+          writes.push(text);
+          if (writes.length > 1) throw new Error('Copy denied');
+        }
+      } });
+    });
+    const copy = install.getByRole('button', { name: en ? 'Copy command' : '复制命令' });
+    assert(await copy.isVisible());
+    await copy.press('Enter');
+    assert.deepEqual(await page.evaluate(() => navigator.clipboard.writes), [command]);
+    assert(await feedback.isVisible());
+    assert.equal(await feedback.innerText(), en ? 'Copied. Paste it into your terminal and run it.' : '已复制，请粘贴到终端运行。');
+    if (touch) await copy.tap();
+    else await copy.click();
+    assert.deepEqual(await page.evaluate(() => navigator.clipboard.writes), [command, command]);
+    assert.equal(await feedback.innerText(), en ? 'Selected. Copy the text manually.' : '已选中，请手动复制。');
+    assert.equal(await page.evaluate(() => getSelection().toString()), command);
   }
 
   // A disk link stays on the home page even with a legacy app parameter.

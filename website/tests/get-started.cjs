@@ -15,6 +15,7 @@ const {assert, launch, engine, entry} = require('./site.cjs');
     });
     const q=s=>page.locator(s).first(),click=s=>q(s).click(),text=s=>q(s).textContent();
     const file=q('.prompt-file');
+    const command='npx skills add syhasnoname/bevelbay';
     const checkLinks=async lang=>{
       const en=lang==='en',repo='https://github.com/syhasnoname/bevelbay';
       const links=selector=>page.locator(selector).evaluateAll(items=>
@@ -23,6 +24,12 @@ const {assert, launch, engine, entry} = require('./site.cjs');
         ['Demo','#bb-gallery'],[en?'Themes':'主题','#bb-skins'],[en?'Install':'安装','#get-started'],
         [en?'Docs ↗':'文档 ↗',repo+(en?'#readme':'/blob/main/README.zh-CN.md')]
       ]);
+      assert.deepEqual(await links('.install-links a'),[
+        [en?'Manual download ↗':'手动下载 ↗',repo+'/releases/latest'],
+        [en?'Installation guide ↗':'安装指南 ↗',repo+(en?'/blob/main/docs/install.md':'/blob/main/docs/install.zh-CN.md')]
+      ]);
+      assert.ok(await page.locator('.install-links a').evaluateAll(items=>
+        items.every(a=>a.target==='_blank'&&a.relList.contains('noopener')&&a.relList.contains('noreferrer'))));
       assert.deepEqual(await links('.site-end a'),[
         ['MIT License',repo+'/blob/main/LICENSE'],['GitHub ↗',repo],[en?'Back to top ↑':'回到顶部 ↑','#bbShore']
       ]);
@@ -30,6 +37,23 @@ const {assert, launch, engine, entry} = require('./site.cjs');
     const checkCopy=async(button,source)=>{
       await click(button);
       assert.equal(await page.evaluate(()=>window.written),await text(source));
+    };
+    const checkInstall=async lang=>{
+      const en=lang==='en';
+      assert.equal(await page.locator('.preview-install').count(),0);
+      assert.ok(await q('#install-text').isVisible());
+      assert.equal(await text('#install-text'),command);
+      assert.equal(await text('.install-step>p'),en?'Run this in a terminal at your project root.':'在项目根目录打开终端，运行以下命令。');
+      assert.equal(await text('.install-copy'),en?'Copy command':'复制命令');
+      assert.equal(await text('.scope-tip'),en?'Select your coding assistant and choose Project as the installation scope.':'选择你的编程助手，安装范围选 Project。');
+      await page.evaluate(()=>{window.written=null});
+      await checkCopy('.install-copy','#install-text');
+      assert.equal(await text('.install-feedback'),en?'Copied. Paste it into your terminal and run it.':'已复制，请粘贴到终端运行。');
+      await page.evaluate(()=>{window.denyCopy=true});
+      await click('.install-copy');
+      assert.equal(await page.evaluate(()=>getSelection().toString()),command);
+      assert.equal(await text('.install-feedback'),en?'Selected. Copy the text manually.':'已选中，请手动复制。');
+      await page.evaluate(()=>{window.denyCopy=false});
     };
     await page.goto(entry);
     const yi=await page.evaluate(()=>BBProjects.find(x=>x.id==='yi98'));
@@ -44,20 +68,15 @@ const {assert, launch, engine, entry} = require('./site.cjs');
     assert.equal(await file.inputValue(),'yi98');
     assert.equal(await text('.prompt'),yi.prompt);
     await checkCopy('.copy','.prompt');
-    await checkCopy('.install-copy','#install-text');
-    assert.ok(await q('#install-text').isHidden());
-    await click('.preview-install');
-    assert.match(await text('#install-text'),/最新正式版/);
-    assert.match(await text('#install-text'),/不要覆盖/);
+    await checkInstall('zh');
     await click('.language');
     await checkLinks('en');
     assert.equal(await text('.pitch a[href="#bb-gallery"]'),'Try the demos');
     assert.equal(await text('.install-feedback'),'');
-    assert.match(await text('#install-text'),/latest stable release tag/);
-    assert.ok(await q('#install-text').isVisible());
-    await checkCopy('.install-copy','#install-text');
-    await click('.preview-install');
+    await checkInstall('en');
     await click('.language');
+    assert.equal(await text('.install-feedback'),'');
+    await checkLinks('zh');
     await click('.mast nav a[href="#bb-gallery"]');
     await q('[data-view=room]').waitFor();
     for(const id of disks){
@@ -102,13 +121,14 @@ const {assert, launch, engine, entry} = require('./site.cjs');
           });
           assert.ok(aligned,'footer alignment '+width+' '+lang);
         }
-        const overflow=await page.evaluate(()=>Array.from(document.querySelectorAll('#get-started,.how,.notebook,.prompt-file,#install-text,.install-links')).filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.className||el.id));
+        const overflow=await page.evaluate(()=>Array.from(document.querySelectorAll('#get-started,.how,.notebook,.prompt-file,.install-line,.install-copy,#install-text,.scope-tip,.install-links')).filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.className||el.id));
         assert.deepEqual(overflow,[],width+' '+lang+' '+overflow);
         await click('.language');
       }
     }
     await page.goto(entry+'?lang=en#get-started');
     await checkLinks('en');
+    await checkInstall('en');
     assert.deepEqual(await file.evaluate(el=>Array.from(el.options,o=>o.value)),disks);
     assert.equal(await file.inputValue(),'yi98');
     assert.equal(await text('.prompt'),yi.translation);
