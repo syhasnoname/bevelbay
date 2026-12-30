@@ -183,7 +183,7 @@
     root.lang=tr('zh-CN','en');
     if(document.documentElement.hasAttribute('data-bevelbay-site')){
       document.documentElement.lang=root.lang;
-      document.title='BevelBay · '+tr('从海岸到电脑室','From coast to computer room');
+      document.title='BevelBay · '+tr('复古 UI 设计系统','Retro UI Design System');
     }
     for(const [el,zh,en] of localized)el.textContent=tr(zh,en);
     q('.language').setAttribute('aria-label',tr('English','简体中文'));

@@ -9,8 +9,8 @@
 <p align="center"><strong>BevelBay 是一套面向 AI 编程的复古 UI 设计系统</strong></p>
 
 <p align="center">
-  <a href="https://syhasnoname.github.io/bevelbay/?lang=zh-CN">官网</a> ·
-  <a href="https://syhasnoname.github.io/bevelbay/?lang=zh-CN#bb-gallery">在线体验</a> ·
+  <a href="https://bevelbay.net/?lang=zh-CN">官网</a> ·
+  <a href="https://bevelbay.net/?lang=zh-CN#bb-gallery">在线体验</a> ·
   <a href="#快速开始">快速安装</a> ·
   <a href="skills/bevelbay/references/components.md">组件清单</a> ·
   <a href="skills/bevelbay/SKILL.md">文档</a>

@@ -9,8 +9,8 @@
 <p align="center"><strong>BevelBay is a retro UI design system for AI coding assistants.</strong></p>
 
 <p align="center">
-  <a href="https://syhasnoname.github.io/bevelbay/?lang=en">Site</a> ·
-  <a href="https://syhasnoname.github.io/bevelbay/?lang=en#bb-gallery">Demos</a> ·
+  <a href="https://bevelbay.net/?lang=en">Site</a> ·
+  <a href="https://bevelbay.net/?lang=en#bb-gallery">Demos</a> ·
   <a href="#quick-start">Install</a> ·
   <a href="skills/bevelbay/references/components.md">Components</a> ·
   <a href="skills/bevelbay/SKILL.md">Docs</a>
